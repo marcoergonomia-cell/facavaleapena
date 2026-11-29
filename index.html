@@ -15,7 +15,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
-<style>
+<style>.cbar{height:6px;border-radius:99px;background:rgba(243,234,214,.18);overflow:hidden;margin:0 0 6px}.cbar b{display:block;height:100%;background:#F3EAD6;border-radius:99px}
+.cop summary{align-items:center}.cpn{width:26px!important;height:26px;border-radius:50%;background:rgba(243,234,214,.14);display:grid;place-items:center;font-weight:700;font-size:.78rem!important;opacity:1!important}
+.cpt small{display:block;font-weight:400;font-size:.78rem;opacity:.75}
+.cop.atual{background:rgba(243,234,214,.13);outline:1px solid rgba(243,234,214,.35)}
+.cop li{display:flex;gap:8px;align-items:baseline}.cop li b{width:auto!important;flex:none}.cop li.ok b::before{content:""!important}
+.ck{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(243,234,214,.6);position:relative;top:2px}
+.cop li.ok .ck{background:#8FB89A;border-color:#8FB89A}.cop li.ok .ck::after{content:"";position:absolute;left:4px;top:1px;width:3px;height:7px;border:solid #24453A;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.c3d{width:100%;min-height:200px;margin:4px 0}.c3d canvas{border-radius:12px}.girar{font-size:.75rem;opacity:.7;text-align:center;margin:2px 0 4px}img.c3dimg{width:72px;height:auto;flex:none;background:#24453A;border-radius:8px}.cop li{cursor:pointer}.ck{width:18px!important;height:18px!important;border-width:2px!important;border-color:rgba(243,234,214,.8)!important}.cop li.ok .ck::after{left:5px!important;top:2px!important}
+
 .casafim{background:#24453A;color:#F7F1E3;border-radius:18px;padding:18px 16px 16px;margin-top:8px;text-align:center}
 .casafim svg,.casaov svg{width:100%;height:auto;display:block}
 .cfk{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
@@ -875,31 +883,87 @@ const PIL=[
 ];
 const CASA_T=PIL.flatMap(p=>p.d.map(x=>x[0]));
 function casaCount(){return Math.max(0,Math.min(40,feitos().length))}
-function casaSVG(n,anim,mini){
- const X0=34,PW=26,GAP=(292-8*PW)/7,BH=27,BY=236;let g='';
- g+=`<path d="M24 ${BY-5*BH-10} L180 30 L336 ${BY-5*BH-10} Z" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="4 4"/>`;
- for(let p=0;p<8;p++){const x=X0+p*(PW+GAP);g+=`<rect x="${x}" y="${BY-5*BH}" width="${PW}" height="${5*BH}" rx="2" fill="rgba(255,255,255,.08)"/>`}
- g+=`<rect x="16" y="${BY}" width="328" height="30" rx="3" fill="rgba(255,255,255,.2)"/>${mini?'':`<text x="180" y="${BY+19}" text-anchor="middle" font-size="11" font-weight="700" fill="#F7F1E3" font-family="inherit">Alicerce: Cristo · 1Co 3.11</text>`}`;
- for(let p=0;p<8;p++){const x=X0+p*(PW+GAP);
-  if(n>=p*5+5){const nova=anim&&n===p*5+5;g+=`<g class="${nova?'cnovo':''}"><rect x="${x}" y="${BY-5*BH+1}" width="${PW}" height="${5*BH-2}" rx="2" fill="#E6D9BC"/>${mini?'':`<text transform="rotate(-90 ${x+PW/2} ${BY-2.5*BH})" x="${x+PW/2}" y="${BY-2.5*BH}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#24453A" font-family="inherit">${PIL[p].n}</text>`}</g>`;continue}
-  for(let b=0;b<5;b++){const d=p*5+b+1;if(d>n)break;g+=`<rect class="${anim&&d===n?'cnovo':''}" x="${x}" y="${BY-(b+1)*BH+1}" width="${PW}" height="${BH-2}" rx="1.5" fill="#F3EAD6" stroke="rgba(36,69,58,.25)" stroke-width=".8"/>`}}
- if(n>=40)g+=`<g class="${anim?'cteto':''}"><rect x="20" y="${BY-5*BH-10}" width="320" height="10" fill="#E6D9BC"/><path d="M14 ${BY-5*BH-10} L180 30 L346 ${BY-5*BH-10} Z" fill="#F3EAD6"/>${mini?'':`<text x="180" y="${BY-5*BH-26}" text-anchor="middle" font-size="12" font-weight="700" fill="#24453A" font-family="inherit">Com Deus no centro</text>`}</g>`;
- return `<svg viewBox="0 0 360 272" role="img" aria-label="Casa: ${n} de 40 blocos">${g}</svg>`;
+const CASA_PARTE=['O terreno e a planta','A estrutura','As paredes e o piso de cima','Portas, janelas e varanda','A laje e a cobertura','As luzes acesas','O acabamento','O jardim'];
+const CASA_PSUB=['O projeto de Deus para o casamento.','O compromisso que sustenta.','A vida a dois em construção.','Diálogo, conexão e presença.','O amor que cobre e protege.','Coração, afeto e confiança.','Cuidar, reparar e renovar.','Um casamento que serve e deixa legado.'];
+function casaSVG2D(n,anim,mini){
+ const C='#F3EAD6',C2='#E6D9BC',L='rgba(36,69,58,.35)',D='#24453A',W='#EBD9A6',R='#9C6B45',R2='#86593A';
+ const E=[];const a=(d,s)=>E.push([d,s]);
+ const cols=[70,282,176,123,229];
+ // céu
+ a(40,`<circle cx="310" cy="44" r="16" fill="#EBD9A6" opacity=".55"/>`);
+ a(25,`<rect x="240" y="72" width="16" height="34" fill="${R2}"/>`);
+ a(30,`<path d="M248 66c-6-6 4-10-2-16M256 62c-6-6 4-10-2-16" fill="none" stroke="rgba(243,234,214,.45)" stroke-width="2.5" stroke-linecap="round"/>`);
+ a(38,`<rect x="30" y="170" width="6" height="58" fill="${R2}"/><circle cx="33" cy="160" r="22" fill="#5E8C6A"/><circle cx="22" cy="172" r="13" fill="#6F9C79"/><circle cx="45" cy="170" r="14" fill="#6F9C79"/>`);
+ // planta (desenho do projeto)
+ a(3,`<rect x="70" y="128" width="220" height="94" fill="none" stroke="rgba(243,234,214,.55)" stroke-dasharray="5 4"/><rect x="160" y="168" width="40" height="54" fill="none" stroke="rgba(243,234,214,.4)" stroke-dasharray="3 3"/>`);
+ a(4,`<path d="M56 128 L180 62 L304 128" fill="none" stroke="rgba(243,234,214,.55)" stroke-dasharray="5 4"/><rect x="95" y="150" width="40" height="34" fill="none" stroke="rgba(243,234,214,.4)" stroke-dasharray="3 3"/><rect x="225" y="150" width="40" height="34" fill="none" stroke="rgba(243,234,214,.4)" stroke-dasharray="3 3"/>`);
+ // paredes
+ for(let k=0;k<5;k++){const h=94/5,y=222-(k+1)*h;a(11+k,`<rect x="70" y="${y}" width="220" height="${h+.5}" fill="${C2}"/><path d="M70 ${y}H290${[0,1,2,3,4,5,6,7].map(j=>`M${78+j*28+(k%2?14:0)} ${y}v${h}`).join('')}" stroke="${L}" stroke-width=".8"/>`)}
+ a(31,`<rect x="70" y="128" width="220" height="94" fill="${C}"/>`);
+ // colunas
+ cols.forEach((x,i)=>a(6+i,`<rect x="${x-4}" y="128" width="8" height="94" fill="#D8C7A2" stroke="${L}" stroke-width=".8"/>`));
+ a(34,cols.map(x=>`<rect x="${x-6}" y="124" width="12" height="5" fill="#CDB991"/>`).join(''));
+ // portas e janelas
+ const jan=(x)=>`<rect x="${x}" y="150" width="40" height="34" fill="${D}" stroke="#CDB991" stroke-width="3"/><path d="M${x+20} 150v34M${x} 167h40" stroke="#CDB991" stroke-width="2"/>`;
+ a(16,`<rect x="158" y="166" width="44" height="56" fill="${D}" stroke="#CDB991" stroke-width="3"/>`);
+ a(17,`<rect x="162" y="170" width="36" height="52" fill="#4E7A63"/><circle cx="192" cy="198" r="2" fill="${C}"/>`);
+ a(18,jan(95));a(19,jan(225));
+ a(26,`<rect x="96.5" y="151.5" width="17" height="14" fill="${W}"/><rect x="116.5" y="151.5" width="17" height="14" fill="${W}"/><rect x="96.5" y="168.5" width="17" height="14" fill="${W}"/><rect x="116.5" y="168.5" width="17" height="14" fill="${W}"/>`);
+ a(27,`<rect x="226.5" y="151.5" width="17" height="14" fill="${W}"/><rect x="246.5" y="151.5" width="17" height="14" fill="${W}"/><rect x="226.5" y="168.5" width="17" height="14" fill="${W}"/><rect x="246.5" y="168.5" width="17" height="14" fill="${W}"/>`);
+ a(28,`<rect x="162" y="170" width="8" height="52" fill="${W}"/>`);
+ a(32,`<rect x="86" y="149" width="8" height="36" fill="#5E8C6A"/><rect x="136" y="149" width="8" height="36" fill="#5E8C6A"/><rect x="216" y="149" width="8" height="36" fill="#5E8C6A"/><rect x="266" y="149" width="8" height="36" fill="#5E8C6A"/>`);
+ // telhado
+ a(21,`<rect x="56" y="122" width="248" height="7" fill="#B98E62"/>`);
+ a(22,`<path d="M60 122L180 66L300 122M100 122L180 84L260 122M180 66V122" fill="none" stroke="#B98E62" stroke-width="3"/>`);
+ a(23,`<path d="M48 126L180 58V126Z" fill="${R}"/>`);
+ a(24,`<path d="M180 58L312 126H180Z" fill="${R2}"/>`);
+ a(33,`<path d="${[0,1,2,3].map(j=>{const y=74+j*13,dx=(y-58)*132/68;return `M${180-dx} ${y}H${180+dx}`}).join('')}" stroke="rgba(36,69,58,.3)" stroke-width="1.2"/>`);
+ a(25,`<path d="M44 128L180 56L316 128" fill="none" stroke="#6E472E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`);
+ a(29,`<circle cx="180" cy="100" r="9" fill="${W}" stroke="#CDB991" stroke-width="2.5"/>`);
+ // chão: terreno, estacas, piso
+ a(1,`<rect x="14" y="226" width="332" height="8" rx="2" fill="#6B8F78"/>`);
+ a(2,[66,294,176].map(x=>`<path d="M${x} 226V206" stroke="#CDB991" stroke-width="2.5" stroke-linecap="round"/>`).join('')+`<path d="M66 208H294" stroke="rgba(243,234,214,.5)" stroke-width="1"/>`);
+ a(5,`<rect x="62" y="220" width="236" height="7" rx="1.5" fill="${C2}" stroke="${L}" stroke-width=".8"/>`);
+ a(20,`<rect x="150" y="220" width="60" height="6" fill="#CDB991"/><circle cx="214" cy="178" r="3" fill="${W}"/>`);
+ a(35,`<rect x="146" y="224" width="68" height="5" fill="#BFA97F"/>`);
+ a(37,`<ellipse cx="62" cy="222" rx="16" ry="10" fill="#5E8C6A"/><ellipse cx="298" cy="222" rx="16" ry="10" fill="#5E8C6A"/>`);
+ a(39,`${[84,96,108,252,264,276].map((x,i)=>`<circle cx="${x}" cy="224" r="3" fill="${i%2?'#D9A7A0':'#EBD9A6'}"/>`).join('')}`);
+ a(36,`<path d="M180 230v4" stroke="#CDB991" stroke-width="10"/>`);
+ let g='';
+ if(!mini)g+=`<text x="180" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="${n>=40?C:'rgba(243,234,214,.35)'}" font-family="inherit">${n>=40?'Com Deus no centro':''}</text>`;
+ E.forEach(([d,s])=>{if(d<=n&&!((d===2||d===3)&&n>=11))g+=`<g class="${anim&&d===n?(d===40?'cteto':'cnovo'):''}">${s}</g>`});
+ g+=`<rect x="14" y="234" width="332" height="26" rx="3" fill="rgba(243,234,214,.22)"/>${mini?'':`<text x="180" y="251" text-anchor="middle" font-size="11" font-weight="700" fill="#F7F1E3" font-family="inherit">Alicerce: Cristo · 1Co 3.11</text>`}`;
+ return `<svg viewBox="0 0 360 264" role="img" aria-label="Minha casa: ${n} de 40 dias">${g}</svg>`;
 }
 function casaFimHTML(){
  const n=casaCount();if(!n)return '';const p=Math.floor((n-1)/5),b=(n-1)%5;let h,t,sub;
- if(n>=40){h='A casa está de pé.';t='40 dias. 8 pilares. 8 aprendizados. Uma construção para a vida inteira.';sub='A chuva vem para todas as casas. A diferença está no alicerce. Mt 7.24-27'}
- else if(b===4){h=`Pilar ${p+1} completo: ${PIL[p].n}`;t=`Ao final, eu ${PIL[p].g}`;sub=`Amanhã começa o Pilar ${p+2}: ${PIL[p+1].n}.`}
- else{h=`Mais um bloco no pilar ${PIL[p].n}`;t=CASA_T[n-1];sub=`Bloco ${b+1} de 5${b===3?' · Como Jesus fez':''}`}
- return `<div class="casafim"><div class="cfk">Dia ${n} concluído</div>${casaSVG(n,true,false)}<h3 class="cfh">${h}</h3><p class="cft">${t}</p><p class="cfs">${sub}</p></div>`;
+ if(n>=40){h='Minha casa está construída.';t='40 dias. 8 pilares. 8 aprendizados. Uma construção para a vida inteira.';sub='A chuva vem para todas as casas. A diferença está no alicerce. Mt 7.24-27'}
+ else if(b===4){h=`Pilar ${p+1} completo: ${CASA_PARTE[p].toLowerCase()}`;t=`Ao final, eu ${PIL[p].g}`;sub=`Amanhã começa o Pilar ${p+2}: ${PIL[p+1].n} · ${CASA_PARTE[p+1].toLowerCase()}.`}
+ else{h=CASA_T[n-1];t=`Pilar ${p+1} · ${PIL[p].n}: ${CASA_PARTE[p].toLowerCase()}`;sub=`Dia ${b+1} de 5 do pilar${b===3?' · Como Jesus fez':''}`}
+ return `<div class="casafim"><div class="cfk">Dia ${n} concluído · ${n} de 40</div>${casaSVG(n,true,false)}<h3 class="cfh">${h}</h3><p class="cft">${t}</p><p class="cfs">${sub}</p></div>`;
 }
-function casaMiniHTML(){const n=casaCount();return `<button class="casamini" type="button" onclick="casaAbrir()">${casaSVG(n,false,true)}<span class="cmt"><b>Minha casa</b><span>${n} de 40 blocos</span></span><span class="cmv">Ver ›</span></button>`}
+function casaMiniHTML(){const n=casaCount(),p=Math.min(7,Math.floor(n/5));return `<button class="casamini" type="button" onclick="casaAbrir()">${casaSVG(n,false,true)}<span class="cmt"><b>Minha casa</b><span>${n} de 40 dias · ${n>=40?'construída':CASA_PARTE[p].toLowerCase()}</span></span><span class="cmv">Ver ›</span></button>`}
 function casaAbrir(){
- const n=casaCount();const ov=document.createElement('div');ov.className='casaov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Minha casa');
- const pil=PIL.map((p,i)=>{const feitos=Math.max(0,Math.min(5,n-i*5));return `<details class="cop"${feitos>0&&feitos<5||(i===0&&n===0)?' open':''}><summary><span class="cpn">Pilar ${i+1}</span><span class="cpt">${p.n}</span><span class="cps">${feitos===5?'✓ Completo':feitos?feitos+' de 5':'—'}</span></summary><p class="cpf">${p.f}</p><ol>${p.d.map((d,k)=>`<li class="${i*5+k<n?'ok':''}"><b>Dia ${i*5+k+1}</b> ${d[0]}</li>`).join('')}</ol></details>`}).join('');
- ov.innerHTML=`<div class="casaovin"><button class="cox" type="button" aria-label="Fechar">✕</button><div class="cfk">Minha casa</div><h3 class="cfh" style="margin-top:4px">${n} de 40 blocos</h3>${casaSVG(n,false,false)}<p class="cfs" style="margin:6px 0 16px">${n>=40?'A casa está de pé.':'Cada dia concluído levanta um bloco. Quem pula um dia não fica com buraco.'}</p>${pil}</div>`;
+ const n=casaCount(),cur=Math.min(7,Math.floor(n/5));const ov=document.createElement('div');ov.className='casaov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Minha casa');
+ const FD=feitos();const pil=PIL.map((p,i)=>{const f=p.d.filter((_,k)=>FD.includes(i*5+k+1)).length;return `<details class="cop${i===cur&&n<40?' atual':''}"${i===cur&&n<40?' open':''}><summary><span class="cpn">${i+1}</span><span class="cpt">${p.n}<small>${CASA_PARTE[i]}</small></span><span class="cps">${f===5?'✓':f+' de 5'}</span></summary><p class="cpf">${p.f}</p><ol>${p.d.map((d,k)=>`<li class="${FD.includes(i*5+k+1)?'ok':''}" data-dia="${i*5+k+1}" role="button" tabindex="0" aria-label="Dia ${i*5+k+1}${FD.includes(i*5+k+1)?', feito. Tocar desmarca.':'. Tocar marca como feito.'}"><span class="ck"></span><b>Dia ${i*5+k+1}</b> ${d[0]}</li>`).join('')}</ol></details>`}).join('');
+ ov.innerHTML=`<div class="casaovin"><button class="cox" type="button" aria-label="Fechar">✕</button><div class="cfk">Minha casa</div><h3 class="cfh" style="margin:6px 0 10px">${n} de 40 dias</h3><div class="cbar"><b style="width:${n/40*100}%"></b></div>${casaSVG(n,false,false)}<p class="cfs" style="margin:0 0 4px">Para marcar um dia, toque na bolinha dele na lista.</p><p class="cfs" style="margin:4px 0 14px">${n>=40?'Minha casa está construída.':`Agora: ${CASA_PARTE[cur].toLowerCase()}. ${CASA_PSUB[cur]}`}</p>${pil}<p class="cfs" style="margin-top:14px">O alicerce já vem pronto: é Cristo. Cada dia concluído acrescenta uma parte. Quem pula um dia não fica com buraco.</p></div>`;
  document.body.appendChild(ov);ov.querySelector('.cox').onclick=()=>ov.remove();
 }
+
+function casaSVG(n,anim,mini){if(mini)return `<img class="c3dimg" data-n="${n}" alt="Minha casa: ${n} de 40 dias">`;return `<div class="c3d" data-n="${n}" role="img" aria-label="Minha casa em 3D: ${n} de 40 dias. Arraste para girar."></div>`}
+let C3_ST=0,C3_Q=[],C3_LAST=-1;
+function c3Load(cb){if(window.Casa3D||C3_ST===2)return cb();C3_Q.push(cb);if(C3_ST)return;C3_ST=1;const fim=ok=>{if(!ok){C3_ST=2;window.Casa3D=null}C3_Q.splice(0).forEach(f=>{try{f()}catch(e){}})};const a=document.createElement('script');a.src='three.min.js';a.onerror=()=>fim(false);a.onload=()=>{const b=document.createElement('script');b.src='casa3d.js';b.onerror=()=>fim(false);b.onload=()=>fim(!!window.Casa3D);document.head.appendChild(b)};document.head.appendChild(a)}
+function c3MountAll(){
+ document.querySelectorAll('.c3d:not([data-ok])').forEach(el=>{el.dataset.ok=1;const n=+el.dataset.n;const anim=(C3_LAST>=0&&n>C3_LAST)||(!!el.closest('.casafim')&&n>0);C3_LAST=n;
+  c3Load(()=>{if(!el.isConnected)return;let ok=false;try{ok=!!(window.Casa3D&&Casa3D.mount(el,n,anim))}catch(e){}if(!ok){el.innerHTML=casaSVG2D(n,anim,false);return}if(!(el.nextElementSibling&&el.nextElementSibling.classList.contains('girar'))){const g=document.createElement('p');g.className='girar';g.textContent='Arraste para os lados para girar a casa.';el.after(g)}})});
+ document.querySelectorAll('img.c3dimg:not([data-ok])').forEach(im=>{im.dataset.ok=1;c3Load(()=>{let u='';try{u=window.Casa3D?Casa3D.snap(+im.dataset.n):''}catch(e){}if(u)im.src=u;else if(im.isConnected)im.outerHTML=casaSVG2D(+im.dataset.n,false,true)})});
+}
+function c3Start(){new MutationObserver(c3MountAll).observe(document.body,{childList:true,subtree:true});c3MountAll()}
+if(document.body)c3Start();else addEventListener('DOMContentLoaded',c3Start);
+function casaMarcaDia(d){let F=feitos();if(F.includes(d))F=F.filter(x=>x!==d);else F.push(d);try{localStorage.setItem('fvp-feitos',JSON.stringify(F))}catch(e){}
+ const ov=document.querySelector('.casaov');const top=ov?ov.scrollTop:0;const abertos=ov?[...ov.querySelectorAll('details[open] li[data-dia]')].map(l=>+l.dataset.dia):[];if(ov)ov.remove();casaAbrir();const o2=document.querySelector('.casaov');const li=o2.querySelector(`li[data-dia="${d}"]`);if(li)li.closest('details').open=true;abertos.forEach(x=>{const l=o2.querySelector(`li[data-dia="${x}"]`);if(l)l.closest('details').open=true});o2.scrollTop=top}
+document.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('.casaov .cop li[data-dia]');if(li)casaMarcaDia(+li.dataset.dia)});
+document.addEventListener('keydown',e=>{const li=e.target.closest&&e.target.closest('.casaov .cop li[data-dia]');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();casaMarcaDia(+li.dataset.dia)}});
 function feitos(){try{return JSON.parse(localStorage.getItem('fvp-feitos')||'[]')}catch(e){return []}}
 function markDone(d){ritmoMark();const F=feitos();if(F.includes(d))return;F.push(d);try{localStorage.setItem('fvp-feitos',JSON.stringify(F));localStorage.setItem('fvp-acender',String(d))}catch(e){}}
 /* Novidades 21/11: nome, ritmo, favoritos */
