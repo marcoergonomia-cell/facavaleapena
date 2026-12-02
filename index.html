@@ -278,6 +278,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 /* Crise (sobrepõe tudo) */
 .crisis{position:absolute;inset:0;background:var(--paper);z-index:20;display:flex;flex-direction:column;padding:50px 22px 24px;gap:12px;overflow-y:auto}
 .crisis h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0;color:var(--help)}
+.lembo{display:flex;justify-content:space-between;align-items:center;gap:10px}.lembo span{color:var(--soft)}.lembo[aria-pressed=true]{border-color:var(--deep);border-width:1.5px}.lembk{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--deep)}.lembok{width:50px;height:50px;border-radius:50%;background:var(--deep);color:var(--deep-ink);font-size:26px;display:flex;align-items:center;justify-content:center}
 .sheet-bg{position:absolute;inset:0;background:rgba(10,20,18,.45);z-index:15;display:flex;align-items:flex-end}
 .sheet{background:var(--paper);width:100%;border-radius:24px 24px 0 0;padding:18px 20px 26px;display:grid;gap:10px}
 .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 6px}
@@ -1166,6 +1167,7 @@ const R={
    <details class="maisetp" ${etAberto()}><summary><span class="ab">Ver os 8 pilares</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(1).map((e,i)=>etp(e,i+1)).join('')}</div></details></div>
   <div class="prox hojec2">${passoHTML(passoHoje(d))}</div>
   <div class="jlinks">
+   <button data-lemb="1">${lembLinha()}</button>
    <button data-go="copia">Cópia da minha jornada ›</button>
    <button data-go="welcome">Sua jornada: Casamento · Trocar ›</button>
   </div>`;
@@ -1334,7 +1336,7 @@ function renderStep(){
   const cas=state.track==='cas', i=state.enc||0;
   const E=cas?CAS[i]:ENCS[i], N=E.screens.length+(E.noEnd?0:1), s=state.step; STEPS=Array(N);
   const name=cas?'Pilar 1 de 8 · Dia '+(i+1):'Estudo '+(i+1), dk=cas?'c1d'+(i+1):i;
-  if(s>=N){if(cas)markDone(i+1);else{ritmoMark();const IF=idFeitos();if(!IF.includes(i)){IF.push(i);lss('fvp-id-feitos',JSON.stringify(IF))}}view.innerHTML=(cas?casaFimHTML():'')+`<div style="padding-top:${cas?20:56}px;text-align:center">${cas?'':`<svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true" style="display:block;margin:0 auto 22px"><path d="M2 18c10 0 12-12 30-12s20 12 30 12" fill="none" stroke="var(--dawn)" stroke-width="1.6" stroke-linecap="round"/></svg>`}${cas?'':`<div class="steplabel" style="color:var(--soft)">${name} · concluído</div>`}<h3 class="t" style="margin-top:10px">Por hoje, é só isso.</h3><p class="sub" style="max-width:30ch;margin:8px auto 28px">${cas?'Leve o seu gesto com você. '+(FIM_AMANHA[i]||''):'Leve a pergunta com você. Amanhã tem mais um passo.'}</p><div class="stack">${cas&&CAS[i+1]?`<button class="btn" ${abreDia(i+2)}>Ver o Dia ${i+2}</button>`:''}<button class="btn ${cas?'ghost':''}" data-go="${cas?'etapa':'journey'}">Ver minha jornada</button></div></div>`;return;}
+  if(s>=N){if(cas)markDone(i+1);else{ritmoMark();const IF=idFeitos();if(!IF.includes(i)){IF.push(i);lss('fvp-id-feitos',JSON.stringify(IF))}}view.innerHTML=(cas?casaFimHTML():'')+`<div style="padding-top:${cas?20:56}px;text-align:center">${cas?'':`<svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true" style="display:block;margin:0 auto 22px"><path d="M2 18c10 0 12-12 30-12s20 12 30 12" fill="none" stroke="var(--dawn)" stroke-width="1.6" stroke-linecap="round"/></svg>`}${cas?'':`<div class="steplabel" style="color:var(--soft)">${name} · concluído</div>`}<h3 class="t" style="margin-top:10px">Por hoje, é só isso.</h3><p class="sub" style="max-width:30ch;margin:8px auto 28px">${cas?'Leve o seu gesto com você. '+(FIM_AMANHA[i]||''):'Leve a pergunta com você. Amanhã tem mais um passo.'}</p>${cas?lembCard():''}<div class="stack">${cas&&CAS[i+1]?`<button class="btn" ${abreDia(i+2)}>Ver o Dia ${i+2}</button>`:''}<button class="btn ${cas?'ghost':''}" data-go="${cas?'etapa':'journey'}">Ver minha jornada</button></div></div>`;return;}
   const head=`<div class="small" style="margin-top:4px">${name} · ${E.title}</div><div class="steps" data-estudo="1" style="grid-template-columns:repeat(${N},1fr)">${Array.from({length:N},(_,k)=>`<i class="${k<=s?'on':''}"${k<s?` data-volta="${k}" style="cursor:pointer"`:''}></i>`).join('')}</div>`;
   let body, next='Continuar';
   if(s<E.screens.length) body=E.screens[s]();
@@ -1532,6 +1534,47 @@ $('#langTop').onclick=()=>{closeOverlays();
  $('#sx').onclick=closeOverlays; $('#sb').onclick=e=>{if(e.target.id==='sb')closeOverlays()};
  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{$('#langCode').textContent=b.dataset.lang;closeOverlays()});
 };
+
+/* Lembrete diário (02/12): agenda do celular, sem servidor */
+const LEMB_URL=()=>/^https?:/.test(location.href)?location.origin+location.pathname:'https://marcoergonomia-cell.github.io/facavaleapena/';
+const lembHora=()=>lsg('fvp-lembrete');
+const lembFmt=h=>{const [a,b]=h.split(':');return (+a)+'h'+(b!=='00'?b:'')};
+const lembIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function lembCard(){if(lembHora())return '';const n=+lsg('fvp-lembrete-nao','0'),q=lsg('fvp-lembrete-nao-dia');if(n>=2||q===dloc())return '';
+ return `<div class="card lembc" style="text-align:left;margin:0 0 18px"><div style="font-weight:700">Quer que o seu celular lembre você amanhã?</div><div class="small" style="margin-top:4px">Escolha o horário que funciona na sua rotina.</div><div class="stack" style="gap:8px;margin-top:12px"><button class="btn" data-lemb="1">Escolher horário</button><button class="btn ghost" data-lemb-nao="1" style="border:0;padding:8px">Agora não</button></div></div>`}
+function lembLinha(){const h=lembHora();return h?`Lembrete diário: ${lembFmt(h)} · Mudar ›`:'Lembrete diário · Ativar ›'}
+function lembDatas(h){const [H,M]=h.split(':').map(Number);const d=new Date();d.setDate(d.getDate()+1);d.setHours(H,M,0,0);const e=new Date(d.getTime()+10*60000);const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';return [f(d),f(e)]}
+const LEMB_T='Faça Valer a Pena · seu passo de hoje';
+function lembICS(h){const [a,b]=lembDatas(h),u=LEMB_URL(),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Faca Valer a Pena//Lembrete//PT','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:fvp-lembrete-'+Date.now()+'@facavaleapena','DTSTAMP:'+now,'DTSTART:'+a,'DTEND:'+b,'RRULE:FREQ=DAILY;COUNT=40','SUMMARY:'+LEMB_T,'DESCRIPTION:Abra o app e faça o dia de hoje: '+u,'URL:'+u,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Seu passo de hoje','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function lembGoogle(h){const [a,b]=lembDatas(h);const p=new URLSearchParams({action:'TEMPLATE',text:LEMB_T,dates:a+'/'+b,details:'Abra o app e faça o dia de hoje: '+LEMB_URL(),recur:'RRULE:FREQ=DAILY;COUNT=40'});return 'https://calendar.google.com/calendar/render?'+p.toString()}
+function lembBaixar(h){const ics=lembICS(h);
+ if(lembIOS()){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
+ const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='lembrete-faca-valer-a-pena.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},4000)}
+function lembSheet(passo,h){closeOverlays();
+ const cur=h||lembHora()||'';let body='';
+ if(passo===1){const O=[['De manhã','07:00'],['No almoço','12:30'],['À noite','21:00']];
+  body=`<div class="k lembk">${lembHora()?'Lembrete atual: '+lembFmt(lembHora()):'Lembrete diário'}</div><div style="font-family:var(--display);font-size:1.3rem">Quer que o seu celular lembre você?</div><p class="small" style="margin:0">Escolha o horário que funciona na sua rotina.</p>
+  ${O.map(([n,v])=>`<button class="opt lembo" data-lh="${v}" aria-pressed="${cur===v}"><b>${n}</b><span>${lembFmt(v)}</span></button>`).join('')}
+  <label class="opt lembo" style="cursor:pointer"><b>Outro horário</b><input type="time" id="lemboutro" value="${cur&&!O.some(o=>o[1]===cur)?cur:'20:00'}" style="font:inherit;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--paper);color:var(--ink)"></label>
+  <button class="btn" id="lembok2" style="display:none">Usar este horário</button>
+  <button class="btn ghost" id="sx" style="border:0">${lembHora()?'Fechar':'Agora não'}</button>`}
+ else if(passo===2){const ios=lembIOS();const bi=`<button class="btn${ios?'':' ghost'}" id="lembios">iPhone (Calendário)</button>`,ba=`<button class="btn${ios?' ghost':''}" id="lemband">Android (Google Agenda)</button>`;
+  body=`<div class="k lembk">Lembrete às ${lembFmt(h)}</div><div style="font-family:var(--display);font-size:1.3rem">Onde você quer guardar?</div><p class="small" style="margin:0">O lembrete fica na agenda do seu celular. O app não recebe nenhum dado seu.</p>${ios?bi+ba:ba+bi}
+  <div class="card" style="margin:4px 0 0"><div style="font-weight:700;font-size:.92rem">Como vai aparecer</div><div class="small" style="margin-top:4px">Todo dia às ${lembFmt(h)}, por 40 dias:<br>“${LEMB_T}”</div></div>
+  <button class="btn ghost" id="lembvolta" style="border:0">Voltar</button>`}
+ else {body=`<div class="lembok">✓</div><div style="font-family:var(--display);font-size:1.3rem">Lembrete combinado.</div><p style="margin:0;line-height:1.5">Amanhã às ${lembFmt(h)} seu celular vai avisar. Toque no aviso e o app abre.</p><p class="small" style="margin:0">Se o horário não funcionar, você muda em <b>Minha jornada › Lembrete diário</b>. Se trocar, apague o lembrete antigo na agenda.</p><button class="btn" id="sx">Pronto</button>`}
+ screen.insertAdjacentHTML('beforeend',`<div class="sheet-bg" id="sb"><div class="sheet" role="dialog" aria-label="Lembrete diário"><div class="grab"></div>${body}</div></div>`);
+ const sx=$('#sx');if(sx)sx.onclick=()=>{if(passo===3){closeOverlays();if(CURV)go(CURV)}else closeOverlays()};
+ $('#sb').onclick=e=>{if(e.target.id==='sb')closeOverlays()};
+ document.querySelectorAll('[data-lh]').forEach(b=>b.onclick=()=>lembSheet(2,b.dataset.lh));
+ const io=$('#lemboutro');if(io){const ok=$('#lembok2');io.oninput=io.onchange=()=>{ok.style.display='block'};io.onfocus=()=>{ok.style.display='block'};ok.onclick=()=>{if(io.value)lembSheet(2,io.value)}}
+ const bi=$('#lembios');if(bi)bi.onclick=()=>{lss('fvp-lembrete',h);lembBaixar(h);setTimeout(()=>lembSheet(3,h),600)};
+ const ba=$('#lemband');if(ba)ba.onclick=()=>{lss('fvp-lembrete',h);window.open(lembGoogle(h),'_blank');setTimeout(()=>lembSheet(3,h),600)};
+ const lv=$('#lembvolta');if(lv)lv.onclick=()=>lembSheet(1)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lemb],[data-lemb-nao]');if(!b)return;
+ if(b.dataset.lembNao){lss('fvp-lembrete-nao',String(+lsg('fvp-lembrete-nao','0')+1));lss('fvp-lembrete-nao-dia',dloc());const c=b.closest('.lembc');if(c)c.remove();return}
+ lembSheet(1)});
 
 /* Dia 2 · duas árvores (26/11) */
 const BD=(()=>{
