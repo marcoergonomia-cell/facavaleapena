@@ -524,7 +524,7 @@ details.maisetp .fe{display:none}details.maisetp[open] .fe{display:inline}detail
 .atalhos svg{width:22px;height:22px;stroke:var(--deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .atalhos .ct{font-weight:500;color:var(--soft);font-size:.7rem}
 .atalhos .novo{position:absolute;top:8px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--dawn)}
-.dentry{border-top:1px solid var(--line);padding:12px 0}
+.dentry{border-top:1px solid var(--line);padding:12px 0}.dcard{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px 16px;margin-top:12px}.dcard .dh{font-size:.92rem;display:flex;gap:4px;flex-wrap:wrap}.dcard .dh span{margin-left:auto;color:var(--soft)}.dcard .dl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--deep);margin-top:12px}.dcard p{margin:4px 0 0;line-height:1.5}
 
 .ritmo.topo{border:0;background:none;margin:2px 0 4px;overflow:visible}
 .ritmo.topo .top{display:none}
@@ -1212,9 +1212,12 @@ const R={
    rd.readAsText(fl)};
  },
  diario(){
-  const N=casNotesAll();
-  view.innerHTML=`<h3 class="t" style="margin-top:6px">Meu diário</h3><p class="sub">O que você escreveu na jornada. Fica salvo só neste celular.</p>
-  ${N.length?N.map(([x,t])=>`<div class="dentry"><div class="small"><b>Dia ${x}${x>=2&&x<=4?' · Desafio: uma qualidade':''}</b>${dget('c1d'+x+'-data')?' · '+esc(dget('c1d'+x+'-data')):''}</div><p style="margin:4px 0 0;white-space:pre-wrap">${esc(t)}</p></div>`).join(''):`<div class="card" style="margin-top:10px"><p style="margin:0">Ainda não há anotações.</p><p class="small" style="margin:6px 0 0">Nos dias da jornada, o que você escrever aparece aqui.</p></div>`}`;
+  const D=diarioDias();
+  view.innerHTML=`<h3 class="t" style="margin-top:6px">Meu diário</h3><p class="sub">Seus passos e o que você escreveu na jornada. Fica salvo só neste celular.</p>
+  ${D.length?D.map(x=>`<div class="dcard"><div class="dh"><b>Dia ${x.d}</b> · ${esc(x.t)}${x.data?`<span>${esc(x.data)}</span>`:''}</div>
+   ${x.passo?`<div class="dl">Seu passo</div><p>${esc(x.passo)}</p>`:''}
+   ${x.foi?`<div class="dl">Como foi</div><p><b>${esc(x.foi)}</b>${x.foiTxt?`<br>${esc(x.foiTxt)}`:''}</p>`:(x.passo&&x.d<hoje()?`<div class="dl">Como foi</div><p class="small" style="margin:0">Você responde ao abrir o dia seguinte.</p>`:'')}
+   ${x.nota?`<div class="dl">Você escreveu</div><p style="white-space:pre-wrap">${esc(x.nota)}</p>`:''}</div>`).join(''):`<div class="card" style="margin-top:10px"><p style="margin:0">Seu diário começa no Dia 1.</p><p class="small" style="margin:6px 0 0">Cada dia concluído aparece aqui, com o passo que você escolheu e como foi.</p></div>`}`;
  },
  sabia(){
   const CU=curioMsg();try{localStorage.setItem('fvp-sabia-visto',new Date().toISOString().slice(0,10))}catch(e){}
@@ -1506,10 +1509,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(
 const etAberto=()=>{let v=null;try{v=localStorage.getItem('fvp-etapas-fechado')}catch(e){}return v==='1'?'':'open'};
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('maisetp')){try{localStorage.setItem('fvp-etapas-fechado',d.open?'0':'1')}catch(x){}}},true);
 
+function diarioDias(){const F=feitos(),N=Object.fromEntries(casNotesAll());const out=[];
+ for(let d=5;d>=1;d--){const v=lsg('fvp-volta-d'+d),dt=lsg('fvp-feito-data-'+d);const o={d,t:(CAS[d-1]||{}).title||'',data:dt?dt.slice(8,10)+'/'+dt.slice(5,7):'',passo:F.includes(d)?PASSO[d]():'',foi:v!==''&&VOLTA_O[+v]?VOLTA_O[+v][0]:'',foiTxt:dget('c1v'+d),nota:N[d]||''};
+  if(o.passo||o.foi||o.nota)out.push(o)}return out}
 const casNotesAll=()=>[1,2,3,4,5].map(x=>[x,x===1?[dget('c1d1'),dget('c1d1ideia'),dget('c1d1acaso'),dget('c1d1sim1'),dget('c1d1sim2'),dget('c1d1sim3')].filter(y=>y&&y.trim()).join(' · '):x===2?(()=>{try{const o=JSON.parse(localStorage.getItem('fvp-bd-d2')||'{}');return o.hk!=null?'Começar por: '+(['Carinho e demonstração de amor','Diálogo','Tempo de qualidade','Reconhecimento','Divisão das responsabilidades','Respeito nas discussões','Atenção e interesse','Confiança e transparência','Iniciativa e romantismo','Perdão e reconciliação'][o.hk]||''):''}catch(e){return ''}})():dget('c1d'+x)]).filter(x=>x[1].trim());
 const sabiaVisto=()=>{let v='';try{v=localStorage.getItem('fvp-sabia-visto')||''}catch(e){}return v===new Date().toISOString().slice(0,10)};
-function atalhosHTML(){const n=casNotesAll().length,g=favs().length;
- return `<div class="atalhos"><button data-go="diario"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M10 8h5M10 12h5"/></svg><span>Meu diário</span><span class="ct">${n?n+(n>1?' anotações':' anotação'):'Escrever'}</span></button><button data-go="sabia">${sabiaVisto()?'':'<i class="novo" aria-label="novo"></i>'}<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Você sabia?</span><span class="ct">1 por dia</span></button><button data-go="favs"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Guardados</span><span class="ct">${g?g:'Nenhum ainda'}</span></button></div>`}
+function atalhosHTML(){const n=diarioDias().length,g=favs().length;
+ return `<div class="atalhos"><button data-go="diario"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M10 8h5M10 12h5"/></svg><span>Meu diário</span><span class="ct">${n?n+(n>1?' dias':' dia'):'Abrir'}</span></button><button data-go="sabia">${sabiaVisto()?'':'<i class="novo" aria-label="novo"></i>'}<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Você sabia?</span><span class="ct">1 por dia</span></button><button data-go="favs"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Guardados</span><span class="ct">${g?g:'Nenhum ainda'}</span></button></div>`}
 function closeOverlays(){['#crisis','#sb'].forEach(s=>{const e=$(s);if(e)e.remove()})}
 
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.getAttribute('aria-disabled')==='true')return;
@@ -1549,9 +1555,10 @@ function voltaRender(i,name,E){const q=voltaQuando(i);
  <div class="card" style="margin-top:12px"><div class="steplabel" style="color:var(--soft)">Dia ${i} · você levou este passo</div><p style="margin:6px 0 0;line-height:1.5">${PASSO[i]()}</p></div>
  <div class="stack" style="gap:8px;margin-top:14px">${VOLTA_O.map((o,k)=>`<button class="opt" type="button" data-vi="${k}" aria-pressed="false"><b>${o[0]}</b></button>`).join('')}</div>
  ${VOLTA_O.map((o,k)=>`<div data-vr="${k}" hidden class="card" style="margin-top:14px;border-color:var(--dawn)"><div class="steplabel" style="color:var(--soft)">Do Mentor</div><p style="margin:4px 0 0;line-height:1.5">${o[1]}</p><p style="font-family:var(--display);font-size:1.08rem;line-height:1.4;margin:12px 0 0">${o[2]}</p><p class="small" style="margin:2px 0 0">${o[3]}</p><details class="ctx" style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">Saiba mais sobre este texto</summary><p style="margin-top:8px">${o[4]}</p></details></div>`).join('')}
+ <div id="vnota" hidden>${diaryBox('c1v'+i,'O que aconteceu, em uma frase. Ninguém mais vai ler.','Se quiser, anote como foi',1)}</div>
  <div class="navrow"><button class="btn ghost" id="back">Sair</button><button class="btn" id="next" disabled style="opacity:.45" title="Escolha uma opção para continuar">Continuar</button></div>`;
- let pick=null;
- view.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{pick=b.dataset.vi;view.querySelectorAll('[data-vi]').forEach(x=>x.setAttribute('aria-pressed',x===b));view.querySelectorAll('[data-vr]').forEach(d=>d.hidden=d.dataset.vr!==pick);const n=$('#next');n.disabled=false;n.style.opacity='';n.title=''});
+ {const t=view.querySelector('#vnota textarea');if(t)t.rows=2}bindDiary();let pick=null;
+ view.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{pick=b.dataset.vi;view.querySelectorAll('[data-vi]').forEach(x=>x.setAttribute('aria-pressed',x===b));view.querySelectorAll('[data-vr]').forEach(d=>d.hidden=d.dataset.vr!==pick);$('#vnota').hidden=false;const n=$('#next');n.disabled=false;n.style.opacity='';n.title=''});
  $('#back').onclick=()=>go('journey');
  $('#next').onclick=()=>{if(pick==null)return;lss('fvp-volta-d'+i,pick);renderStep();view.scrollTop=0}}
 /* Lembrete diário (02/12): agenda do celular, sem servidor */
