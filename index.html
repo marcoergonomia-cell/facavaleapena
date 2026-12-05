@@ -1770,7 +1770,9 @@ var S=null;
 function ld(){try{var x=JSON.parse(localStorage.getItem('fvp-aj')||'null');if(x&&x.a&&x.a.length===4)return x}catch(z){}return {a:[null,null,null,null],i:0,done:false}}
 function sv(){try{localStorage.setItem('fvp-aj',JSON.stringify(S))}catch(z){}}
 function lv(k){var c=S.a[k];if(c==null)return null;return Q[k].o[c][1]}
-function media(){var t=0;for(var k=0;k<3;k++){var v=lv(k);t+=(v==='n'||v==null)?0:v}return t/3}
+var SL=[3,1,1,2,3];/* nível da cena para cada sentimento: acompanhado, sozinho, cansado, saudade, ao lado */
+var SCAP=['Você se sente acompanhado.','Juntos, mas cada um sozinho por dentro.','Um puxa, o outro fica para trás.','Perto, com saudade do começo.','Caminhando lado a lado.'];
+function media(){var t=0,n=3;for(var k=0;k<3;k++){var v=lv(k);t+=(v==='n'||v==null)?0:v}if(S.a[3]!=null){t+=SL[S.a[3]];n=4}return t/n}
 function retr(){var m=media();return m>=2.5?2:m>=1.25?1:0}
 /* ---------- a cena ---------- */
 var ANG={3:0,2:8,1:13,0:19,n:16};
@@ -1810,9 +1812,9 @@ function qHTML(){var k=S.i;
 function pick(b){var k=S.i,j=+b.dataset.j,w=document.getElementById('ajb');b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel');S.a[k]=j;sv();
  var fala,bt;
  if(k<3){var o=Q[k].o[j];setScene(o[1],Q[k].nv,CAPL[o[1]]);fala=o[2];bt=k<2?'Próxima pergunta':'Última pergunta'}
- else{fala=SF[j];bt='Ver o retrato de hoje'}
+ else{fala=SF[j];bt='Ver o retrato de hoje';setScene(SL[j],null,SCAP[j].replace('acompanhado',g('acompanhado','acompanhada')))}
  w.querySelector('.ajr').innerHTML='<div class="card" style="margin-top:14px;border-color:var(--dawn)"><div class="steplabel" style="color:var(--soft)">Mentor</div><p style="margin:4px 0 0;line-height:1.55">'+e(fala)+'</p></div><button class="btn" type="button" onclick="AJ.nx()" style="width:100%;margin-top:12px">'+bt+'</button>';
- if(k<3)fvpVer(w.closest('.dyn').querySelector('.ajsc'),w.querySelector('.ajr .btn'));else setTimeout(function(){var r=w.querySelector('.ajr .btn');if(r)r.scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
+ fvpVer(w.closest('.dyn').querySelector('.ajsc'),w.querySelector('.ajr .btn'))}
 function top(){setTimeout(function(){var b=document.getElementById('ajb');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 function nx(){var w=document.getElementById('ajb');var it=w.closest('.dyn').querySelector('.ajintro');if(it)it.remove();
  if(S.i<3){S.i++;sv();w.innerHTML=qHTML();chips();if(S.i===3){var r=retr();setScene([0,2,3][r],null,'Agora, olhe para dentro.')}else setScene(3,Q[S.i].nv,'A vida segue, e chega outra nuvem.');top();return}
@@ -1823,13 +1825,17 @@ var RT=[
  {t:'Lado a lado.',m:'Que bonito ver isso! Mesmo com a rotina puxando, vocês caminham juntos. Isso não acontece por acaso: é uma escolha feita todos os dias. Reconheça o que vocês já construíram e proteja. Não deixe a correria roubar esse jeito de caminhar.',v:'“Um homem sozinho pode ser vencido, mas dois conseguem defender-se. Um cordão de três dobras não se rompe com facilidade.” Eclesiastes 4.12 (NVI). Na época, cordas eram feitas trançando fios. Muitos leem a terceira dobra como Deus no centro do casal: é Ele quem segura o que vocês já trançaram.'}];
 function final(){var r=retr();setScene([0,2,3][r],null,r===2?'O caminho de vocês está iluminado.':RT[r].t,r===2)}
 function doneHTML(){var r=retr(),R=RT[r];
- return '<div class="steplabel" style="color:var(--soft)">O retrato de hoje</div>'+(r===2?'<div class="ajcel">🎉 Vocês caminham juntos</div>':'')+'<h3 class="t" style="font-size:1.42rem;line-height:1.25;margin-top:6px">'+e(R.t)+'</h3><p style="margin:8px 0 0;line-height:1.5;color:var(--soft)">Isso não é nota. É um retrato de hoje, e retrato muda.</p>'+
+ return '<div class="steplabel" style="color:var(--soft)">O retrato de hoje</div>'+(r===2?'<div class="ajcel">🎉 Vocês caminham juntos</div>':'')+'<h3 class="t" style="font-size:1.42rem;line-height:1.25;margin-top:6px">'+e(R.t)+'</h3><p style="margin:8px 0 0;line-height:1.5;color:var(--soft)">Isso não é nota. É um retrato de hoje, e retrato muda.</p>'+nota()+
  '<div class="card" style="margin-top:12px;border-color:var(--deep);border-width:2px"><div class="steplabel" style="color:var(--soft)">Do Mentor para você</div><p style="margin:4px 0 0;line-height:1.55">'+e(R.m)+'</p><p class="small" style="margin:8px 0 0;line-height:1.5">'+e(R.v)+'</p></div>'+
  '<p class="small" style="margin-top:10px">Toque em Continuar.</p><button class="btn ghost" type="button" onclick="AJ.redo()" style="width:100%;margin-top:10px">Responder de novo</button>'}
+function nota(){var f=S.a[3];if(f==null)return '';var r=retr(),se=SENT()[f].toLowerCase(),t='';
+ if(SL[f]===3&&r<2)t='Você marcou que se sente '+se+'. Isso é um bom sinal: mesmo com a rotina puxando, existe uma ligação entre vocês. É dela que nasce o caminho de volta.';
+ else if(SL[f]<3&&r===2)t='Você marcou que se sente '+se+'. Mesmo caminhando juntos, isso merece ser dito. Conte na caminhada de hoje.';
+ return t?'<div class="card" style="margin-top:10px;border-color:var(--dawn)"><p style="margin:0;line-height:1.5">'+e(t)+'</p></div>':''}
 function redo(){S={a:[null,null,null,null],i:0,done:false};sv();var w=document.getElementById('ajb');w.innerHTML=qHTML();chips();setScene(3,Q[0].nv,'O plano de Deus: dois, lado a lado.');var n=document.getElementById('next');if(n){n.disabled=true;n.style.opacity=.45}top()}
 function boot(){setTimeout(function(){if(!document.getElementById('ajb'))return;chips();
  if(S.done){final();return}
- var k=S.i;if(k<3&&S.a[k]!=null){var o=Q[k].o[S.a[k]];setScene(o[1],Q[k].nv,CAPL[o[1]])}else if(k===3){setScene([0,2,3][retr()],null,'Agora, olhe para dentro.')}else setScene(3,Q[k].nv,'O plano de Deus: dois, lado a lado.')},30)}
+ var k=S.i;if(k<3&&S.a[k]!=null){var o=Q[k].o[S.a[k]];setScene(o[1],Q[k].nv,CAPL[o[1]])}else if(k===3){if(S.a[3]!=null)setScene(SL[S.a[3]],null,SCAP[S.a[3]]);else setScene([0,2,3][retr()],null,'Agora, olhe para dentro.')}else setScene(3,Q[k].nv,'O plano de Deus: dois, lado a lado.')},30)}
 function screen(){S=ld();boot();
  return '<div class="dyn"><div class="steplabel" style="color:var(--soft);margin-top:6px">A ideia foi de Deus · dinâmica</div><span class="dychip" style="background:#9C3149">❤ Emocional</span><h3 class="t" style="font-size:1.42rem;line-height:1.22;margin:6px 0 2px">Andar juntos.</h3><div class="ajtop">'+sceneSVG()+'</div><div class="ajchips"></div>'+
  (S.done||S.i>0?'':'<p class="ajintro" style="font-size:1.04rem;line-height:1.55;margin:8px 0 4px">No plano de Deus, os dois caminham lado a lado. Mas a vida traz as nuvens: celular, trabalho, contas, rotina. Responda pensando no dia a dia de vocês. A cena vai mostrar onde vocês estão hoje.</p>')+
