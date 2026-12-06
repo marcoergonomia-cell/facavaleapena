@@ -939,7 +939,7 @@ function casaSVG2D(n,anim,mini){
 function casaFimHTML(){
  const n=casaCount();if(!n)return '';const p=Math.floor((n-1)/5),b=(n-1)%5;let h,t,sub;
  if(n>=40){h='Minha casa está construída.';t='40 dias. 8 pilares. 8 aprendizados. Uma construção para a vida inteira.';sub='A chuva vem para todas as casas. A diferença está no alicerce. Mt 7.24-27'}
- else if(b===4){h=`Pilar ${p+1} completo: ${CASA_PARTE[p].toLowerCase()}`;t=`Ao final, eu ${PIL[p].g}`;sub=`Amanhã começa o Pilar ${p+2}: ${PIL[p+1].n} · ${CASA_PARTE[p+1].toLowerCase()}.`}
+ else if(b===4){h=`Pilar ${p+1} completo: ${CASA_PARTE[p].toLowerCase()}`;t=`Ao final, eu ${PIL[p].g}`;sub=`Próximo: Pilar ${p+2}, ${PIL[p+1].n}. Chega em breve.`}
  else{h=CASA_T[n-1];t=`Pilar ${p+1} · ${PIL[p].n}: ${CASA_PARTE[p].toLowerCase()}`;sub=`Dia ${b+1} de 5 do pilar${b===3?' · Como Jesus fez':''}`}
  return `<div class="casafim"><div class="cfk">Dia ${n} concluído · ${n} de 40</div>${casaSVG(n,true,false)}<h3 class="cfh">${h}</h3><p class="cft">${t}</p><p class="cfs">${sub}</p></div>`;
 }
@@ -1011,10 +1011,10 @@ const cultMarcados=()=>{let v=window.CV;if(!v||!v.length){try{v=JSON.parse(local
 const gD1=(html)=>{const m=cultMarcados(),c=m.length?m[0]:3,t=CULT_G[c]();if(!html)return t;return `${m.length?`<p class="small" style="margin:4px 0 2px">Você marcou hoje: ${CULT_N[c]}. Comece cultivando isso.</p>`:''}<p style="margin:4px 0 0">${t}</p>`};
 const TEMPO_G=['Que tal deixar o celular em outro cômodo por uma hora hoje à noite? Sem tela entre vocês.','Que tal tentar chegar um pouco mais cedo em casa hoje? E chegar inteiro, de corpo e de cabeça.','Que tal preparar um café da tarde para você e quem você ama? Sem pauta. Só sentar e conversar.','Que tal juntar a casa hoje: uma refeição sem televisão, uma volta, um jogo na mesa?','Que tal perguntar hoje "como você está, de verdade?" e só ouvir, sem olhar o relógio?'];
 const tD1=()=>{let v=null;try{v=localStorage.getItem('fvp-tempo-d1')}catch(e){}return (v!==null&&TEMPO_G[+v])?TEMPO_G[+v]:gD1()};
-const PASSO_ESC=d=>{try{return localStorage.getItem('fvp-'+({2:'d2passo',3:'d3passo',4:'d4falta',5:'d5passo'})[d]+'-txt')||null}catch(e){return null}};
-const PASSO={1:()=>sD1(),
+const PASSO_ESC=d=>{try{return localStorage.getItem('fvp-'+({1:'d1passo',2:'d2passo',3:'d3passo',4:'d4falta',5:'d5passo'})[d]+'-txt')||null}catch(e){return null}};
+const PASSO={1:()=>PASSO_ESC(1)||'Um momento a dois: um jantar, um passeio, uma noite de cinema ou uma noite em casa. Escolham uma data e vivam esse momento sem pressa.',
  2:()=>PASSO_ESC(2)||`Que tal escolher uma decisão desta semana e conversar primeiro ${ref('com')}, antes de ouvir qualquer outra pessoa?`,
- 3:()=>PASSO_ESC(3)||`Que tal separar 10 minutos hoje ${ref('com')} e perguntar: “O que a gente quer construir juntos neste ano?”`,
+ 3:()=>PASSO_ESC(3)||`Mostrar ao seu cônjuge, com as suas palavras, o que só existe porque vocês são dois.`,
  4:()=>PASSO_ESC(4)||`Que tal dizer a Jesus, numa frase, o que está faltando na sua casa hoje?`,
  5:()=>PASSO_ESC(5)||`Que tal escolher hoje um projeto pequeno para fazer ${ref('com')}?`};
 const SIM_G=[()=>`Que tal perguntar hoje ${ref('para')}: “Em que eu posso te ajudar hoje?” E depois fazer, sem reclamar e sem cobrar nada em troca.`,()=>`Que tal separar hoje 20 minutos só para ${ref('')}? Celular longe, TV desligada. Pode ser um café, uma caminhada, uma conversa na cozinha.`,()=>`Que tal escolher hoje uma decisão, pequena ou grande, e pedir a opinião de ${ref('')} antes de decidir? Pode ser o jantar, uma compra, um compromisso.`];
@@ -1241,7 +1241,7 @@ const R={
    return `<button role="listitem" class="degrau ${st} ${x===lit?'acende':''}" style="--i:${x-1}" ${abreDia(x)} aria-label="Dia ${x}${done?', feito':now?', hoje':''}"><span class="dn">Dia ${x}</span><span class="dt">${DN[x].split(' · ')[1]}</span><span class="ds">${done?'✓ Feito':now?'Hoje':''}</span></button>`}).join('')}</div>
   <p class="small" style="margin-top:10px">Se um dia ficar para trás, o degrau espera por você.</p>
   <details class="ctx" style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Saiba mais: os "Cânticos dos degraus"</summary><p style="margin-top:8px">Os Salmos 120 a 134 têm o título "Cântico dos degraus", também traduzido como "cântico de peregrinação". Segundo a tradição judaica, eram cantados pelos peregrinos que subiam a Jerusalém para as festas. A cidade fica no alto, e a viagem era feita em grupo, em família, um trecho de cada vez. Outra tradição liga o nome aos degraus do templo.</p></details>
-  <p class="small" style="margin-top:14px">Depois do Dia 5 vem a Etapa 2, que começa no Dia 6.</p>`;
+  <p class="small" style="margin-top:14px">Depois do Dia 5 vem o Pilar 2, que começa no Dia 6.</p>`;
  },
  encounter(){ renderStep(); },
  day(){
@@ -1539,7 +1539,7 @@ function W(){return document.getElementById('cxb')}
 function qHTML(){var who=S.mode,k=S.i,c=C[k],pos=who==='a'?S.a:S.b;
  var head=(who==='b'&&!S.link)?'<div class="card" style="margin-bottom:8px;background:var(--chip)"><b>Agora é a vez '+(S.link?'de você':'do seu cônjuge')+'.</b> '+(S.link?'Responda primeiro; depois aparecem os dois retratos.':'Responda sem olhar as respostas anteriores.')+'</div>':'';
  return head+'<div class="steplabel" style="color:var(--soft)">Caixa '+(k+1)+' de 4 · '+e(c.t)+'</div>'+dots(4,k)+scene(pos,k)
- +'<h3 class="t" style="font-size:1.28rem;line-height:1.3;margin-top:8px">'+e(c.q)+'</h3>'+opts(c.o,c.ord,'pick')+'<div class="dyr"></div><button class="btn dyseg" type="button" hidden onclick="CX2.nx()" style="width:100%;margin-top:14px">'+(k<3?'Próxima caixa':(who==='a'?'Continuar':'Ver os dois retratos'))+'</button>'}
+ +'<h3 class="t" style="font-size:1.28rem;line-height:1.3;margin-top:8px">'+e(c.q)+'</h3>'+opts(c.o,c.ord,'pick')+'<div class="dyr"></div><button class="btn dyseg" type="button" hidden onclick="CX2.nx()" style="width:100%;margin-top:14px">'+(k<3?'Próxima caixa':(who==='a'?'Última pergunta':'Ver os dois retratos'))+'</button>'}
 function pick(b){var c=C[S.i],o=c.o[+b.dataset.j],pos=S.mode==='a'?S.a:S.b,w=W();sel(b);pos[S.i]=o[1];if(S.mode==='a')S.ai[S.i]=+b.dataset.j;else S.bi[S.i]=+b.dataset.j;
  w.querySelector('.dysc').outerHTML=scene(pos,-1);w.querySelector('.dyr').innerHTML=mentor(o[2])+'<p class="small" style="margin-top:8px">'+e(c.v)+' (NVI)</p>';w.querySelector('.dyseg').hidden=false;if(window.fvpVer)fvpVer(w.querySelector('.dysc'),w.querySelector('.dyseg'))}
 function nx(){if(S.i<3){S.i++;W().innerHTML=qHTML();top();return}
@@ -1567,7 +1567,7 @@ function ret(){var sl=SENT[S.s][1];
  +'<button class="btn" type="button" onclick="CX2.esc()" style="width:100%;margin-top:16px">'+(all?'Escolher como cuidar da casa':'Escolher uma conversa')+'</button>';top()}
 /* ---------- escolher caixa + passo ---------- */
 var CUIDA=[['Honrar quem veio antes','Mande hoje uma mensagem para seu pai, sua mãe ou quem criou você, agradecendo por algo bom que você trouxe de lá para a sua casa. Deixar não é esquecer de onde veio.','“Honre seu pai e sua mãe.” Êxodo 20.12 (NVI)'],['Proteger o que está de pé','Combinem hoje, os dois, uma coisa que vocês não vão deixar a pressão mudar: uma decisão, um horário, um jeito de resolver as coisas. Escrevam e guardem.','“Guarde o seu coração, pois dele depende toda a sua vida.” Provérbios 4.23 (NVI)'],['Ajudar um casal que está começando','Pense em um casal que está no começo da mudança. Nesta semana, conte a eles uma coisa que ajudou vocês a fazer a casa de vocês. Sem dar lição, só contando.','“Uma geração contará à outra a grandiosidade dos teus feitos.” Salmos 145.4 (NVI)']];
-function cuida(b){sel(b);var j=+b.dataset.j,c=CUIDA[j];S.k=-1;document.getElementById('cxp').innerHTML='<div class="card" style="background:var(--deep);color:var(--deep-ink);border-color:var(--deep);margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Seu passo de hoje</div><p style="margin:6px 0 0;font-size:1.06rem;line-height:1.5">'+e(c[1])+'</p><p style="margin:8px 0 0;opacity:.9">'+e(c[2])+'</p></div>';en();try{localStorage.setItem('fvp-d2cx',JSON.stringify({a:S.a,s:S.s,k:-1,c:j}))}catch(x){}}
+function cuida(b){sel(b);var j=+b.dataset.j,c=CUIDA[j];S.k=-1;document.getElementById('cxp').innerHTML='<div class="card" style="background:var(--deep);color:var(--deep-ink);border-color:var(--deep);margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Seu passo de hoje</div><p style="margin:6px 0 0;font-size:1.06rem;line-height:1.5">'+e(c[1])+'</p><p style="margin:8px 0 0;opacity:.9">'+e(c[2])+'</p></div>';en();try{localStorage.setItem('fvp-d2cx',JSON.stringify({a:S.a,s:S.s,k:-1,c:j}));localStorage.setItem('fvp-d2passo-txt',c[1])}catch(x){}}
 function esc(){var fora=[0,1,2,3].filter(function(k){return S.a[k]!==2});var all=!fora.length;
  if(all){W().innerHTML='<div class="steplabel" style="color:var(--soft)">Cuidar do que já está de pé</div><h3 class="t" style="font-size:1.3rem;line-height:1.3;margin-top:6px">Escolha um jeito de cuidar da casa de vocês hoje.</h3><div class="stack" style="gap:8px;margin-top:10px">'+CUIDA.map(function(c,j){return '<button class="opt dyo" type="button" data-j="'+j+'" onclick="CX2.cuida(this)" style="text-align:left"><b>'+e(c[0])+'</b></button>'}).join('')+'</div><div id="cxp"></div>';top();return}
  W().innerHTML='<div class="steplabel" style="color:var(--soft)">Boas conversas para começar</div><h3 class="t" style="font-size:1.3rem;line-height:1.3;margin-top:6px">'+(all?'Todas as caixas estão em casa. Escolha uma para agradecer e cuidar.':'Não dá para resolver tudo de uma vez. Escolha uma caixa para conversar hoje.')+'</h3>'
@@ -1575,7 +1575,7 @@ function esc(){var fora=[0,1,2,3].filter(function(k){return S.a[k]!==2});var all
 function passo(b){sel(b);var k=+b.dataset.k;S.k=k;
  document.getElementById('cxp').innerHTML='<div class="card" style="background:var(--deep);color:var(--deep-ink);border-color:var(--deep);margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Seu passo de hoje · 10 minutos</div><p style="margin:6px 0 0;line-height:1.5">Para abrir: <i>“Fiz uma dinâmica sobre o que cada um trouxe para o casamento. Posso te fazer uma pergunta?”</i></p><p style="margin:8px 0 0;font-size:1.06rem;line-height:1.5">'+(S.a.every(function(x){return x===2})?'Mande hoje uma mensagem para seu pai, sua mãe ou quem criou você, agradecendo por algo que você trouxe de lá para a sua casa. Deixar não é esquecer de onde veio. (“Honre seu pai e sua mãe.” Êxodo 20.12)':e(C[k].p))+'</p><p style="margin:8px 0 0;opacity:.9">Se for só você por enquanto: você pode dar o primeiro passo.</p></div>'
  +'<div class="card" id="cxdois" style="margin-top:12px"><b>Quer ver como '+e(cj())+' enxerga essas caixas?</b><p class="small" style="margin:4px 0 0">Opcional. Nada sai do seu celular sem você decidir.</p><div class="stack" style="gap:8px;margin-top:10px"><button class="btn" type="button" onclick="CX2.passa()" style="width:100%">Passe o celular</button><button class="btn ghost" type="button" onclick="CX2.envia()" style="width:100%">Enviar para meu cônjuge</button><button class="btn ghost" type="button" onclick="CX2.agora()" style="width:100%">Agora não</button></div></div>';
- en();try{localStorage.setItem('fvp-d2cx',JSON.stringify({a:S.a,s:S.s,k:k}))}catch(x){}}
+ en();try{localStorage.setItem('fvp-d2cx',JSON.stringify({a:S.a,s:S.s,k:k}));localStorage.setItem('fvp-d2passo-txt',S.a.every(function(x){return x===2})?'Mandar uma mensagem para seu pai, sua mãe ou quem criou você, agradecendo por algo que você trouxe de lá para a sua casa.':'Conversa de 10 minutos sobre “'+C[k].t+'”: '+C[k].p)}catch(x){}}
 function agora(){document.getElementById('cxdois').innerHTML='<p style="margin:0">Tudo bem. Você pode dar o primeiro passo, e convidar outro dia.</p>'}
 /* ---------- a dois ---------- */
 function passa(){S.mode='b';S.i=0;S.b=[];S.bi=[];S.link=false;W().innerHTML=qHTML();top()}
@@ -1655,7 +1655,7 @@ function MQ(){return [
 ['Prefiro pular esta.','Tudo bem. Você pode voltar aqui quando quiser.','pul']]},
 {q:'Numa fase difícil, o que seu cônjuge fez que você nunca esqueceu?',f:'Talvez você nem saiba, mas naquele momento você...',pre:'Talvez você nem saiba, mas naquele momento você ',o:[
 ['Permaneceu ao meu lado quando tudo estava difícil.','Ficar quando tudo estava difícil é uma das formas mais fortes de amar.','ok'],
-['Acreditou em mim quando eu mesmo duvidei.','Quando alguém acredita em nós, a gente consegue ir mais longe.','ok'],
+['Acreditou em mim quando '+eu()+' duvidei.','Quando alguém acredita em nós, a gente consegue ir mais longe.','ok'],
 ['Assumiu responsabilidades quando eu não conseguia.','Assumir o que o outro não conseguia carregar também é unir.','ok'],
 ['Me ajudou a encontrar forças para continuar.','Às vezes o maior presente é alguém que nos ajuda a levantar.','ok'],
 ['Ainda estou esperando viver isso com você.','Isso também é honesto. Um tijolo que ainda falta não derruba a parede. Ele mostra onde construir.','esp'],
@@ -1726,7 +1726,7 @@ return '<div class="dyn"><div class="steplabel" style="color:var(--soft);margin-
  '<p style="font-family:var(--display);font-size:1.2rem;line-height:1.35;margin-top:16px">Continuem colocando, juntos, os próximos tijolos sobre o alicerce certo.</p></div>'}
 /* ---------- passo: mostre ao seu cônjuge ---------- */
 function msg(){return [0,1,2].map(frase).filter(Boolean).join('\n\n')||((eu()==='eu mesma')?'Obrigada':'Obrigado')+' por caminhar comigo. Quero continuar construindo a nossa história com você.'}
-function passo(){Q=MQ();S=ld();var m=msg();
+function passo(){Q=MQ();S=ld();var m=msg();try{localStorage.setItem('fvp-d3passo-txt','Mostrar ao seu cônjuge: “'+m.replace(/\n+/g,' ')+'”')}catch(z){}
 var h='<div class="dyn"><div class="steplabel" style="color:var(--soft);margin-top:6px">Seu passo de hoje</div><h3 class="t" style="font-size:1.45rem;line-height:1.3;margin-top:8px">Mostre ao seu cônjuge.</h3>';
 if(!m)return h+'<p style="font-size:1.08rem;line-height:1.55;margin:8px 0 0">Hoje você não colocou nenhum tijolo, e tudo bem. Que tal dizer para '+e(cj())+', com as suas palavras, uma coisa que você agradece na caminhada de vocês?</p><p class="small" style="margin-top:8px">Você pode voltar à dinâmica quando quiser.</p></div>';
 return h+'<p style="font-size:1.08rem;line-height:1.55;margin:6px 0 0">Talvez '+e(cj())+' nunca tenha ouvido isso de você. Revise a mensagem, se quiser, e escolha como entregar.</p>'+
@@ -1872,7 +1872,7 @@ function momR(k){var o=MO[k],dt='';try{dt=localStorage.getItem('fvp-aj-data')||'
  '<a class="btn ghost ajzap" style="display:block;text-align:center;margin-top:12px;text-decoration:none" target="_blank" rel="noopener" href="'+zap(k,dt)+'">Convidar '+e(cj())+' pelo WhatsApp</a>'}
 function zap(k,dt){var d='';if(dt){var p=dt.split('-');if(p.length===3)d=' no dia '+p[2]+'/'+p[1]}
  return 'https://wa.me/?text='+encodeURIComponent('Quero marcar um momento só nosso'+d+'. Pensei em '+MO[k][3]+'. Topa?')}
-function mom(b,k){b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel');try{localStorage.setItem('fvp-aj-momento',k)}catch(z){}
+function mom(b,k){b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel');try{localStorage.setItem('fvp-aj-momento',k);localStorage.setItem('fvp-d1passo-txt','Um momento a dois: '+MO[k][0].charAt(0).toLowerCase()+MO[k][0].slice(1)+'. Escolham uma data e vivam esse momento sem pressa.')}catch(z){}
  var r=b.closest('.dyn').querySelector('.ajmr');r.innerHTML=momR(k);setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'start'})},80)}
 function dt(i){try{localStorage.setItem('fvp-aj-data',i.value)}catch(z){}var k=0;try{k=+localStorage.getItem('fvp-aj-momento')||0}catch(z){}var a=i.closest('.dyn').querySelector('.ajzap');if(a)a.href=zap(k,i.value)}
 return {screen:screen,pick:pick,nx:nx,redo:redo,passo:passo,mom:mom,dt:dt}})();
@@ -2000,10 +2000,10 @@ function sheet(){
 const VIDK=k=>'fvp-vid-'+k;
 function vidCard(k,tt,sub,min){let ok=false;try{ok=localStorage.getItem(VIDK(k))==='1'}catch(e){}
  return ok?`<button class="mvid ok" data-vid="${k}" data-vt="${tt}"><span class="th"><i></i></span><span class="tx"><b>✓ Palavra do Mentor assistida</b><span>Rever ›</span></span></button>`
- :`<button class="mvid" data-vid="${k}" data-vt="${tt}"><span class="th"><i></i><em>${min} min</em></span><span class="tx"><b>Palavra do Mentor</b><span>${sub}</span></span></button>`}
+ :`<button class="mvid" data-vid="${k}" data-vt="${tt}"><span class="th"><i></i><em>em breve</em></span><span class="tx"><b>Palavra do Mentor</b><span>${sub}</span></span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;e.stopPropagation();
- const k=b.dataset.vid;screen.insertAdjacentHTML('beforeend',`<div class="vplayer" id="vplayer" role="dialog" aria-label="Vídeo do Mentor"><div class="small" style="color:#E8C27A;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Palavra do Mentor</div><h3 class="t" style="color:#F3EEE5;margin:6px 0 14px">${b.dataset.vt}</h3><div class="fr"><i></i></div><button class="btn" style="margin-top:18px" id="vclose">Fechar</button></div>`);
- $('#vclose').onclick=()=>{try{localStorage.setItem(VIDK(k),'1')}catch(x){};$('#vplayer').remove();go('journey')}},true);
+ const k=b.dataset.vid;screen.insertAdjacentHTML('beforeend',`<div class="vplayer" id="vplayer" role="dialog" aria-label="Vídeo do Mentor"><div class="small" style="color:#E8C27A;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Palavra do Mentor</div><h3 class="t" style="color:#F3EEE5;margin:6px 0 14px">${b.dataset.vt}</h3><div class="fr" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#F3EEE5;padding:18px;font-size:1.05rem">O vídeo do Mentor deste pilar chega em breve.</div><button class="btn" style="margin-top:18px" id="vclose">Fechar</button></div>`);
+ $('#vclose').onclick=()=>{$('#vplayer').remove();go('journey')}},true);
 const etAberto=()=>{let v=null;try{v=localStorage.getItem('fvp-etapas-fechado')}catch(e){}return v==='1'?'':'open'};
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('maisetp')){try{localStorage.setItem('fvp-etapas-fechado',d.open?'0':'1')}catch(x){}}},true);
 
