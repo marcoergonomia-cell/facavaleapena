@@ -1163,7 +1163,7 @@ const R={
   <h3 class="t jt">Minha jornada</h3>
   <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK?'5 de 40 dias · Pilar 1 concluído':`Dia ${d} de 40 · Pilar 1 de 8`}</div></button>${P1OK?`<button class="hojego" data-go="etapa"><span class="hk">Pilar 1 concluído · Origem</span><span class="ht">Pilar 2 · Aliança chega em breve</span><span class="hc">Rever o Pilar 1 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${casaMiniHTML()}
   <div class="stack" style="margin-top:12px">${etp(ETS[0],0)}
-   <details class="maisetp" ${etAberto()}><summary><span class="ab">Ver os 8 pilares</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(1).map((e,i)=>etp(e,i+1)).join('')}</div></details></div>
+   <details class="maisetp" ${etAberto()}><summary><span class="ab">Mais 7 pilares em breve</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(1).map((e,i)=>etp(e,i+1)).join('')}</div></details></div>
   <div class="prox hojec2">${passoHTML(passoHoje(d))}</div>
   <div class="jlinks">
    <button data-lemb="1">${lembLinha()}</button>
@@ -2003,8 +2003,8 @@ function vidCard(k,tt,sub,min){let ok=false;try{ok=localStorage.getItem(VIDK(k))
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;e.stopPropagation();
  const k=b.dataset.vid;screen.insertAdjacentHTML('beforeend',`<div class="vplayer" id="vplayer" role="dialog" aria-label="Vídeo do Mentor"><div class="small" style="color:#E8C27A;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Palavra do Mentor</div><h3 class="t" style="color:#F3EEE5;margin:6px 0 14px">${b.dataset.vt}</h3><div class="fr" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#F3EEE5;padding:18px;font-size:1.05rem">O vídeo do Mentor deste pilar chega em breve.</div><button class="btn" style="margin-top:18px" id="vclose">Fechar</button></div>`);
  $('#vclose').onclick=()=>{$('#vplayer').remove();go('journey')}},true);
-const etAberto=()=>{let v=null;try{v=localStorage.getItem('fvp-etapas-fechado')}catch(e){}return v==='1'?'':'open'};
-document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('maisetp')){try{localStorage.setItem('fvp-etapas-fechado',d.open?'0':'1')}catch(x){}}},true);
+const etAberto=()=>{let v=null;try{v=localStorage.getItem('fvp-pilares-abertos')}catch(e){}return v==='1'?'open':''};
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('maisetp')){try{localStorage.setItem('fvp-pilares-abertos',d.open?'1':'0')}catch(x){}}},true);
 
 function diarioDias(){const F=feitos(),N=Object.fromEntries(casNotesAll());const out=[];
  for(let d=5;d>=1;d--){const v=lsg('fvp-volta-d'+d),dt=lsg('fvp-feito-data-'+d);const o={d,t:(CAS[d-1]||{}).title||'',data:dt?dt.slice(8,10)+'/'+dt.slice(5,7):'',passo:F.includes(d)?PASSO[d]():'',foi:v!==''&&VOLTA_O[+v]?VOLTA_O[+v][0]:'',foiTxt:dget('c1v'+d),nota:N[d]||''};
