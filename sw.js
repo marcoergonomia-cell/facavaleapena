@@ -1,5 +1,5 @@
-// versão d7c422c55f: sempre busca a versão nova; sem internet, usa a guardada
-const C='fvp-d7c422c55f';
+// versão 6d929e7ed3: sempre busca a versão nova; sem internet, usa a guardada
+const C='fvp-6d929e7ed3';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
