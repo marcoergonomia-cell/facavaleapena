@@ -786,7 +786,7 @@ function go(k){
   const full = k==='welcome'||k==='season'||k==='seasonmsg'||k==='portal';
   tabs.hidden = full; $('#topbar').style.visibility = full?'hidden':'visible';
   [...tabs.children].forEach(b=>b.setAttribute('aria-current', b.dataset.go===k || ((k==='encounter'||k==='day'||k==='etapa'||k==='parte'||k==='favs'||k==='copia'||k==='diario'||k==='sabia')&&b.dataset.go==='journey')));
-  {const tab=[...tabs.children].some(b=>b.dataset.go===k);if(CURV&&CURV!==k)PREVV=CURV;CURV=k;const bt=document.getElementById('backTop');if(bt){bt.hidden=full||tab;bt.onclick=()=>go(PREVV&&PREVV!==k&&PREVV!=='welcome'?PREVV:'journey')}}
+  {const tab=[...tabs.children].some(b=>b.dataset.go===k);if(CURV&&CURV!==k)PREVV=CURV;CURV=k;const bt=document.getElementById('backTop');if(bt){bt.hidden=full||tab;bt.onclick=()=>go(['encounter','day','parte','etapa'].includes(k)||!PREVV||PREVV===k||['welcome','start'].includes(PREVV)?'journey':PREVV)}}
   renderWhy(k);
   R[k]();
   view.scrollTop=0;
