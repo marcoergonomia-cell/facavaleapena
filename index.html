@@ -1157,13 +1157,13 @@ const R={
   const open=abreDia(d);
   const ETS=[['Origem','Nosso casamento nasceu no coração de Deus.'],...CICLOS];
   const PT=PARTES[d]||[];
-  const P1OK=[1,2,3,4,5].every(x=>F.includes(x)),D6OK=F.includes(6);
-  const etp=([t,r],i)=>{const a=i*5+1,z=a+4,on=i<=1;return `<button class="etp ${on?'now':'locked'}" ${on?(i===1?abreDia(6):'data-go="etapa"'):'aria-disabled="true"'}><span class="eb">Pilar<b>${i+1}</b></span><span><span class="tt">${t}</span><br><span class="rf">Dias ${a} a ${z}<br>${r}</span></span><span class="small">${on?(i===1?(D6OK?'✓ Dia 6 feito ›':'Dia 6 liberado ›'):(P1OK?'✓ Concluído ›':'Em andamento ›')):'Em breve'}</span></button>`};
+  const P1OK=[1,2,3,4,5].every(x=>F.includes(x)),D6OK=F.includes(6),PA=P1OK?1:0;
+  const etp=([t,r],i)=>{const a=i*5+1,z=a+4,on=i<=1;return `<button class="etp ${on?'now':'locked'}" ${on?(i===1?abreDia(6):'data-go="etapa"'):'aria-disabled="true"'}><span class="eb">Pilar<b>${i+1}</b></span><span><span class="tt">${t}</span><br><span class="rf">Dias ${a} a ${z}<br>${r}</span></span><span class="small">${on?(i===1?(D6OK?'✓ Dia 6 feito ›':P1OK?'Dia 6 liberado ›':'Depois do Pilar 1 ›'):(P1OK?'✓ Concluído ›':'Em andamento ›')):'Em breve'}</span></button>`};
   view.innerHTML=`${ritmoTopo().replace('class="ritmo topo ',hojeGo(d,open)+' role="button" aria-label="Abrir o dia de hoje" class="ritmo topo semana ')}${saudHTML(1)}${atalhosHTML()}
   <h3 class="t jt">Minha jornada</h3>
   <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK&&D6OK?'6 de 40 dias · Dia 7 em breve':`Dia ${d} de 40 · Pilar ${d>5?2:1} de 8`}</div></button>${P1OK&&D6OK?`<button class="hojego" ${abreDia(6)}><span class="hk">Dia 6 concluído · Aliança</span><span class="ht">O Dia 7 chega em breve</span><span class="hc">Rever o Dia 6 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${casaMiniHTML()}
-  <div class="stack" style="margin-top:12px">${etp(ETS[0],0)}${etp(ETS[1],1)}
-   <details class="maisetp" ${etAberto()}><summary><span class="ab">Mais 6 pilares em breve</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(2).map((e,i)=>etp(e,i+2)).join('')}</div></details></div>
+  <div class="stack" style="margin-top:12px">${PA>0?`<details class="maisetp"><summary><span class="ab">Pilares concluídos (${PA})</span><span class="fe">Recolher os concluídos</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(0,PA).map((e,i)=>etp(e,i)).join('')}</div></details>`:''}${etp(ETS[PA],PA)}
+   <details class="maisetp" ${etAberto()}><summary><span class="ab">Mais ${7-PA} pilares em breve</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(PA+1).map((e,i)=>etp(e,i+PA+1)).join('')}</div></details></div>
   <div class="prox hojec2">${passoHTML(passoHoje(d))}</div>
   <div class="jlinks">
    <button data-lemb="1">${lembLinha()}</button>
