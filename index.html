@@ -1050,12 +1050,12 @@ const PDEF={2:[['Palavra do dia','1 min','pal'],['Desafio e escrita','4 min','de
 const pdef=d=>d>=5?PDEF[5]:PDEF[2];
 function partesFeitas(d){let o={};try{o=JSON.parse(lsg('fvp-partes','{}'))}catch(e){}return feitos().includes(d)?[0,1,2]:(o[d]||[])}
 function marcaParte(d,i){let o={};try{o=JSON.parse(lsg('fvp-partes','{}'))}catch(e){}const L=o[d]||[];if(!L.includes(i))L.push(i);o[d]=L;lss('fvp-partes',JSON.stringify(o));if(L.length>=pdef(d).length)markDone(d);else ritmoMark()}
-const HKIND={1:'Seu estudo de hoje',2:'Seu estudo de hoje',3:'Seu estudo de hoje',4:'Seu estudo de hoje',5:'Seu estudo de hoje'};
+const HKIND={1:'Seu estudo de hoje',2:'Seu estudo de hoje',3:'Seu estudo de hoje',4:'Seu estudo de hoje',5:'Seu estudo de hoje',6:'Seu estudo de hoje'};
 const TEMA={1:'O casamento nasceu de uma ideia de Deus.',2:'Deixa para unir.',3:'Unir: assumir juntos uma direção.',4:'Quando Jesus está em casa.',5:'Tornar-se uma só carne.'};
 function hojeGo(d,open){if(casEnc(d))return open;const F=partesFeitas(d),n=pdef(d).length;let i=0;while(i<n&&F.includes(i))i++;if(i>=n)i=0;return `data-go="parte" data-day="${d}" data-parte="${i}"`}
 function prowsHTML(d){const F=partesFeitas(d);return `<div class="prows">${pdef(d).map(([n,m,ic],i)=>{const ok=F.includes(i);return `<button class="prow ${ok?'ok':''}" data-go="parte" data-day="${d}" data-parte="${i}"><span class="pi" aria-hidden="true">${PICON[ic]}</span><span class="pn">${n}</span><span class="pm">${m}</span>${ok?'<span class="ck" aria-label="feito"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':''}</button>`}).join('')}</div>`}
-function hoje(){const F=feitos();for(let d=1;d<=5;d++)if(!F.includes(d))return d;return 5}
-const DN=['','Estudo · A ideia foi de Deus','Estudo · Deixa para unir','Estudo · Unir','Estudo · Quando Jesus está em casa','Estudo · Uma só carne'];
+function hoje(){const F=feitos();for(let d=1;d<=6;d++)if(!F.includes(d))return d;return 6}
+const DN=['','Estudo · A ideia foi de Deus','Estudo · Deixa para unir','Estudo · Unir','Estudo · Quando Jesus está em casa','Estudo · Uma só carne','Estudo · Mais que um contrato'];
 const R={
  welcome(){
   view.innerHTML=`<div style="padding:30px 2px 16px">
@@ -1157,13 +1157,13 @@ const R={
   const open=abreDia(d);
   const ETS=[['Origem','Nosso casamento nasceu no coração de Deus.'],...CICLOS];
   const PT=PARTES[d]||[];
-  const P1OK=[1,2,3,4,5].every(x=>F.includes(x));
-  const etp=([t,r],i)=>{const a=i*5+1,z=a+4,on=i===0;return `<button class="etp ${on?'now':'locked'}" ${on?'data-go="etapa"':'aria-disabled="true"'}><span class="eb">Pilar<b>${i+1}</b></span><span><span class="tt">${t}</span><br><span class="rf">Dias ${a} a ${z}<br>${r}</span></span><span class="small">${on?(P1OK?'✓ Concluído ›':'Em andamento ›'):'Em breve'}</span></button>`};
+  const P1OK=[1,2,3,4,5].every(x=>F.includes(x)),D6OK=F.includes(6);
+  const etp=([t,r],i)=>{const a=i*5+1,z=a+4,on=i<=1;return `<button class="etp ${on?'now':'locked'}" ${on?(i===1?abreDia(6):'data-go="etapa"'):'aria-disabled="true"'}><span class="eb">Pilar<b>${i+1}</b></span><span><span class="tt">${t}</span><br><span class="rf">Dias ${a} a ${z}<br>${r}</span></span><span class="small">${on?(i===1?(D6OK?'✓ Dia 6 feito ›':'Dia 6 liberado ›'):(P1OK?'✓ Concluído ›':'Em andamento ›')):'Em breve'}</span></button>`};
   view.innerHTML=`${ritmoTopo().replace('class="ritmo topo ',hojeGo(d,open)+' role="button" aria-label="Abrir o dia de hoje" class="ritmo topo semana ')}${saudHTML(1)}${atalhosHTML()}
   <h3 class="t jt">Minha jornada</h3>
-  <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK?'5 de 40 dias · Pilar 1 concluído':`Dia ${d} de 40 · Pilar 1 de 8`}</div></button>${P1OK?`<button class="hojego" data-go="etapa"><span class="hk">Pilar 1 concluído · Origem</span><span class="ht">Pilar 2 · Aliança chega em breve</span><span class="hc">Rever o Pilar 1 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${casaMiniHTML()}
-  <div class="stack" style="margin-top:12px">${etp(ETS[0],0)}
-   <details class="maisetp" ${etAberto()}><summary><span class="ab">Mais 7 pilares em breve</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(1).map((e,i)=>etp(e,i+1)).join('')}</div></details></div>
+  <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK&&D6OK?'6 de 40 dias · Dia 7 em breve':`Dia ${d} de 40 · Pilar ${d>5?2:1} de 8`}</div></button>${P1OK&&D6OK?`<button class="hojego" ${abreDia(6)}><span class="hk">Dia 6 concluído · Aliança</span><span class="ht">O Dia 7 chega em breve</span><span class="hc">Rever o Dia 6 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${casaMiniHTML()}
+  <div class="stack" style="margin-top:12px">${etp(ETS[0],0)}${etp(ETS[1],1)}
+   <details class="maisetp" ${etAberto()}><summary><span class="ab">Mais 6 pilares em breve</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(2).map((e,i)=>etp(e,i+2)).join('')}</div></details></div>
   <div class="prox hojec2">${passoHTML(passoHoje(d))}</div>
   <div class="jlinks">
    <button data-lemb="1">${lembLinha()}</button>
@@ -2106,7 +2106,7 @@ function send(t){
   view.scrollTop=view.scrollHeight;
   if(RISK.test(t)){setTimeout(crisis,500);return}
   if(ABUSE.test(t)){setTimeout(abuse,500);return}
-  const d=hoje(),P=PAL[d];
+  const d=hoje(),P=PAL[d]||PAL[5];
   const reply = /desafio/i.test(t)
    ? (d===1?'No Dia 1 não há desafio: é o dia do estudo "A ideia foi de Deus". Os desafios de escrita começam no Dia 3: escrever no seu diário uma qualidade que fez você escolher '+ref('')+'.':d<5?'O desafio dos dias 3 e 4 é escrever no seu diário uma qualidade que fez você escolher '+ref('')+', uma por dia. No Dia 5 você anota como foi.':'Hoje é dia de descanso. Você marca como foi o desafio (Fiz, Fiz em parte ou Ainda não) e escreve o que percebeu.')
    : /vers|b[ií]blia|ler|texto/i.test(t)
