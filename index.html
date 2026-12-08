@@ -431,7 +431,7 @@ h1,h2,h3.t,.motto{color:var(--title,var(--ink))}
 .prox{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);margin:0 0 16px}
 .prox .vid{aspect-ratio:16/9;background:linear-gradient(160deg,#1F4E4A,#14302D);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;color:#F3EEE5;box-sizing:border-box}
 .prox .vid .play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(243,238,229,.7);display:grid;place-items:center}
-.prox .vid .vk{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#E8C27A}
+.prox .vid .vk{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#E8AE4C}
 .prox .vid .vt{font-family:var(--display);font-size:1.25rem;line-height:1.25;margin-top:2px}
 .prox .vid .tm{position:absolute;right:12px;top:12px;font-size:.72rem;background:rgba(0,0,0,.28);padding:3px 9px;border-radius:999px}
 .prox .info{padding:14px 16px 16px}
@@ -442,7 +442,7 @@ h1,h2,h3.t,.motto{color:var(--title,var(--ink))}
 .fav{background:none;border:0;padding:4px;margin-left:8px;vertical-align:middle;cursor:pointer;color:var(--dawn);line-height:0;float:right}
 .fav svg{width:20px;height:20px}
 .fav[aria-pressed="true"] svg path{fill:currentColor}
-.word .fav{color:#E8C27A}
+.word .fav{color:#E8AE4C}
 .favitem{border-bottom:1px solid var(--line);padding:14px 0}
 .favitem p{font-family:var(--display);font-size:1.05rem;line-height:1.45;margin:0}
 .favitem .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.8rem;color:var(--soft)}
@@ -534,7 +534,7 @@ details.maisetp .fe{display:none}details.maisetp[open] .fe{display:inline}detail
 .ritmo.topo .dias i.feito::after{left:6px;top:3px;width:5px;height:9px}
 .ritmo.topo .dias i.hoje{width:24px;height:24px;margin-top:1px;background-size:16px}
 .hojec .passobox{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
-.nomod{margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,238,229,.18)}.nomod .ritmo.topo .dias div{color:rgba(243,238,229,.7)}.nomod .ritmo.topo .dias div.hj{color:#E8C27A}.nomod .ritmo.topo .dias i{border-color:rgba(243,238,229,.45)}.nomod .ritmo.topo .dias i.feito{background:#F3EEE5;border-color:#F3EEE5}.nomod .ritmo.topo .dias i.feito::after{border-color:#1F4E4A}.nomod .ritmo.topo .dias i.hoje{background-color:#F3EEE5}
+.nomod{margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,238,229,.18)}.nomod .ritmo.topo .dias div{color:rgba(243,238,229,.7)}.nomod .ritmo.topo .dias div.hj{color:#E8AE4C}.nomod .ritmo.topo .dias i{border-color:rgba(243,238,229,.45)}.nomod .ritmo.topo .dias i.feito{background:#F3EEE5;border-color:#F3EEE5}.nomod .ritmo.topo .dias i.feito::after{border-color:#1F4E4A}.nomod .ritmo.topo .dias i.hoje{background-color:#F3EEE5}
 .comoesta.slim{padding:10px 14px!important;font-size:.9rem}.prox button.vidbtn{border:0;width:100%;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end}
 .prox .vid .vtema{font-size:.88rem;opacity:.85;margin-top:4px;line-height:1.4}
 .prox .vid .vgo{align-self:flex-start;margin-top:10px;font-weight:700;font-size:.8rem;background:rgba(243,238,229,.95);color:#1F4E4A;padding:5px 12px;border-radius:999px}
@@ -599,7 +599,7 @@ body.cor-tsuave .mvid{color:#F3EEE5}
 .mod .mvid:not(.ok) .th em{z-index:1;background:rgba(0,0,0,.38);backdrop-filter:blur(4px);border:1px solid rgba(243,238,229,.18);font-weight:600}
 .mod .mvid:not(.ok) .tx{z-index:1;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(6,18,17,.78))}
 .mod .mvid:not(.ok) .tx b{font-family:var(--display);font-weight:400;font-size:1.18rem;letter-spacing:.005em}
-.mod .mvid:not(.ok) .tx span{color:#E8C27A;opacity:1;font-size:.78rem;font-weight:600;letter-spacing:.02em}
+.mod .mvid:not(.ok) .tx span{color:#E8AE4C;opacity:1;font-size:.78rem;font-weight:600;letter-spacing:.02em}
 .mod .mvid:not(.ok) .tx{padding:34px 74px 14px 14px!important}
 .mod .mvid:not(.ok) .tx b{font-size:1.08rem!important;white-space:nowrap}
 .mod .mvid:not(.ok) .th em{top:12px!important;left:12px!important;right:auto!important;bottom:auto!important}
@@ -2156,7 +2156,7 @@ function vidCard(k,tt,sub,min){let ok=false;try{ok=localStorage.getItem(VIDK(k))
  return ok?`<button class="mvid ok" data-vid="${k}" data-vt="${tt}"><span class="th"><i></i></span><span class="tx"><b>✓ Palavra do Mentor assistida</b><span>Rever ›</span></span></button>`
  :`<button class="mvid" data-vid="${k}" data-vt="${tt}"><span class="th"><i></i><em>em breve</em></span><span class="tx"><b>Palavra do Mentor</b><span>${sub}</span></span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(!b)return;e.stopPropagation();
- const k=b.dataset.vid;screen.insertAdjacentHTML('beforeend',`<div class="vplayer" id="vplayer" role="dialog" aria-label="Vídeo do Mentor"><div class="small" style="color:#E8C27A;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Palavra do Mentor</div><h3 class="t" style="color:#F3EEE5;margin:6px 0 14px">${b.dataset.vt}</h3><div class="fr" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#F3EEE5;padding:18px;font-size:1.05rem">O vídeo do Mentor deste pilar chega em breve.</div><button class="btn" style="margin-top:18px" id="vclose">Fechar</button></div>`);
+ const k=b.dataset.vid;screen.insertAdjacentHTML('beforeend',`<div class="vplayer" id="vplayer" role="dialog" aria-label="Vídeo do Mentor"><div class="small" style="color:#E8AE4C;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Palavra do Mentor</div><h3 class="t" style="color:#F3EEE5;margin:6px 0 14px">${b.dataset.vt}</h3><div class="fr" style="display:flex;align-items:center;justify-content:center;text-align:center;color:#F3EEE5;padding:18px;font-size:1.05rem">O vídeo do Mentor deste pilar chega em breve.</div><button class="btn" style="margin-top:18px" id="vclose">Fechar</button></div>`);
  $('#vclose').onclick=()=>{$('#vplayer').remove();go('journey')}},true);
 const etAberto=()=>{let v=null;try{v=localStorage.getItem('fvp-pilares-abertos')}catch(e){}return v==='1'?'open':''};
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('maisetp')){try{localStorage.setItem('fvp-pilares-abertos',d.open?'1':'0')}catch(x){}}},true);
@@ -2332,7 +2332,7 @@ go('welcome');
 .ritmo.semana .dias i.hoje{width:20px!important;height:20px!important;background-size:13px!important;margin-top:1px!important}
 .modgo{display:block;width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .hojego{display:flex;flex-direction:column;gap:3px;width:100%;margin-top:14px;padding:14px 16px;border:0;border-radius:14px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(243,238,229,.16);color:#F3EEE5;text-align:left;font:inherit;cursor:pointer}
-.hojego .hk{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#E8C27A;font-weight:700}
+.hojego .hk{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#E8AE4C;font-weight:700}
 .hojego .ht{font-family:var(--display);font-size:1.35rem;line-height:1.25}
 .hojego .hc{align-self:flex-start;margin-top:8px;background:#F3EEE5;color:#1F4E4A;border-radius:999px;padding:7px 16px;font-weight:700;font-size:.92rem}
 .hojego:active,.modgo:active{transform:scale(.99)}
