@@ -697,13 +697,13 @@ html,body{overflow-x:hidden;max-width:100%}
     <div class="screen" id="screen">
       <div class="status"><span>9:41</span><span>●●● 100%</span></div>
       <div class="topbar" id="topbar">
-        <span class="tbl"><button id="backTop" class="backtop" hidden aria-label="Voltar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="brand brandbtn" data-go="welcome" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Faça Valer a Pena</button></span>
+        <span class="tbl"><button id="backTop" class="backtop" hidden aria-label="Voltar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="brand brandbtn" data-go="welcome" data-home="1" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Faça Valer a Pena</button></span>
         <span style="display:flex;gap:6px;align-items:center"><button class="langbtn" id="langTop" aria-label="Idioma"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span id="langCode">PT</span></button><button class="helpbtn" id="helpTop" aria-label="Preciso de ajuda agora"><span class="dot"></span>Ajuda</button></span>
       </div>
       <div class="view" id="view"></div>
       <div id="composerSlot"></div>
       <nav class="tabs" id="tabs" aria-label="Menu do app">
-        <button data-go="welcome"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</button>
+        <button data-go="welcome" data-home="1"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</button>
         <button data-go="checkin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg>Hoje</button>
         <button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Dúvidas</button>
         <button data-go="journey"><svg viewBox="0 0 24 24"><path d="M5 20c2-6 5-4 7-9s4-6 7-7"/><circle cx="5" cy="20" r="1.5"/><circle cx="19" cy="4" r="1.5"/></svg>Jornada</button>
@@ -780,6 +780,7 @@ function filme(t){
 let CURV=null,PREVV=null;
 function go(k){
   window.__d6novo=true;
+  try{if(k!=='journey'&&k!=='welcome'&&!(history.state&&history.state.fvp))history.pushState({fvp:1},'')}catch(e){}
   closeOverlays();
   document.querySelectorAll('.filme').forEach(x=>x.remove());
   {const fx=document.querySelector('.fxall');if(fx&&k!=='seasonmsg'){fx.classList.add('out');setTimeout(()=>fx.remove(),1000)}}
@@ -2173,7 +2174,7 @@ function atalhosHTML(){const n=diarioDias().length,g=favs().length;
 function closeOverlays(){['#crisis','#sb'].forEach(s=>{const e=$(s);if(e)e.remove()})}
 
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.getAttribute('aria-disabled')==='true')return;
-  let k=g.dataset.go;
+  let k=g.dataset.go;if(g.dataset.home&&tget())k='journey';
   if(k==='start'){const t=tget();let ps='';try{ps=localStorage.getItem('fvp-portal-'+t)||''}catch(e){}k=g.dataset.trilha?'journey':((t&&!ps&&!g.dataset.portalOk)?'portal':(sget()?'checkin':'season'));if(g.dataset.trilha)setTimeout(()=>filme(g.dataset.trilha),0);}
   if(k==='encounter'){
    if(g.dataset.enc!=null){state.track=g.dataset.track||'cas';state.enc=+g.dataset.enc;state.step=0;state.ans={}}
@@ -2322,7 +2323,8 @@ const BD=(()=>{
  return {hub,cor,esc,fim,refaz,cena};
 })();
 applySeason();
-go('welcome');
+go(tget()?'journey':'welcome');
+try{history.replaceState({fvp:0},'');window.addEventListener('popstate',()=>{if(CURV&&CURV!=='journey'&&CURV!=='welcome'){go(tget()?'journey':'welcome')}})}catch(e){}
 </script>
 <script>document.body.classList.add("cor-verde");</script>
 <style>
