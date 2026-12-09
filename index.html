@@ -1381,7 +1381,7 @@ function voltaEstudo(k){guardaResp();state.step=Math.max(0,k);renderStep();view.
 document.addEventListener('click',e=>{const st=view.querySelector('.steps[data-estudo]');if(!st||!view.contains(e.target))return;
  const v=e.target.closest('[data-volta]');if(v){voltaEstudo(+v.dataset.volta);return}
  if(state.step<1&&e.target.closest('.steps')){go('journey');return}
- if(e.target.closest('button,a,input,textarea,select,label,summary,details,[contenteditable]'))return;
+ if(e.target.closest('button,a,input,textarea,select,label,summary,details,[contenteditable],.mb'))return;
  const r=view.getBoundingClientRect();if(e.clientX-r.left<r.width*.22){e.preventDefault();if(state.step<1)go('journey');else voltaEstudo(state.step-1)}});
 
 /* Trilha do casamento · Ciclo 1 */
