@@ -2354,29 +2354,27 @@ try{history.replaceState({fvp:0},'');window.addEventListener('popstate',()=>{if(
 .saud.lin .ola{font-size:1.3rem!important;line-height:1.25!important}
 .saud.lin .ola b{font-weight:400}
 </style>
-<script>try{P1X_FIX()}catch(x){};setTimeout(function(){if(/^#cx-[0-3]{4}$/.test(location.hash||"")){try{state.track="cas";state.enc=1;state.day=2;state.ans={};go("encounter");state.step=1;renderStep()}catch(x){console.error(x)}}},400)</script><script>/* fala do Mentor sendo escrita na hora (09/12) */
+<script>try{P1X_FIX()}catch(x){};setTimeout(function(){if(/^#cx-[0-3]{4}$/.test(location.hash||"")){try{state.track="cas";state.enc=1;state.day=2;state.ans={};go("encounter");state.step=1;renderStep()}catch(x){console.error(x)}}},400)</script><script>/* fala do Mentor aparecendo frase por frase, com esmaecer suave (09/12, prévia) */
 (function(){var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,DONE={};
 function vis(el){return !el.hidden&&el.offsetParent!==null&&!el.closest('[hidden]')}
 function K(el){return el.textContent.replace(/\s+/g,' ').trim()}
-function nodes(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue.trim())return 2;if(n.parentNode.closest('.steplabel,details,button,.mbdots,script,style'))return 2;return 1}}),a=[],n;while(n=w.nextNode())a.push(n);return a}
+function nodes(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue.trim())return 2;if(n.parentNode.closest('.steplabel,details,button,script,style'))return 2;return 1}}),a=[],n;while(n=w.nextNode())a.push(n);return a}
 function gate(el,on){[].slice.call(document.querySelectorAll('button')).forEach(function(b){
- if(on){if(b.closest('#topbar,#tabs')||!(el.compareDocumentPosition(b)&4)||el.contains(b)||b.dataset.mbg)return;b.dataset.mbg='1';b.dataset.mbo=b.style.opacity;b.dataset.mbp=b.style.pointerEvents;b.style.opacity='.35';b.style.pointerEvents='none'}
+ if(on){if(b.closest('#topbar,#tabs')||!(el.compareDocumentPosition(b)&4)||el.contains(b)||b.dataset.mbg)return;b.dataset.mbg='1';b.dataset.mbo=b.style.opacity;b.dataset.mbp=b.style.pointerEvents;b.style.transition='opacity .3s';b.style.opacity='.35';b.style.pointerEvents='none'}
  else if(b.dataset.mbg){b.style.opacity=b.dataset.mbo;b.style.pointerEvents=b.dataset.mbp;delete b.dataset.mbg;delete b.dataset.mbo;delete b.dataset.mbp}})}
-function type(el){var key=K(el);el.dataset.ty=key;if(RM||DONE[key])return;
- var ns=nodes(el);if(!ns.length)return;
- var parts=ns.map(function(n){var t=n.nodeValue,sp=document.createElement('span'),a=document.createElement('span'),h=document.createElement('span');sp.className='mbt';h.className='mbh';h.textContent=t;sp.appendChild(a);sp.appendChild(h);n.parentNode.replaceChild(sp,n);return {n:n,sp:sp,a:a,h:h,t:t}});
- var lab=el.querySelector('.steplabel'),dots=document.createElement('div');dots.className='mbdots';dots.innerHTML='<i></i><i></i><i></i>';
- var kids=[].slice.call(el.children).filter(function(c){return c!==lab});kids.forEach(function(c){c.dataset.mbd=c.style.display;c.style.display='none'});
- if(lab)lab.parentNode.insertBefore(dots,lab.nextSibling);else el.insertBefore(dots,el.firstChild);
- el.classList.add('mbtyping');gate(el,true);
- var total=parts.reduce(function(s,p){return s+p.t.length},0),step=Math.max(1,Math.ceil(total/130)),ms=Math.min(28,Math.max(14,3600/Math.ceil(total/step))),i=0,c=0,tm=null,ended=false;
- function show(){if(dots.parentNode)dots.parentNode.removeChild(dots);kids.forEach(function(c){c.style.display=c.dataset.mbd||'';delete c.dataset.mbd})}
- function fin(){if(ended)return;ended=true;clearTimeout(tm);clearInterval(tm);show();parts.forEach(function(p){if(p.sp.parentNode)p.sp.parentNode.replaceChild(p.n,p.sp)});el.classList.remove('mbtyping');el.removeEventListener('click',fin);DONE[key]=1;el.dataset.ty=K(el);gate(el,false)}
+function run(el){var key=K(el);el.dataset.ty=key;if(RM||DONE[key])return;var ns=nodes(el);if(!ns.length)return;
+ var segs=[],wraps=[];ns.forEach(function(n){var t=n.nodeValue,ch=t.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g)||[t],f=document.createDocumentFragment(),ws=[];
+  ch.forEach(function(c){var s=document.createElement('span');s.className='mbs';s.textContent=c;f.appendChild(s);if(c.trim())segs.push(s);ws.push(s)});n.parentNode.replaceChild(f,n);wraps.push({n:n,ws:ws})});
+ el.classList.add('mbtyping');gate(el,true);var gap=segs.length>6?420:650,i=0,tm,ended=false;
+ function fin(){if(ended)return;ended=true;clearTimeout(tm);segs.forEach(function(s){s.classList.add('on')});
+  setTimeout(function(){wraps.forEach(function(w){var p=w.ws[0]&&w.ws[0].parentNode;if(!p)return;p.insertBefore(w.n,w.ws[0]);w.ws.forEach(function(s){if(s.parentNode)s.parentNode.removeChild(s)})});el.dataset.ty=K(el)},450);
+  el.classList.remove('mbtyping');el.removeEventListener('click',fin);DONE[key]=1;gate(el,false)}
  el.addEventListener('click',fin);
- tm=setTimeout(function(){show();tm=setInterval(function(){if(!document.body.contains(el)){fin();return}var k=step;while(k>0&&i<parts.length){var p=parts[i],take=Math.min(k,p.t.length-c);c+=take;k-=take;p.a.textContent=p.t.slice(0,c);p.h.textContent=p.t.slice(c);if(c>=p.t.length){i++;c=0}}if(i>=parts.length)fin()},ms)},650)}
-function scan(){[].forEach.call(document.querySelectorAll('.mb'),function(el){if(el.classList.contains('mbtyping')||!vis(el))return;var key=K(el);if(key.length<12||el.dataset.ty===key)return;type(el)})}
+ (function nx(){if(ended)return;if(i>=segs.length){tm=setTimeout(fin,350);return}segs[i++].classList.add('on');tm=setTimeout(nx,gap)})()}
+function scan(){[].forEach.call(document.querySelectorAll('.mb'),function(el){if(el.classList.contains('mbtyping')||!vis(el))return;var key=K(el);if(key.length<12||el.dataset.ty===key)return;run(el)})}
+var st=document.createElement('style');st.textContent='.mb .mbs{opacity:0;transition:opacity .4s ease}.mb .mbs.on{opacity:1}';document.head.appendChild(st);
 var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;scan()},40)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
-setTimeout(scan,300)})();
+setTimeout(scan,250)})();
 </script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
