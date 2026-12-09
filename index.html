@@ -779,6 +779,7 @@ function filme(t){
 }
 let CURV=null,PREVV=null;
 function go(k){
+  window.__d6novo=true;
   closeOverlays();
   document.querySelectorAll('.filme').forEach(x=>x.remove());
   {const fx=document.querySelector('.fxall');if(fx&&k!=='seasonmsg'){fx.classList.add('out');setTimeout(()=>fx.remove(),1000)}}
@@ -1964,7 +1965,7 @@ function screen(){S=ld();ORD=Q.map(function(c){return shuf(c.o.length)});if(!S.d
  +'<div id="d6i"'+(S.done||S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Quatro perguntas. A balança mostra o que pesa mais na sua casa. Não é para condenar ninguém, nem para você carregar tudo sozinh'+a()+'.</p></div>'
  +'<div id="d6b">'+(S.done?doneHTML():qHTML())+'</div>'+(S.done?'':'<i data-r="d6" hidden></i>')+'</div>'}
 /* ---------- abertura surpresa: o contrato que ninguém assina ---------- */
-function abre(){var v=null,g=null;try{v=localStorage.getItem('fvp-d6a');g=localStorage.getItem('fvp-d6g')}catch(z){}
+function abre(){var v=null,g=null;try{if(window.__d6novo){window.__d6novo=false;localStorage.removeItem('fvp-d6a');localStorage.removeItem('fvp-d6g')}v=localStorage.getItem('fvp-d6a');g=localStorage.getItem('fvp-d6g')}catch(z){}
  return '<div class="dyn">'+lab6('Dia 6 · Pilar 2 · Aliança')+'<h3 class="t" id="d6h" style="font-size:1.45rem;line-height:1.25;margin-top:8px"'+(v?' hidden':'')+'>Antes de começar, leia este documento.</h3>'
  +'<div class="d6doc'+(v?' d6rasga':'')+'" id="d6doc"'+(v?' hidden':'')+'><div class="d6dt">Contrato de casamento</div>'
  +'<p><b>Cláusula 1.</b> Eu faço a minha parte, se você fizer a sua.</p><p><b>Cláusula 2.</b> Cada um anota o que dá e o que recebe.</p><p><b>Cláusula 3.</b> Este acordo vale enquanto me agradar.</p>'
