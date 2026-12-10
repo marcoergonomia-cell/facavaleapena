@@ -2890,7 +2890,51 @@ function run(el){el.dataset.mbr='1';if(RO)RO.observe(el);var ps=simple(el);if(!p
 function scan(){[].forEach.call(document.querySelectorAll('.mb'),function(el){if(el.dataset.mbr||!vis(el))return;run(el)})}
 var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;scan()},40)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 setTimeout(scan,250)})();
-</script>
+</script><!--fvp-microfone--><style>
+.fvMic{position:relative;display:block}
+.fvMic>textarea{display:block;padding-bottom:52px!important}
+.fvMicB{position:absolute;right:12px;bottom:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid #A9573F;background:#FAF0E2;color:#A9573F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fvMicB svg{width:19px;height:19px}
+.fvMicB.on{background:#A9573F;color:#FAF0E2}
+.fvMicS{font-size:.86rem;color:#5E625A;margin:6px 2px 0;line-height:1.4}
+.fvMicS .fvOn{color:#A9573F;font-weight:700;text-transform:none;letter-spacing:0;display:inline}
+</style><script>(function(){
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>';
+var AV='No Chrome, a voz é convertida em texto pelo Google.';
+var cur=null;
+function stopAll(){if(cur){try{cur.r.stop()}catch(e){}}}
+function bind(t){
+ if(t.dataset.fvmic)return;t.dataset.fvmic='1';
+ var w=document.createElement('span');w.className='fvMic';t.parentNode.insertBefore(w,t);w.appendChild(t);
+ var b=document.createElement('button');b.type='button';b.className='fvMicB';b.innerHTML=ICO;b.setAttribute('aria-label','Falar em vez de escrever');w.appendChild(b);
+ var st=document.createElement('p');st.className='fvMicS';st.hidden=true;w.parentNode.insertBefore(st,w.nextSibling);
+ b.addEventListener('click',function(ev){ev.preventDefault();
+  if(cur&&cur.t===t){stopAll();return}
+  stopAll();
+  var r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;
+  var base=t.value,fin='',on=true;
+  var max=parseInt(t.getAttribute('maxlength')||'0',10);
+  function put(x){var sep=base&&!/\s$/.test(base)?' ':'';var v=base+(x?sep+x:'');if(max&&v.length>max)v=v.slice(0,max);t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.scrollTop=t.scrollHeight}
+  r.onresult=function(e){var f='',im='';
+   for(var i=0;i<e.results.length;i++){var p=e.results[i][0].transcript.trim();if(!p)continue;
+    if(e.results[i].isFinal){if(f&&p.toLowerCase().indexOf(f.toLowerCase())===0)f=p;else f=f?f+' '+p:p}else im=im?im+' '+p:p}
+   fin=f;put((f+(im?' '+im:'')).trim())};
+  r.onerror=function(e){on=false;
+   if(e.error==='not-allowed'||e.error==='service-not-allowed'){st.innerHTML='Para falar, permita o uso do microfone para este site nas configurações do navegador.'}
+   else if(e.error==='no-speech'){st.innerHTML='Não ouvi nada. Toque no microfone e fale de novo.'}
+   else if(e.error==='network'){st.innerHTML='O ditado por voz precisa de internet. Tente de novo quando estiver conectado.'}
+   else if(e.error!=='aborted'){st.innerHTML='O microfone não funcionou agora. Você pode tentar de novo ou escrever.'}};
+  r.onend=function(){put(fin);b.classList.remove('on');b.setAttribute('aria-label','Falar em vez de escrever');if(on)st.innerHTML=AV;if(cur&&cur.r===r)cur=null};
+  try{r.start()}catch(e){return}
+  cur={r:r,t:t};b.classList.add('on');b.setAttribute('aria-label','Parar de falar');
+  st.hidden=false;st.innerHTML='<span class="fvOn">Ouvindo…</span> Toque no microfone para parar.<br>'+AV;
+ });
+}
+function scan(){[].forEach.call(document.querySelectorAll('textarea'),function(t){if(t.offsetParent!==null||t.closest('details'))bind(t)})}
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopAll()});
+var q=0;new MutationObserver(function(m){if(cur&&!document.body.contains(cur.t))stopAll();if(q)return;q=setTimeout(function(){q=0;scan()},60)}).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(scan,300)})();</script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
