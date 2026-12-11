@@ -1349,11 +1349,27 @@ const R={
  },
  diario(){
   const D=diarioDias();
-  view.innerHTML=`<h3 class="t" style="margin-top:6px">Meu diário</h3><p class="sub">Seus passos e o que você escreveu na jornada. Fica salvo só neste celular.</p>
+  view.innerHTML=`<h3 class="t" style="margin-top:6px">Meu diário</h3><p class="sub">Escreva o que quiser, quando quiser. Fica salvo só neste celular.</p>
+  <div class="card" style="margin-top:10px"><textarea id="dvNovo" rows="6" aria-label="Escrever no meu diário" placeholder="O que está no seu coração hoje? Só você vai ler." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:1rem;line-height:1.5;background:var(--paper);color:inherit;resize:vertical;box-sizing:border-box"></textarea>
+  <button type="button" class="btn" id="dvSalva" style="width:100%;margin-top:10px">Guardar no diário</button><p class="small" id="dvMsg" role="status" style="margin:8px 0 0"></p></div>
+  <div id="dvLista"></div>
+  <div class="steplabel" style="margin:22px 0 8px">Meus passos na jornada</div>
   ${D.length?D.map(x=>`<div class="dcard"><div class="dh"><b>Dia ${x.d}</b> · ${esc(x.t)}${x.data?`<span>${esc(x.data)}</span>`:''}</div>
    ${x.passo?`<div class="dl">Seu passo</div><p>${esc(x.passo)}</p>`:''}
    ${x.foi?`<div class="dl">Como foi</div><p><b>${esc(x.foi)}</b>${x.foiTxt?`<br>${esc(x.foiTxt)}`:''}</p>`:(x.passo&&x.d<hoje()?`<div class="dl">Como foi</div><p class="small" style="margin:0">Você responde ao abrir o dia seguinte.</p>`:'')}
    ${x.nota?`<div class="dl">Você escreveu</div><p style="white-space:pre-wrap">${esc(x.nota)}</p>`:''}</div>`).join(''):`<div class="card" style="margin-top:10px"><p style="margin:0">Seu diário começa no Dia 1.</p><p class="small" style="margin:6px 0 0">Cada dia concluído aparece aqui, com o passo que você escolheu e como foi.</p></div>`}`;
+  {const K='fvp-diario-livre',ler=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return []}},grava=L=>{try{localStorage.setItem(K,JSON.stringify(L));return true}catch(e){return false}};
+   const fd=iso=>{const d=new Date(iso);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+   const lista=()=>{const L=ler();$('#dvLista').innerHTML=L.length?`<div class="steplabel" style="margin:22px 0 8px">O que eu escrevi</div>`+L.map(n=>`<div class="dcard" data-dv="${esc(n.id)}"><div class="dh"><b>${esc(fd(n.data))}</b></div><p style="white-space:pre-wrap;margin:6px 0 0">${esc(n.txt)}</p><div style="display:flex;gap:16px;margin-top:8px"><button type="button" class="dvEd" style="border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:var(--deep);cursor:pointer">Editar</button><button type="button" class="dvAp" style="border:0;background:none;padding:6px 0;font:inherit;color:var(--soft);cursor:pointer">Apagar</button></div></div>`).join(''):'';
+    $('#dvLista').querySelectorAll('[data-dv]').forEach(c=>{const id=c.dataset.dv;
+     c.querySelector('.dvEd').onclick=()=>{const n=ler().find(x=>x.id===id);if(!n)return;c.innerHTML=`<div class="dh"><b>${esc(fd(n.data))}</b></div><textarea rows="6" aria-label="Editar anotação" style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:1rem;line-height:1.5;background:var(--paper);color:inherit;resize:vertical;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn ghost dvNo" style="flex:1">Cancelar</button><button type="button" class="btn dvOk" style="flex:1">Salvar</button></div>`;const t=c.querySelector('textarea');t.value=n.txt;
+      c.querySelector('.dvNo').onclick=lista;c.querySelector('.dvOk').onclick=()=>{const v=t.value.trim();const L=ler();const x=L.find(y=>y.id===id);if(x&&v){x.txt=v;grava(L)}lista()}};
+     c.querySelector('.dvAp').onclick=()=>{const p=c.querySelector('.dvAp');if(p.dataset.ok){grava(ler().filter(x=>x.id!==id));lista()}else{p.dataset.ok='1';p.textContent='Toque de novo para apagar';p.style.color='var(--risk,#B03A2E)'}}})};
+   $('#dvSalva').onclick=()=>{const t=$('#dvNovo'),v=t.value.trim();if(!v){$('#dvMsg').textContent='Escreva algo antes de guardar.';return}
+    const L=ler();L.unshift({id:Date.now().toString(36),data:new Date().toISOString(),txt:v});
+    if(grava(L)){t.value='';try{localStorage.removeItem(K+'-rascunho')}catch(e){};$('#dvMsg').textContent='Guardado no seu diário.';lista()}else $('#dvMsg').textContent='Não consegui guardar. Tente de novo.'};
+   const nv=$('#dvNovo');try{nv.value=localStorage.getItem(K+'-rascunho')||''}catch(e){};nv.addEventListener('input',()=>{try{localStorage.setItem(K+'-rascunho',nv.value)}catch(e){};$('#dvMsg').textContent=''});
+   lista()}
  },
  mapa(){
   view.innerHTML=`<h3 class="t" style="margin-top:6px">Retrato do casamento no Brasil</h3>`+MAPA.html();MAPA.ini();var c=view.querySelector('#mpsvg');if(c&&c.closest('.card')){c.closest('.card').style.marginTop='10px';var l=c.closest('.card').querySelector('.steplabel');if(l)l.remove()}
@@ -3072,7 +3088,7 @@ const etAberto=()=>{let v=null;try{v=localStorage.getItem('fvp-pilares-abertos')
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('maisetp')){try{localStorage.setItem('fvp-pilares-abertos',d.open?'1':'0')}catch(x){}}},true);
 
 function diarioDias(){const F=feitos(),N=Object.fromEntries(casNotesAll());const out=[];
- for(let d=5;d>=1;d--){const v=lsg('fvp-volta-d'+d),dt=lsg('fvp-feito-data-'+d);const o={d,t:(CAS[d-1]||{}).title||'',data:dt?dt.slice(8,10)+'/'+dt.slice(5,7):'',passo:F.includes(d)?PASSO[d]():'',foi:v!==''&&VOLTA_O[+v]?VOLTA_O[+v][0]:'',foiTxt:dget('c1v'+d),nota:N[d]||''};
+ for(let d=Math.max(5,...feitos().filter(x=>typeof x==='number'));d>=1;d--){const v=lsg('fvp-volta-d'+d),dt=lsg('fvp-feito-data-'+d);const o={d,t:(CAS[d-1]||{}).title||'',data:dt?dt.slice(8,10)+'/'+dt.slice(5,7):'',passo:F.includes(d)&&PASSO[d]?PASSO[d]():'',foi:v!==''&&VOLTA_O[+v]?VOLTA_O[+v][0]:'',foiTxt:dget('c1v'+d),nota:N[d]||''};
   if(o.passo||o.foi||o.nota)out.push(o)}return out}
 const casNotesAll=()=>[1,2,3,4,5].map(x=>[x,x===1?[dget('c1d1'),dget('c1d1ideia'),dget('c1d1acaso'),dget('c1d1sim1'),dget('c1d1sim2'),dget('c1d1sim3')].filter(y=>y&&y.trim()).join(' · '):x===2?(()=>{try{const o=JSON.parse(localStorage.getItem('fvp-bd-d2')||'{}');return o.hk!=null?'Começar por: '+(['Carinho e demonstração de amor','Diálogo','Tempo de qualidade','Reconhecimento','Divisão das responsabilidades','Respeito nas discussões','Atenção e interesse','Confiança e transparência','Iniciativa e romantismo','Perdão e reconciliação'][o.hk]||''):''}catch(e){return ''}})():dget('c1d'+x)]).filter(x=>x[1].trim());
 const sabiaVisto=()=>{let v='';try{v=localStorage.getItem('fvp-sabia-visto')||''}catch(e){}return v===new Date().toISOString().slice(0,10)};
