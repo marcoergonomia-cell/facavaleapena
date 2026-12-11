@@ -922,7 +922,7 @@ function card(){
  var k='';try{k=localStorage.getItem('fvp-uf')||''}catch(z){}
  var u=D.U[k];
  var mini='<svg viewBox="0 0 '+D.W+' '+D.H+'" aria-hidden="true" style="width:64px;height:auto;flex:none">'+Object.keys(D.U).map(function(x){return '<path d="'+D.U[x].p+'" style="fill:'+(x===k?'#1F4E4A':'var(--chip)')+';stroke:#1F4E4A;stroke-width:'+(x===k?'2':'1.4')+';stroke-linejoin:round"/>'}).join('')+'</svg>';
- var t='Como está o casamento no seu estado?';
+ var t='Retrato do casamento no Brasil';
  var l=u?u.n+' · '+f(u.c)+' casamentos em 2025':'Toque para ver o mapa de 2025.';
  return '<button type="button" class="card mpcard" data-go="mapa" style="display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-top:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit">'
  +'<div style="flex:1;min-width:0">'
@@ -1356,12 +1356,12 @@ const R={
    ${x.nota?`<div class="dl">Você escreveu</div><p style="white-space:pre-wrap">${esc(x.nota)}</p>`:''}</div>`).join(''):`<div class="card" style="margin-top:10px"><p style="margin:0">Seu diário começa no Dia 1.</p><p class="small" style="margin:6px 0 0">Cada dia concluído aparece aqui, com o passo que você escolheu e como foi.</p></div>`}`;
  },
  mapa(){
-  view.innerHTML=`<h3 class="t" style="margin-top:6px">Como está o casamento no seu estado?</h3>`+MAPA.html();MAPA.ini();var c=view.querySelector('#mpsvg');if(c&&c.closest('.card')){c.closest('.card').style.marginTop='10px';var l=c.closest('.card').querySelector('.steplabel');if(l)l.remove()}
+  view.innerHTML=`<h3 class="t" style="margin-top:6px">Retrato do casamento no Brasil</h3>`+MAPA.html();MAPA.ini();var c=view.querySelector('#mpsvg');if(c&&c.closest('.card')){c.closest('.card').style.marginTop='10px';var l=c.closest('.card').querySelector('.steplabel');if(l)l.remove()}
  },
  sabia(){
   const CU=curioMsg();try{localStorage.setItem('fvp-sabia-visto',new Date().toISOString().slice(0,10))}catch(e){}
   view.innerHTML=`<h3 class="t" style="margin-top:6px">Você sabia?</h3><p class="sub">Uma curiosidade sobre o casamento a cada dia.</p>
-  <div class="card curio" style="margin-top:10px"><p class="cq" style="font-family:var(--display);font-size:1.2rem;line-height:1.35;margin:0">${CU.q}</p><details style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Ver a resposta</summary><p>${CU.a}</p><p>${CU.b}</p></details></div>`+'<button type="button" class="card" data-go="mapa" style="display:block;width:100%;text-align:left;margin-top:16px;cursor:pointer;font:inherit;color:inherit"><p style="margin:0;font-weight:700">Como está o casamento no seu estado?</p><p style="margin:6px 0 0;font-weight:700;color:#1F4E4A">Ver o mapa ›</p></button>';
+  <div class="card curio" style="margin-top:10px"><p class="cq" style="font-family:var(--display);font-size:1.2rem;line-height:1.35;margin:0">${CU.q}</p><details style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Ver a resposta</summary><p>${CU.a}</p><p>${CU.b}</p></details></div>`+'<button type="button" class="card" data-go="mapa" style="display:block;width:100%;text-align:left;margin-top:16px;cursor:pointer;font:inherit;color:inherit"><p style="margin:0;font-weight:700">Retrato do casamento no Brasil</p><p style="margin:6px 0 0;font-weight:700;color:#1F4E4A">Ver o mapa ›</p></button>';
  },
  favs(){
   const F=favs();
