@@ -3096,7 +3096,7 @@ function atalhosHTML(){const n=diarioDias().length,g=favs().length;
  return `<div class="atalhos"><button data-go="diario"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M10 8h5M10 12h5"/></svg><span>Meu diário</span><span class="ct">${n?n+(n>1?' dias':' dia'):'Abrir'}</span></button><button data-go="sabia">${sabiaVisto()?'':'<i class="novo" aria-label="novo"></i>'}<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Você sabia?</span><span class="ct">1 por dia</span></button><button data-go="favs"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Guardados</span><span class="ct">${g?g:'Nenhum ainda'}</span></button></div>`}
 function closeOverlays(){['#crisis','#sb'].forEach(s=>{const e=$(s);if(e)e.remove()})}
 
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.getAttribute('aria-disabled')==='true')return;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.getAttribute('aria-disabled')==='true')return;if(g.tagName==='A'&&g.getAttribute('href')==='#')e.preventDefault();
   let k=g.dataset.go;if(g.dataset.home&&tget())k='journey';
   if(k==='start'){const t=tget();let ps='';try{ps=localStorage.getItem('fvp-portal-'+t)||''}catch(e){}k=g.dataset.trilha?'journey':((t&&!ps&&!g.dataset.portalOk)?'portal':(sget()?'checkin':'season'));if(g.dataset.trilha)setTimeout(()=>filme(g.dataset.trilha),0);}
   if(k==='encounter'){
