@@ -1,0 +1,86 @@
+# Faça Valer a Pena · Guia de como trabalhamos
+
+> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 14/12/2026.
+
+## 1. O que é o app
+- Jornada **"40 dias de jornada a dois"** (subtítulo "Comece por você."), para casais: **mentoria cristã com princípios bíblicos**. Não é psicologia, terapia nem terapia de casal.
+- Público: acolher quem está começando, fortalecer quem está casado e receber quem já viveu uma separação. "A mensagem cristã não precisa perder sua convicção para transmitir graça."
+- O **Mentor** é uma pessoa real (Marco Aurélio, líder e mentor cristão). Uma IA nunca se chama "Mentor" e sempre deixa claro que é IA.
+- Frase-mestra: "Resgate sua identidade. Redescubra seu propósito. Persevere na sua jornada."
+
+## 2. Regra de ouro
+**Pegar UMA verdade e transformar em UM passo.** Ensinar a Bíblia inteira é papel do estudo, do grupo e do devocional, não do app.
+- Teste de cada tela: "lendo só esta tela, a pessoa sabe o que fazer hoje?"
+- Uma ideia por tela. História bíblica só do tamanho da aplicação. Nada de "virar um livro".
+- Ritmo do dia: acolher → ouvir (1-2 perguntas) → ensinar curto → ferramenta → passo de hoje.
+- Menos dinâmicas por dia. Telas finais não repetem o que já foi lido: o conteúdo avança.
+- Cada dia é um bloco do pilar, com progressão explícita. Nunca aleatório.
+
+## 3. Limites que nunca mudam
+- Nunca usar: TCC, terapia, sessão, clínico, tratamento, anamnese, diagnóstico. Sem nota, sem rótulo da pessoa.
+- Não promete cura nem resultado. Promessa bíblica nunca vira garantia (Rm 8.28 = bem, não problema resolvido). "40 dias" é símbolo, não prazo.
+- A fé nunca é causa do sofrimento nem substituta de tratamento.
+- **Crise** (falas de suicídio, risco): a mentoria para e encaminha na hora: SAMU 192, UPA ou pronto-socorro; CVV 188 como apoio emocional.
+- **Violência**: nunca usar a Bíblia para manter alguém em risco. O botão Ajuda da tela Apoio já mostra 190 / Ligue 180. Não colocar aviso 190/180 dentro das telas dos dias.
+- Ressalva "não falo de agressão, ameaça ou coação" aparece **uma vez só no app** (Dia 10). Repetida soa programada.
+- Nunca supor nada da vida da pessoa (nem que tem fé). Múltipla escolha libera com qualquer resposta.
+- Bíblia: NVI. Todo texto bíblico com contexto curto (quem falou, para quem, por quê) e o versículo tem que ser do tema (não usar versículo fora de contexto).
+
+## 4. Tom e voz do Mentor
+- Sério, acolhedor, direto. **Sem poesia**, sem piada, sem narrar o que a imagem já mostra. Personagens falam; a pessoa percebe.
+- O Mentor fala em **1ª pessoa, conversando**, e sempre fundamentado na Bíblia.
+- Alternar um recurso por fala, sem padrão repetido: citação apresentada · versículo com gancho curto · analogia do dia a dia · só texto direto.
+- Citação nunca "jogada": o Mentor apresenta antes. Ex.: *"Gosto muito de uma frase de Agostinho que diz assim: 'O que é pequeno é pequeno; mas ser fiel no pequeno é grande.'"* Máx. 1 citação por tela, depois da Bíblia, com autor conferido.
+- Perguntas que puxam ("Faz sentido?", "Percebe?") são raras e só depois de um raciocínio. Nunca "Faz sentido para você?".
+- Termos fortes e precisos: "transferir responsabilidade" (nunca "empurrar").
+- Exemplo de fala no tom (Dia 7): *"Adão não nega que comeu, só muda o endereço da culpa…"* · destaque: *"A culpa procura um culpado."*
+- Atitudes de Jesus sempre em **língua de casamento** (quem não é cristão precisa se enxergar). Pergunta central de cada pilar: **"Como podemos reproduzir no casamento a maneira como Jesus agiu?"**
+
+## 5. Perguntas e dinâmicas
+- Dia = Consciência → Identificação → Compreensão bíblica → Transformação.
+- Perguntas concretas, de cena ("Pense na última vez em que…"), 1 dimensão cada. Opções sem resposta "certa", embaralhadas, nunca frequência/nota, nunca sim/não. Sempre "Nunca conversamos sobre isso" (ou equivalente).
+- A cena muda conforme a resposta (nunca avança sozinha). Cada opção abre resposta própria. Continuar sempre liberado.
+- Todo resultado tem momento próprio; o bom é **celebrado** (visual + Mentor + passo para proteger o que está de pé). Cansaço ou sobrecarga nunca é celebrado.
+- O passo de hoje é 1 frase concreta, de preferência calculada das respostas.
+
+## 6. Estrutura: 8 pilares × 5 dias
+Fundamento: "8 dimensões do amor de Jesus pela sua noiva". Ao fim de cada pilar, a pessoa recebe 1 **chave** (ferramenta, guardada "no coração", na Minha jornada). Dia 4 de cada pilar = "Como Jesus fez".
+
+| Pilar | Dias | Dimensão (base) | Chave |
+|---|---|---|---|
+| 1 Origem | 1-5 | Projeto e Unidade (Mt 19.4-6; Ef 5.31-32) | Unidade |
+| 2 Aliança | 6-10 | Fidelidade e Permanência (Jo 13.1) | Fidelidade |
+| 3 Prioridade e parceria | 11-15 | Entrega e Sacrifício (Ef 5.25; Fp 2.5-8) | **Entrega** |
+| 4 Comunicação | 16-20 | Crescimento e Santificação (Ef 4.15) | — |
+| 5 Escolha e amor | 21-25 | Iniciativa e Busca (Lc 19.10; Rm 5.8) | Iniciativa |
+| 6 Intimidade | 26-30 | Cuidado e Nutrição (Ef 5.28-29); 4 colunas | Cuidado |
+| 7 Perdão e restauração | 31-35 | Perdão e Reconciliação (2Co 5.18-19) | — |
+| 8 Propósito e serviço | 36-40 | Esperança e Futuro (Jo 14.1-3) | — |
+
+Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parceria").
+
+## 7. O que já existe (não repetir)
+- **No ar: Dias 1-10** (Pilares 1 e 2 completos).
+  - D1 Andar juntos (unidade) · D2 Deixar (4 caixas: o que eu trago) · D3 Unir (o que construímos) · D4 Caná "Quando Jesus está em casa" · D5 Uma só carne / videira.
+  - D6 Mais que um contrato (contrato de papel, gesto da aliança, balança) · D7 Assumir (Gn 3.12-13; "A culpa procura um culpado") · D8 Fidelidade nas pequenas coisas (Lc 16.10; cofre da confiança; Agostinho) · D9 O jeito de Jesus (Ouvir Mc 4.10,34 · Paciência Jo 18.10-11 · Acolher Jo 21.9-13 · Dialogar Lc 10.38-42; Policarpo) · D10 A aliança permanece (Rute 1.16-17; Jo 14.18 na chave).
+- Citações já usadas: Agostinho, Billy Graham, Keller, Piper, Policarpo, C. S. Lewis. Frase do D6: "Não é o amor de vocês que sustenta o casamento. É a aliança de vocês que o mantém de pé." Não repetir.
+- **Pilar 3 (D11-15): em definição com o Marco.** A "mesa das contas" (decisões financeiras, Am 3.3) já está reservada para este pilar.
+- **Pilar 5 (D21-25) = linguagens do amor, TODAS ali e só ali** (decisão do Marco): D21 teste + Palavras de afirmação · D22 Tempo de qualidade · D23 Atos de serviço · D24 Presentes · D25 Toque físico. Jesus dentro de cada dia. Pode citar Gary Chapman como referência; não usar o nome do livro como título. Não espalhar linguagens em outros pilares.
+- Alertas: Pilar 7 "reconhecer o erro" deve virar **pedir perdão** (não repetir o D7) · D34 usa só Jo 21.15-17 (a fogueira já está no D9) · Ef 4.29 é do Pilar 4 · toque no P5 = carinho do dia a dia (sexualidade = P6) · Emaús (Lc 24) guardado para o Pilar 8 · lava-pés só no fim (Pilar 8).
+
+## 8. Já recusado (não propor de novo)
+Caligrafia/letra cursiva e assinatura · balão do Mentor verde-escuro, quadrado, branco, vidro fosco, 3 pontinhos, digitação letra a letra · cartões com brilho/neon · caixa verde com letra grande dourada ("cara de IA") · gradientes, sombras e brilhos · foto ou desenho do casal · "Saiba mais" recolhido (ninguém clica) · rótulo "Direção:" · citação em balão flutuante · aviso 190/180 dentro das telas · fundo da chave em creme/terracota/vidro (fica preto) · Bauman e Malaquias no D6.
+
+## 9. Design
+- Botões e bordas sempre **verde-escuro #1F4E4A** (nunca ouro). A estação muda só o fundo.
+- Títulos e destaques em **terracota #A9573F**, com filete lateral. Dourado metálico só em frase grande; rótulos pequenos #E8AE4C.
+- **Fala do Mentor**: balão no desenho do ícone de mensagem, só contorno terracota grosso, fundo creme, letra preta, "Mentor" no topo; escreve e apaga por partes; toque acelera; Continuar nunca bloqueado. Versículo em tela própria.
+- Tela preta para frase forte de fecho (sem tela extra repetindo depois). Design sóbrio.
+- Seta de voltar sempre leva a Minha jornada; o dia recomeça da 1ª tela.
+
+## 10. Como trabalhamos (fluxo)
+1. **Abertura de todo dia novo**, antes de montar, responder com o Marco: identidade do dia? o que ensinar? que fundamento fincar? o que trouxemos dos dias anteriores do pilar? Só depois a estrutura.
+2. Uma etapa por vez; só avança quando ele disser. Uma pergunta por resposta. Opinar com honestidade e trazer ideias, sempre com base bíblica.
+3. Sempre **prévia antes de publicar**. Ao fechar um dia, conferir sobreposição com os outros 40 e avisar.
+4. **Nada vai direto ao site.** O `index.html` deste repositório é GERADO por um build que roda no projeto (`build.sh`): edição manual aqui some no próximo build. Proposta entra como texto/estrutura (ou script de passo de build), o Marco aprova a prévia e só então o projeto publica.
+5. Não mudar nada fora do dia em trabalho sem avisar.
