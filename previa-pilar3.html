@@ -3097,7 +3097,7 @@ var Q=[
 ['Nunca tinha parado para pensar nisso.',null,'Tudo bem. Pense nisso hoje, com calma.','fim']]}];
 var FX={0:'nenhum dia',2:'1 ou 2 dias',4:'3 ou 4 dias',6:'5 dias ou mais'};
 var S=null,ORD=null;
-function ld(){try{var x=JSON.parse(localStorage.getItem('fvp-d11')||'null');if(x&&x.c&&x.c.length===6&&x.v===4)return x}catch(z){}return {v:4,c:[null,null,null,null,null,null],i:0,done:false}}
+function ld(){try{var x=JSON.parse(localStorage.getItem('fvp-d11')||'null');if(x&&x.c&&x.c.length===6&&x.v===5)return x}catch(z){}return {v:5,c:[null,null,null,null,null,null],i:0,done:false}}
 function sv(){try{localStorage.setItem('fvp-d11',JSON.stringify(S));var l=ladrao();if(l)localStorage.setItem('fvp-d11-ladrao',l);else localStorage.removeItem('fvp-d11-ladrao')}catch(z){}}
 function ef(k){var c=S.c[k];return c==null?null:Q[k].o[c][1]}
 function ladrao(){return ef(2)}
@@ -3108,27 +3108,35 @@ function ocup(){if(!ladrao())return 0;var m=ef(3);return m==null?0:m}
 /* coerência com a cena (15/12, Marco): só celebra quando vocês dois ocupam a maior parte da semana (P1 = noite/passeio) e o resto não contradiz */
 function retrato(){var s=sent(),n=dias(),m=ocup(),f=ef(4);if(s==='soz'||ef(0)==='nenhum'||(n===0&&ef(0)!=null))return 'x';if(n>=4&&n>m&&f!==-1&&(s==='paz'||s==null))return 'g';return 'c'}
 var LDN={trabalho:'o trabalho',filhos:'os filhos',casa:'as tarefas da casa',igreja:'os compromissos da igreja',celular:'o celular',estudos:'os estudos',financas:'as preocupações financeiras',cansaco:'o cansaço'};
-function dots(k){var h='<div class="dydots">';for(var j=0;j<6;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
-function semana(){S=ld();PREVN=null;ORD=Q.map(function(c){return shuf(c.o)});if(!S.done)S.i=Math.min(S.i||0,5);
+function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
+function semana(){S=ld();PREVN=null;ORD=Q.map(function(c){return c.o.map(function(x,i){return i})});if(!S.done){S.i=Math.min(S.i||0,5);if(S.i===1||S.i===3)S.i--}
  return '<div class="dyn">'+lab('Prioridade · dinâmica')
  +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">A semana real.</h3>'
- +'<div id="d11i"'+(S.done||S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Algumas perguntas sobre a sua última semana. Cada resposta revela um aspecto da maneira como vocês têm administrado o tempo, as prioridades e a conexão no casamento. Não é uma nota. Responda pelo que aconteceu, não pelo que você gostaria que tivesse acontecido.</p></div>'
+ +'<div id="d11i"'+(S.done||S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Quatro perguntas sobre a sua última semana. Cada resposta revela um aspecto da maneira como vocês têm administrado o tempo, as prioridades e a conexão no casamento.</p><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Não é uma nota. Responda pelo que aconteceu, não pelo que você gostaria que tivesse acontecido.</p></div>'
  +'<div id="d11b">'+(S.done?doneHTML():qHTML())+'</div>'+(S.done?'':'<i data-r="d11" hidden></i>')+'</div>'}
 function qHTML(){var k=S.i,c=Q[k];
- return '<div class="steplabel" style="color:var(--soft)">Pergunta '+(k+1)+' de 4 · '+e(c.lb)+'</div>'+dots(k)+cena(dias(),ladrao(),false,ocup())
+ return '<div class="steplabel" style="color:var(--soft)">Pergunta '+VIS[k]+' de 4 · '+e(c.lb)+'</div>'+dots(VIS[k]-1)+cena(dias(),ladrao(),false,ocup())
  +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(T(c.q))+'</h3><div class="stack" style="gap:8px;margin-top:10px'+(c.num?';display:grid;grid-template-columns:repeat(4,1fr)':'')+'">'
  +(c.num?[0,1,2,3,4,5,6,7]:ORD[k]).map(function(j){return '<button class="opt dyo'+(S.c[k]===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pick(this)" style="text-align:left"><b>'+e(T(c.o[j][0]))+'</b></button>'}).join('')
  +'</div><div class="d11r"></div>'}
 function fala(k,j){var c=Q[k],o=c.o[j];if(!c.num)return o[2];var v=o[1];if(k===1)return v===0?'Tudo bem. Hoje é dia de enxergar, não de se culpar.':v<=2?'Esses momentos contam. Vamos colocá-los na semana.':v<=4?'Isso já é boa parte da semana com vocês dois. Que bom.':'Quase a semana inteira. Isso é guardar tesouro.';return v===0?'Então ele ocupa pouco espaço. Que bom.':v<=2?'Pouco, mas vale ficar de olho.':v<=4?'Já é boa parte da semana. Vale olhar com carinho.':'Quase a semana inteira. Sem culpa: hoje é dia de enxergar.'}
-function pick(b){var k=S.i,j=+b.dataset.j;sel(b);S.c[k]=j;sv();var w=W();
+var VIS={0:1,2:2,4:3,5:4};
+function precisaNum(k){return (k===0&&ef(0)!=='nenhum'&&ef(0)!=='nl')||k===2}
+function nxBtn(k){return '<button class="btn" type="button" onclick="D11.nx()" style="width:100%;margin-top:14px">'+(k<5?'Próxima pergunta':'Ver a nossa semana')+'</button>'}
+function numHTML(k){var c=Q[k+1],v=S.c[k+1];return '<h3 class="t" style="font-size:1.12rem;line-height:1.32;margin-top:16px">'+e(c.q)+'</h3><div style="gap:8px;margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr)">'
+ +[0,1,2,3,4,5,6,7].map(function(j){return '<button class="opt dyo'+(v===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pn(this)"><b>'+e(c.o[j][0])+'</b></button>'}).join('')+'</div><div class="d11n">'+(v!=null?nxBtn(k):'')+'</div>'}
+function pick(b){var k=S.i,j=+b.dataset.j;sel(b);if(S.c[k]!==j&&Q[k+1]&&Q[k+1].num)S.c[k+1]=null;S.c[k]=j;sv();var w=W();
  var sc=w.querySelector('.d11sc');if(sc)sc.outerHTML=cena(dias(),ladrao(),false,ocup());
- w.querySelector('.d11r').innerHTML=mentor(fala(k,j))+'<button class="btn" type="button" onclick="D11.nx()" style="width:100%;margin-top:14px">'+(k<5?'Próxima pergunta':'Ver a nossa semana')+'</button>';
+ w.querySelector('.d11r').innerHTML=mentor(fala(k,j))+(precisaNum(k)?numHTML(k):nxBtn(k));
  if(window.fvpVer)fvpVer(w.querySelector('.d11sc'),w.querySelector('.d11r'))}
-function nx(){var I=document.getElementById('d11i');if(I)I.hidden=true;if(S.i<5){S.i++;if(S.i===1&&(ef(0)==='nenhum'||ef(0)==='nl')){S.c[1]=ef(0)==='nenhum'?0:null;S.i++}sv();W().innerHTML=qHTML();top();return}
+function pn(b){var k=S.i,v=+b.dataset.j;sel(b);S.c[k+1]=v;sv();var w=W();
+ var sc=w.querySelector('.d11sc');if(sc)sc.outerHTML=cena(dias(),ladrao(),false,ocup());
+ w.querySelector('.d11n').innerHTML=nxBtn(k);if(window.fvpVer)fvpVer(w.querySelector('.d11sc'),w.querySelector('.d11n'))}
+function nx(){var I=document.getElementById('d11i');if(I)I.hidden=true;if(S.i<5){if(S.i===0&&(ef(0)==='nenhum'||ef(0)==='nl'))S.c[1]=ef(0)==='nenhum'?0:null;S.i=S.i===0?2:S.i===2?4:5;sv();W().innerHTML=qHTML();top();return}
  S.done=true;sv();W().innerHTML=doneHTML();document.querySelectorAll('[data-r=d11]').forEach(function(d){d.remove()});en();top()}
 function doneHTML(){return '<p style="font-size:1.08rem;line-height:1.55;margin:10px 0 0">Pronto. Toque em Continuar para ver o retrato da semana de vocês.</p>'
  +'<button class="btn ghost" type="button" onclick="D11.redo()" style="width:100%;margin-top:12px">Refazer as perguntas</button>'}
-function redo(){S={v:4,c:[null,null,null,null,null,null],i:0,done:false};PREVN=null;sv();ORD=Q.map(function(c){return shuf(c.o)});var I=document.getElementById('d11i');if(I)I.hidden=false;W().innerHTML=qHTML();var n=document.getElementById('next');if(n){n.disabled=true;n.style.opacity=.45}top()}
+function redo(){S={v:5,c:[null,null,null,null,null,null],i:0,done:false};PREVN=null;sv();ORD=Q.map(function(c){return c.o.map(function(x,i){return i})});var I=document.getElementById('d11i');if(I)I.hidden=false;W().innerHTML=qHTML();var n=document.getElementById('next');if(n){n.disabled=true;n.style.opacity=.45}top()}
 
 /* ---------- tela 3: o retrato (as 4 respostas + 3 finais) ---------- */
 var RT={
@@ -3171,7 +3179,7 @@ function passo(){var t='Esta semana, reservem 30 minutos só para vocês dois, s
  +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:16px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.1rem;line-height:1.5">'+e(t)+'</p></div>'
  +P('Não precisa ser um programa especial: pode ser uma conversa, um café ou simplesmente estar juntos. Cultivar o casamento também é cuidar daquilo que Deus confiou a vocês.')
  +'<p class="small fl" style="margin:12px 0 0;line-height:1.5">O que você respondeu hoje fica guardado no seu celular. Ele volta no Dia 14.</p></div>'}
-return {abre:abre,semana:semana,pick:pick,nx:nx,redo:redo,marta:marta,fim:fim,passo:passo}})();
+return {abre:abre,semana:semana,pick:pick,pn:pn,nx:nx,redo:redo,marta:marta,fim:fim,passo:passo}})();
 
 /* Dia 12 · Pilar 3 · "O que vem antes" (prévia 15/12/2026, versão leve aprovada: 5 telas)
    Identidade: ESCOLHER a ordem. Dt 24.5 + 1Co 7.33-34. Respostas só no celular: fvp-d12, fvp-d12passo-txt. */
