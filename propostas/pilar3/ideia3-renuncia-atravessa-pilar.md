@@ -57,13 +57,20 @@ Cada opção abre uma resposta própria: um versículo, o "Saiba mais" e uma fra
 
 O "Como foi?" saiu. Ele repetia a tela "Como foi o desafio?" (Fiz · Fiz em parte · Ainda não) e o "Como foi" do passo no diário, e voltava a cobrar desempenho.
 
-Direções em escolha:
+✅ ESCOLHIDA (15/12, Marco): "Do que nós dois podemos abrir mão juntos?"
+A renúncia sobe do EU (D14) para o NÓS (D15). Base: Áquila e Priscila renunciaram juntos, mudaram de cidade e "arriscaram a vida" por Paulo (Rm 16.3-4, NVI). Isso leva direto ao casal da Bíblia e à chave Entrega.
 
-| | Pergunta | Para onde olha |
-|---|---|---|
-| 1 (recomendada) | "Do que nós dois podemos abrir mão juntos?" | Do EU (D14) para o NÓS (D15). Áquila e Priscila renunciaram juntos: mudaram de cidade e "arriscaram a vida" por Paulo (Rm 16.3-4). Leva direto ao casal da Bíblia e à chave Entrega. |
-| 2 | "O que ocupou o espaço que você deixou livre?" | Para o que nasce da renúncia. Maria "escolheu a boa parte" (Lc 10.42). |
-| 3 | "O que você percebeu em {seu cônjuge} quando abriu mão?" | Para o outro: "cada um cuide… dos interesses dos outros" (Fp 2.4). |
+Rascunho das opções (embaralhadas, nenhuma certa):
+- De um compromisso por semana, para ficarmos em casa juntos.
+- Do celular na mesa, os dois.
+- De um gasto, para realizar um sonho dos dois (liga com a Mesa das contas).
+- Da última palavra nas discussões, os dois.
+- Escrever a nossa.
+- Nunca conversamos sobre isso. (Resposta do Mentor: "Então o passo de hoje é essa conversa.")
+
+Passo de hoje (calculado da resposta): perguntar ao cônjuge "Do que a gente pode abrir mão junto?" ou combinar a renúncia escolhida.
+
+(Descartadas: 2 "O que ocupou o espaço que você deixou livre?" · 3 "O que você percebeu no seu cônjuge?")
 
 Em qualquer direção: opções embaralhadas, sem resposta certa, sem nota, sempre com "Nunca conversamos sobre isso". A pergunta de sentimento continua: "invisível" leva o Mentor a retomar o "cada um" de Fp 2.4. Depois vêm Áquila e Priscila e a chave.
 
