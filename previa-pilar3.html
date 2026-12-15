@@ -3066,12 +3066,13 @@ function abre(){return lab('Dia 11 · Pilar 3 · Prioridade e parceria')
 /* ---------- tela 2: as 4 perguntas do Marco ---------- */
 /* [texto, efeito, fala do Mentor, 'fim'?]  P1: dias juntos · P2: chave do ladrão · P3: folga · P4: sentimento */
 var Q=[
-{lb:'Vocês dois',q:'Na última semana, em quantos dias vocês tiveram um momento juntos, sem tarefas e sem telas?',o:[
-['Em nenhum dia.',0,'Obrigado pela sinceridade. Muitos casais vivem semanas assim sem perceber. Hoje você percebeu.'],
-['Em 1 ou 2 dias.',2,'Esses momentos contam. Muitas vezes é ali que o casal ainda se encontra.'],
-['Em 3 ou 4 dias.',4,'Isso é tempo escolhido. Não aconteceu por acaso.'],
-['Em 5 dias ou mais.',6,'Que bom. Isso é guardar tesouro no dia a dia.'],
-['Não consigo me lembrar.',null,'Tudo bem. Às vezes não lembrar já diz alguma coisa. Nesta semana, repare.','fim']]},
+{lb:'A semana',q:'Na última semana, quando vocês ficaram juntos sem tarefas e sem telas?',o:[
+['Uma refeição juntos, com conversa.','ref','Uma mesa com conversa é um tesouro. Muita casa já perdeu isso.'],
+['Alguns minutos de conversa e atenção no fim do dia.','min','Esses minutos contam. Muitas vezes é ali que o casal ainda se encontra.'],
+['Nenhum momento de qualidade.','nenhum','Obrigado pela sinceridade. Muitos casais vivem semanas assim sem perceber. Hoje você percebeu.'],
+['Uma noite ou passeio só nosso.','noite','Isso é tempo escolhido. Não aconteceu por acaso.'],
+['Não consigo me lembrar.','nl','Tudo bem. Às vezes não lembrar já diz alguma coisa. Nesta semana, repare.','fim']]},
+{lb:'Quantas vezes',num:1,q:'E quantas vezes isso aconteceu na semana?',o:[['Nenhuma vez.',0],['1 vez.',1],['2 vezes.',2],['3 vezes.',3],['4 vezes.',4],['5 vezes.',5],['6 vezes.',6],['7 vezes.',7]]},
 {lb:'O que ocupa o espaço',q:'O que mais consumiu o tempo e a energia de vocês nesta semana?',o:[
 ['A casa e as tarefas.','casa','Casa em ordem é cuidado. Mas a lista de tarefas nunca termina. Se esperar acabar, o tempo de vocês não chega.'],
 ['A igreja e o serviço.','igreja','Servir a Deus é bom. E é exatamente aqui que Marta tem algo a nos ensinar hoje.'],
@@ -3081,12 +3082,7 @@ var Q=[
 ['O trabalho e as responsabilidades profissionais.','trabalho','O trabalho sustenta a casa. É coisa boa. A pergunta de hoje não é se ele importa, mas que lugar ele ocupa.'],
 ['Preocupações financeiras e problemas.','financas','Preocupação toma tempo mesmo quando a gente está parado. Dividir o peso já é uma forma de estar junto. No Dia 13 vamos olhar para as contas.'],
 ['Cansaço e falta de disposição.','cansaco','Cansaço é real e precisa ser respeitado. Às vezes o tempo a dois começa pequeno: dez minutos lado a lado já contam.']]},
-{lb:'Quanto ele ocupou',q:'E em quantos dias isso tomou o tempo de vocês dois?',o:[
-['Em nenhum dia.',0,'Então ele ocupa pouco espaço. Que bom.'],
-['Em 1 ou 2 dias.',2,'Pouco, mas vale ficar de olho.'],
-['Em 3 ou 4 dias.',4,'Já é metade da semana. Vale olhar com carinho.'],
-['Em 5 dias ou mais.',6,'Quase a semana inteira. Sem culpa: hoje é dia de enxergar.'],
-['Não sei dizer.',null,'Tudo bem. Nesta semana, repare.','fim']]},
+{lb:'Quantas vezes',num:1,q:'E quantas vezes isso tomou o tempo de vocês na semana?',o:[['Nenhuma vez.',0],['1 vez.',1],['2 vezes.',2],['3 vezes.',3],['4 vezes.',4],['5 vezes.',5],['6 vezes.',6],['7 vezes.',7]]},
 {lb:'O tempo livre',q:'Quando aparece um tempo livre, o que costuma acontecer?',o:[
 ['Aproveitamos juntos.',1,'Que bom. Isso é guardar tesouro.'],
 ['Estamos cansados demais para qualquer coisa.',-1,'Esse cansaço merece cuidado. Descansar juntos, no mesmo sofá, também é estar junto.'],
@@ -3101,37 +3097,38 @@ var Q=[
 ['Nunca tinha parado para pensar nisso.',null,'Tudo bem. Pense nisso hoje, com calma.','fim']]}];
 var FX={0:'nenhum dia',2:'1 ou 2 dias',4:'3 ou 4 dias',6:'5 dias ou mais'};
 var S=null,ORD=null;
-function ld(){try{var x=JSON.parse(localStorage.getItem('fvp-d11')||'null');if(x&&x.c&&x.c.length===6&&x.v===3)return x}catch(z){}return {v:3,c:[null,null,null,null,null,null],i:0,done:false}}
+function ld(){try{var x=JSON.parse(localStorage.getItem('fvp-d11')||'null');if(x&&x.c&&x.c.length===6&&x.v===4)return x}catch(z){}return {v:4,c:[null,null,null,null,null,null],i:0,done:false}}
 function sv(){try{localStorage.setItem('fvp-d11',JSON.stringify(S));var l=ladrao();if(l)localStorage.setItem('fvp-d11-ladrao',l);else localStorage.removeItem('fvp-d11-ladrao')}catch(z){}}
 function ef(k){var c=S.c[k];return c==null?null:Q[k].o[c][1]}
-function ladrao(){return ef(1)}
-function sent(){return ef(4)}
-function dias(){var n=ef(0);return n==null?0:n}
-function ocup(){if(!ladrao())return 0;var m=ef(2);return m==null?0:m}
+function ladrao(){return ef(2)}
+function sent(){return ef(5)}
+function dias(){var n=ef(1);return n==null?0:n}
+function ocup(){if(!ladrao())return 0;var m=ef(3);return m==null?0:m}
 /* retrato: 'g' guardando tesouro (celebra) · 'c' no caminho · 'x' o tempo está escapando (sem culpa) */
 /* coerência com a cena (15/12, Marco): só celebra quando vocês dois ocupam a maior parte da semana (P1 = noite/passeio) e o resto não contradiz */
-function retrato(){var s=sent(),n=dias(),m=ocup(),f=ef(3);if(s==='soz'||ef(0)===0)return 'x';if(n>=4&&n>m&&f!==-1&&(s==='paz'||s==null))return 'g';return 'c'}
+function retrato(){var s=sent(),n=dias(),m=ocup(),f=ef(4);if(s==='soz'||ef(0)==='nenhum'||(n===0&&ef(0)!=null))return 'x';if(n>=4&&n>m&&f!==-1&&(s==='paz'||s==null))return 'g';return 'c'}
 var LDN={trabalho:'o trabalho',filhos:'os filhos',casa:'as tarefas da casa',igreja:'os compromissos da igreja',celular:'o celular',estudos:'os estudos',financas:'as preocupações financeiras',cansaco:'o cansaço'};
-function dots(k){var h='<div class="dydots">';for(var j=0;j<5;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
-function semana(){S=ld();PREVN=null;ORD=Q.map(function(c){return shuf(c.o)});if(!S.done)S.i=Math.min(S.i||0,4);
+function dots(k){var h='<div class="dydots">';for(var j=0;j<6;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
+function semana(){S=ld();PREVN=null;ORD=Q.map(function(c){return shuf(c.o)});if(!S.done)S.i=Math.min(S.i||0,5);
  return '<div class="dyn">'+lab('Prioridade · dinâmica')
  +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">A semana real.</h3>'
- +'<div id="d11i"'+(S.done||S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Cinco perguntas sobre a sua última semana. Cada resposta revela um aspecto da maneira como vocês têm administrado o tempo, as prioridades e a conexão no casamento. Não é uma nota. Responda pelo que aconteceu, não pelo que você gostaria que tivesse acontecido.</p></div>'
+ +'<div id="d11i"'+(S.done||S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Algumas perguntas sobre a sua última semana. Cada resposta revela um aspecto da maneira como vocês têm administrado o tempo, as prioridades e a conexão no casamento. Não é uma nota. Responda pelo que aconteceu, não pelo que você gostaria que tivesse acontecido.</p></div>'
  +'<div id="d11b">'+(S.done?doneHTML():qHTML())+'</div>'+(S.done?'':'<i data-r="d11" hidden></i>')+'</div>'}
 function qHTML(){var k=S.i,c=Q[k];
  return '<div class="steplabel" style="color:var(--soft)">Pergunta '+(k+1)+' de 4 · '+e(c.lb)+'</div>'+dots(k)+cena(dias(),ladrao(),false,ocup())
- +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(T(c.q))+'</h3><div class="stack" style="gap:8px;margin-top:10px">'
- +ORD[k].map(function(j){return '<button class="opt dyo'+(S.c[k]===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pick(this)" style="text-align:left"><b>'+e(T(c.o[j][0]))+'</b></button>'}).join('')
+ +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(T(c.q))+'</h3><div class="stack" style="gap:8px;margin-top:10px'+(c.num?';display:grid;grid-template-columns:repeat(4,1fr)':'')+'">'
+ +(c.num?[0,1,2,3,4,5,6,7]:ORD[k]).map(function(j){return '<button class="opt dyo'+(S.c[k]===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pick(this)" style="text-align:left"><b>'+e(T(c.o[j][0]))+'</b></button>'}).join('')
  +'</div><div class="d11r"></div>'}
+function fala(k,j){var c=Q[k],o=c.o[j];if(!c.num)return o[2];var v=o[1];if(k===1)return v===0?'Tudo bem. Hoje é dia de enxergar, não de se culpar.':v<=2?'Esses momentos contam. Vamos colocá-los na semana.':v<=4?'Isso já é boa parte da semana com vocês dois. Que bom.':'Quase a semana inteira. Isso é guardar tesouro.';return v===0?'Então ele ocupa pouco espaço. Que bom.':v<=2?'Pouco, mas vale ficar de olho.':v<=4?'Já é boa parte da semana. Vale olhar com carinho.':'Quase a semana inteira. Sem culpa: hoje é dia de enxergar.'}
 function pick(b){var k=S.i,j=+b.dataset.j;sel(b);S.c[k]=j;sv();var w=W();
  var sc=w.querySelector('.d11sc');if(sc)sc.outerHTML=cena(dias(),ladrao(),false,ocup());
- w.querySelector('.d11r').innerHTML=mentor(Q[k].o[j][2])+'<button class="btn" type="button" onclick="D11.nx()" style="width:100%;margin-top:14px">'+(k<4?'Próxima pergunta':'Ver a nossa semana')+'</button>';
+ w.querySelector('.d11r').innerHTML=mentor(fala(k,j))+'<button class="btn" type="button" onclick="D11.nx()" style="width:100%;margin-top:14px">'+(k<5?'Próxima pergunta':'Ver a nossa semana')+'</button>';
  if(window.fvpVer)fvpVer(w.querySelector('.d11sc'),w.querySelector('.d11r'))}
-function nx(){var I=document.getElementById('d11i');if(I)I.hidden=true;if(S.i<4){S.i++;sv();W().innerHTML=qHTML();top();return}
+function nx(){var I=document.getElementById('d11i');if(I)I.hidden=true;if(S.i<5){S.i++;if(S.i===1&&(ef(0)==='nenhum'||ef(0)==='nl')){S.c[1]=ef(0)==='nenhum'?0:null;S.i++}sv();W().innerHTML=qHTML();top();return}
  S.done=true;sv();W().innerHTML=doneHTML();document.querySelectorAll('[data-r=d11]').forEach(function(d){d.remove()});en();top()}
 function doneHTML(){return '<p style="font-size:1.08rem;line-height:1.55;margin:10px 0 0">Pronto. Toque em Continuar para ver o retrato da semana de vocês.</p>'
  +'<button class="btn ghost" type="button" onclick="D11.redo()" style="width:100%;margin-top:12px">Refazer as perguntas</button>'}
-function redo(){S={v:3,c:[null,null,null,null,null,null],i:0,done:false};PREVN=null;sv();ORD=Q.map(function(c){return shuf(c.o)});var I=document.getElementById('d11i');if(I)I.hidden=false;W().innerHTML=qHTML();var n=document.getElementById('next');if(n){n.disabled=true;n.style.opacity=.45}top()}
+function redo(){S={v:4,c:[null,null,null,null,null,null],i:0,done:false};PREVN=null;sv();ORD=Q.map(function(c){return shuf(c.o)});var I=document.getElementById('d11i');if(I)I.hidden=false;W().innerHTML=qHTML();var n=document.getElementById('next');if(n){n.disabled=true;n.style.opacity=.45}top()}
 
 /* ---------- tela 3: o retrato (as 4 respostas + 3 finais) ---------- */
 var RT={
@@ -3143,10 +3140,10 @@ x:{h:'O tempo de vocês está escapando.',m:'Se a semana foi toda ocupada, ou se
  v:'“Para tudo há uma ocasião certa; há um tempo certo para cada propósito debaixo do céu.”',r:'Eclesiastes 3.1 (NVI)',c:'Um sábio de Israel olha para as estações da vida. Há tempo para trabalhar e há tempo para estar junto. Os dois cabem na mesma vida.'}};
 function fim(){S=ld();PREVN=null;var r=retrato(),R=RT[r],l=ladrao(),n=dias(),ln=LDN[l]||'';
  var m=ocup(),hh=R.h;if(r==='c'&&n>=m&&n>0&&ln)hh='Vocês têm tempo juntos, mas '+ln+' também entra nos seus dias.';
- var cap=(ef(0)==null?'Vocês dois: não lembrou':'Vocês dois: '+FX[n])+(ln?' · '+ln.charAt(0).toUpperCase()+ln.slice(1)+': '+(ef(2)==null?'não soube dizer':FX[m]):'');
+ var vz=function(x){return x===0?'nenhuma vez':x===1?'1 vez':x+' vezes'};var cap='Vocês dois: '+vz(n)+(ln?' · '+ln.charAt(0).toUpperCase()+ln.slice(1)+': '+vz(m):'')+' na semana';
  var prot=r==='g'&&ln?'<p style="margin:6px 0 0;line-height:1.5">Agora é proteger esse tempo '+e(ln.replace(/^(os|as|o|a) /,function(m,x){return 'd'+x+' '}))+'.</p>':'';
  var it=function(k,t){var c=S.c[k];return '<div style="padding:7px 0;border-top:1px solid var(--line)"><div class="small" style="margin:0">'+t+'</div><p style="margin:2px 0 0;line-height:1.4">'+(c==null?'Sem resposta':e(T(Q[k].o[c][0])))+'</p></div>'};
- var lista=it(0,'Dias juntos')+it(1,'O que ocupou o espaço')+it(2,'Quantos dias ocupou')+it(3,'A folga')+it(4,'Como você se sente');
+ var lista=it(0,'A semana')+it(1,'Quantas vezes juntos')+it(2,'O que ocupou o espaço')+it(3,'Quantas vezes ocupou')+it(4,'A folga')+it(5,'Como você se sente');
  var fest=r==='g'?'<p class="surge" style="text-align:center;font-family:var(--display);font-size:1.2rem;margin:4px 0 0">🎉 Isso merece ser celebrado.</p>':'';
  return '<div class="dyn">'+lab('A semana de vocês')
  +'<p style="font-size:1.02rem;line-height:1.5;margin:4px 0 0">Mais do que contar dias, perceba o espaço que o relacionamento ocupou na rotina.</p>'
