@@ -680,7 +680,7 @@ body.cor-tsuave .mvid{color:#F3EEE5}
 @media (prefers-reduced-motion:reduce){.mbw,.mbw .mbs{transition:none}}
 
 .mbfonte{opacity:0;transition:opacity .8s ease}.mbfonte.on{opacity:1}
-.dq{border-left:3px solid #A9573F;padding:4px 0 4px 14px;margin:14px 0 4px}.dq .q{font-family:var(--display);font-size:1.12rem;line-height:1.4;color:#A9573F;margin:0;text-wrap:balance}.dq .q span{color:#A9573F!important;background:none!important;-webkit-text-fill-color:#A9573F!important}.dq p:not(.q){color:var(--ink);opacity:.85;font-size:.98rem}#view h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){color:#A9573F!important}#view:has(.steps) h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){font-size:1.3rem!important;line-height:1.3!important}section.word{background:transparent!important;color:var(--ink)!important;border-left:3px solid #A9573F;border-radius:0!important;padding:4px 0 4px 16px!important}section.word .k{color:#A9573F!important;opacity:1!important}section.word .q{font-size:1.1rem!important;color:var(--ink)!important}section.word .hi,section.word .who,section.word summary,section.word p{color:var(--ink)!important}section.word button,section.word .btn{background:transparent!important;color:#1F4E4A!important;border:1.5px solid #1F4E4A!important}</style>
+.dq{border-left:3px solid #A9573F;padding:4px 0 4px 14px;margin:14px 0 4px}.dq .q{font-family:var(--display);font-size:1.12rem;line-height:1.4;color:#A9573F;margin:0;text-wrap:balance}.dq .q span{color:#A9573F!important;background:none!important;-webkit-text-fill-color:#A9573F!important}.dq p:not(.q){color:var(--ink);opacity:.85;font-size:.98rem}#view h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){color:#A9573F!important}#view:has(.steps) h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){font-size:1.3rem!important;line-height:1.3!important}section.word{background:transparent!important;color:var(--ink)!important;border-left:3px solid #A9573F;border-radius:0!important;padding:4px 0 4px 16px!important}section.word .k{color:#A9573F!important;opacity:1!important}section.word .q{font-size:1.1rem!important;color:var(--ink)!important}section.word .hi,section.word .who,section.word summary,section.word p{color:var(--ink)!important}section.word button,section.word .btn{background:transparent!important;color:#1F4E4A!important;border:1.5px solid #1F4E4A!important}</style><style>.d11sc{background:linear-gradient(#efe6d6,#f7efe2)!important}.d11sc.d11sol{background:linear-gradient(#fbecc8,#f5ead8)!important}.d11in{animation:d11a .9s ease both}@keyframes d11a{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.d11f{transition:all .8s ease}@media (prefers-reduced-motion:reduce){.d11in{animation:none}}</style>
 <style id="modo-app">
 .notes{display:none!important}
 .stage{display:flex!important;justify-content:center;max-width:none}
@@ -3019,6 +3019,155 @@ function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelec
 function bloco(){setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},2600);
  return '<button type="button" class="c2fimb" onclick="CH3.abrir(0)"><img src="chave-mini.png" alt="" width="46"><span><b>Pilar concluído</b><span>Chave da Entrega · abrir</span></span></button>'}
 return {tema:tema,abrir:abrir,bloco:bloco,tela:tela,guardar:guardar,atende:atende,recusa:recusa,semAudio:semAudio,fechar:fechar}})();
+/* Dia 11 · Pilar 3 · Prioridade e parceria · "Onde está o nosso tesouro?" (prévia 15/12/2026)
+   Identidade (aprovada): ENXERGAR para onde vai o tempo do casal, sem culpa. O ladrão do tempo quase sempre é coisa boa (Marta).
+   Respostas só no celular: fvp-d11 (dinâmica), fvp-d11-ladrao (vai para o D14), fvp-d11passo-txt. */
+var D11=(function(){
+function e(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pp(){try{return localStorage.getItem('fvp-papel')||''}catch(z){return ''}}
+function el(){var p=pp();return p==='esposa'?'ele':p==='marido'?'ela':'ele(a)'}
+function a(){var p=pp();return p==='esposa'?'a':p==='marido'?'o':'o(a)'}
+function cjn(){var p=pp();return p==='esposa'?'seu marido':p==='marido'?'sua esposa':'seu cônjuge'}
+function T(t){return t.replace(/\{cj\}/g,cjn()).replace(/\{el\}/g,el()).replace(/\{o\}/g,a())}
+function en(){var n=document.getElementById('next');if(n){n.disabled=false;n.style.opacity='';n.title=''}}
+function W(){return document.getElementById('d11b')}
+function top(){setTimeout(function(){var b=W();if(b)b.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function sel(b){b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel')}
+function mentor(t,lb){return '<div class="card mb" style="margin-top:14px"><div class="steplabel">'+(lb||'Mentor')+'</div><p style="margin:4px 0 0;line-height:1.55">'+e(T(t))+'</p></div>'}
+function lab(t){return '<div class="steplabel" style="color:var(--soft);margin-top:6px">'+t+'</div>'}
+function P(t){return '<p class="fl" style="font-size:1.05rem;line-height:1.55;margin:10px 0 0">'+t+'</p>'}
+function verso(t,r,c){return '<div class="card fl" style="margin-top:12px"><p class="verse" style="margin:0">'+t+'</p><p class="small" style="margin:4px 0 0">'+r+'</p>'+(c?'<p class="small" style="margin:6px 0 0;line-height:1.5">'+c+'</p>':'')+'</div>'}
+/* embaralha tudo, menos as opções "nunca/escrever" que ficam no fim */
+function shuf(o){var r=[],f=[],i;o.forEach(function(x,k){(x[3]==='fim'?f:r).push(k)});for(i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=r[i];r[i]=r[j];r[j]=t}return r.concat(f)}
+
+/* ---------- os ladrões do tempo (todos coisas boas, menos o celular, que é neutro) ---------- */
+var LD={trabalho:['Trabalho','#7D8A86'],filhos:['Filhos','#C99A5B'],casa:['Casa e tarefas','#A89F8E'],igreja:['Igreja e serviço','#8C7BA0'],celular:['Celular e telas','#6F86A6'],estudos:['Estudos','#9A8A6A'],outro:['Outra coisa','#9A9A92']};
+
+/* ---------- a cena: a semana real. 7 dias; em quantos deles "nós dois" aparece ---------- */
+var PREVN=null;
+function casal(x,y,novo){return '<g class="'+(novo?'d11in':'')+'" transform="translate('+x+','+y+')"><circle cx="-6" cy="-9" r="4.2" fill="#6B3B2A"/><path d="M-11 6v-6q0-6 5-6t5 6v6z" fill="#A9573F"/><circle cx="6" cy="-9" r="4.2" fill="#24302D"/><path d="M1 6v-6q0-6 5-6t5 6v6z" fill="#1F4E4A"/></g>'}
+function cena(n,ld,brilho){var pn=PREVN==null?n:PREVN;PREVN=n;var D=['D','S','T','Q','Q','S','S'],c=ld&&LD[ld]?LD[ld][1]:'#B9AE9C',nm=ld&&LD[ld]?LD[ld][0]:'';
+ var h='<div class="dysc d11sc'+(brilho?' d11sol':'')+'"><svg viewBox="0 0 400 190" role="img" aria-label="Uma semana de sete dias. Vocês dois aparecem juntos em '+n+' de 7 dias'+(nm?'. O resto do espaço está tomado por: '+nm:'')+'">';
+ for(var k=0;k<7;k++){var x=22+k*53,tem=k<n,nv=tem&&k>=pn;
+  h+='<rect x="'+x+'" y="34" width="44" height="128" rx="8" fill="#FBF6EE" stroke="#CDBB9C"/>'
+   +'<rect class="d11f" x="'+x+'" y="'+(tem?84:34)+'" width="44" height="'+(tem?78:128)+'" rx="8" fill="'+c+'" opacity="'+(ld?'.55':'.25')+'"/>'
+   +(tem?'<rect x="'+(x+3)+'" y="37" width="38" height="44" rx="6" fill="'+(brilho?'#F3DC9A':'#F6E7CC')+'" class="'+(nv?'d11in':'')+'"/>'+casal(x+22,64,nv):'')
+   +'<text x="'+(x+22)+'" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#5E625A" font-family="Nunito Sans,sans-serif">'+D[k]+'</text>'}
+ h+=(nm?'<text x="200" y="22" text-anchor="middle" font-size="13" fill="#5E625A" font-family="Nunito Sans,sans-serif">O que mais ocupou: '+e(nm)+'</text>':'<text x="200" y="22" text-anchor="middle" font-size="13" fill="#5E625A" font-family="Nunito Sans,sans-serif">A sua última semana</text>');
+ return h+'</svg></div>'}
+
+/* ---------- tela 1: onde foi o nosso tempo? ---------- */
+function abre(){return lab('Dia 11 · Pilar 3 · Prioridade e parceria')
+ +'<h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:12px">Onde foi o nosso tempo?</h3>'
+ +P('No Sermão do Monte, Jesus falou de tesouros. Naquela época, riqueza se guardava em roupas, que a traça comia, em metal, que enferrujava, ou enterrada em casas de barro, cuja parede o ladrão furava. Então Ele disse:')
+ +verso('“Pois onde estiver o seu tesouro, aí também estará o seu coração.”','Mateus 6.21 (NVI)')
+ +P('Repare na ordem: primeiro vem o tesouro, depois o coração vai atrás. Hoje, o tesouro que vamos olhar é o tempo.')}
+
+/* ---------- tela 2: dinâmica "A semana real" ---------- */
+/* [texto, efeito, fala do Mentor, 'fim'?]  efeito Q0: n de dias · Q1: chave do ladrão · Q2: soma em n · Q3: sentimento */
+var Q=[
+{lb:'A semana',q:'Na última semana, quando vocês ficaram juntos sem tarefa e sem tela?',o:[
+['Nenhum momento.',0,'Obrigado pela sinceridade. Muitos casais vivem semanas assim sem perceber. Hoje você percebeu.'],
+['Alguns minutos no fim do dia.',2,'Esses minutos contam. Muitas vezes é ali que o casal ainda se encontra.'],
+['Uma refeição juntos, com conversa.',3,'Uma mesa com conversa é um tesouro. Muita casa já perdeu isso.'],
+['Uma noite ou um passeio só nosso.',5,'Isso é tempo escolhido. Não aconteceu por acaso.'],
+['Nunca reparei nisso.',null,'Tudo bem. Por isso estamos aqui hoje: para reparar.','fim']]},
+{lb:'O que ocupou o espaço',q:'O que mais ocupou o espaço de vocês dois nessa semana?',o:[
+['O trabalho.','trabalho','O trabalho sustenta a casa. É coisa boa. A pergunta de hoje não é se ele importa, mas que lugar ele ocupa.'],
+['Os filhos.','filhos','Cuidar dos filhos é um dos trabalhos mais bonitos que existem. E os filhos também precisam ver os pais juntos.'],
+['A casa e as tarefas.','casa','Casa em ordem é cuidado. Mas a lista de tarefas nunca termina. Se esperar acabar, o tempo de vocês não chega.'],
+['A igreja e o serviço.','igreja','Servir a Deus é bom. E é exatamente aqui que Marta tem algo a nos ensinar hoje.'],
+['O celular e as telas.','celular','O celular ocupa os espaços pequenos: a espera, a mesa, a cama. E é nos espaços pequenos que o casal se encontra.'],
+['Os estudos.','estudos','Estudar é investir no futuro. Só cuide para que o futuro não chegue com vocês dois distantes.'],
+['Outra coisa.','outro','Seja o que for, guarde o nome no coração. Ele vai voltar nesta jornada.','fim']]},
+{lb:'A folga',q:'Quando aparece uma folga, o que costuma acontecer?',o:[
+['Cada um vai para o seu canto.',-1,'Descansar sozinho não é errado. Mas quando toda folga é separada, o casal vira dois vizinhos cansados.'],
+['A gente resolve pendências.',-1,'Pendência sempre aparece. Se a folga é sempre delas, vocês ficam para depois.'],
+['Aproveitamos juntos.',2,'Que bom. Isso é guardar tesouro.'],
+['Estamos cansados demais para qualquer coisa.',-1,'Esse cansaço é real. Às vezes o tempo a dois começa pequeno: dez minutos sentados lado a lado já contam.'],
+['Nunca conversamos sobre isso.',null,'Tudo bem. Pode ser uma boa conversa para hoje: “O que a gente faz quando sobra um tempo?”','fim']]},
+{lb:'Como você se sente',q:'Como você se sente com o tempo de vocês dois?',o:[
+['Em paz.','paz','Que bom. Paz também se protege.'],
+['Com saudade de {el}.','sau','Saudade de quem mora na mesma casa diz muito. Ela é um convite, não uma acusação.'],
+['Sozinh{o}, mesmo estando perto.','soz','Obrigado por dizer isso. Esse sentimento é sério e merece ser ouvido. Vamos olhar para ele no retrato.'],
+['Culpad{o}.','cul','Hoje não é dia de culpa. É dia de enxergar. Jesus não expulsou Marta da sala: chamou pelo nome.'],
+['Nunca pensei nisso.',null,'Tudo bem. Pense nisso hoje, com calma.','fim']]}];
+var S=null,ORD=null;
+function ld(){try{var x=JSON.parse(localStorage.getItem('fvp-d11')||'null');if(x&&x.c&&x.c.length===4)return x}catch(z){}return {c:[null,null,null,null],i:0,done:false}}
+function sv(){try{localStorage.setItem('fvp-d11',JSON.stringify(S));var l=ladrao();if(l)localStorage.setItem('fvp-d11-ladrao',l);else localStorage.removeItem('fvp-d11-ladrao')}catch(z){}}
+function ef(k){var c=S.c[k];return c==null?null:Q[k].o[c][1]}
+function ladrao(){return ef(1)}
+function sent(){return ef(3)}
+function dias(){var n=ef(0);if(n==null)n=2;var f=ef(2);if(typeof f==='number')n+=f;return Math.max(0,Math.min(7,n))}
+/* retrato: 'g' tesouro guardado · 'c' no caminho · 'x' o tempo escapou (ou sozinho/culpado) */
+function retrato(){var s=sent(),n=dias();if(s==='soz'||s==='cul')return 'x';if(ef(0)===0&&ef(2)!==2)return 'x';if(n>=5&&ef(2)!==-1)return 'g';if(n<=1)return 'x';return 'c'}
+function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
+function semana(){S=ld();PREVN=null;ORD=Q.map(function(c){return shuf(c.o)});if(!S.done)S.i=Math.min(S.i||0,3);
+ return '<div class="dyn">'+lab('Prioridade · dinâmica')
+ +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">A semana real.</h3>'
+ +'<div id="d11i"'+(S.done||S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Quatro perguntas sobre a sua última semana. Cada resposta mostra em quantos dias vocês dois aparecem juntos. Não é nota. Responda pelo que aconteceu, não pelo que você gostaria.</p></div>'
+ +'<div id="d11b">'+(S.done?doneHTML():qHTML())+'</div>'+(S.done?'':'<i data-r="d11" hidden></i>')+'</div>'}
+function qHTML(){var k=S.i,c=Q[k];
+ return '<div class="steplabel" style="color:var(--soft)">Pergunta '+(k+1)+' de 4 · '+e(c.lb)+'</div>'+dots(k)+cena(dias(),ladrao(),false)
+ +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(T(c.q))+'</h3><div class="stack" style="gap:8px;margin-top:10px">'
+ +ORD[k].map(function(j){return '<button class="opt dyo'+(S.c[k]===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pick(this)" style="text-align:left"><b>'+e(T(c.o[j][0]))+'</b></button>'}).join('')
+ +'</div><div class="d11r"></div>'}
+function pick(b){var k=S.i,j=+b.dataset.j;sel(b);S.c[k]=j;sv();var w=W();
+ var sc=w.querySelector('.d11sc');if(sc)sc.outerHTML=cena(dias(),ladrao(),false);
+ w.querySelector('.d11r').innerHTML=mentor(Q[k].o[j][2])+'<button class="btn" type="button" onclick="D11.nx()" style="width:100%;margin-top:14px">'+(k<3?'Próxima pergunta':'Ver a nossa semana')+'</button>';
+ if(window.fvpVer)fvpVer(w.querySelector('.d11sc'),w.querySelector('.d11r'))}
+function nx(){var I=document.getElementById('d11i');if(I)I.hidden=true;if(S.i<3){S.i++;sv();W().innerHTML=qHTML();top();return}
+ S.done=true;sv();W().innerHTML=doneHTML();document.querySelectorAll('[data-r=d11]').forEach(function(d){d.remove()});en();top()}
+function doneHTML(){var r=retrato(),n=dias();
+ return '<div class="steplabel" style="color:var(--soft)">A semana de vocês</div>'+cena(n,ladrao(),r==='g')
+ +'<p style="font-size:1.08rem;line-height:1.55;margin:10px 0 0">'+(n===0?'Nenhum dia só de vocês dois.':n===1?'Um dia em sete.':n+' dias em sete.')+'</p>'
+ +'<p class="small" style="margin-top:6px">Toque em Continuar. Antes do retrato, uma história.</p><button class="btn ghost" type="button" onclick="D11.redo()" style="width:100%;margin-top:12px">Refazer as perguntas</button>'}
+function redo(){S={c:[null,null,null,null],i:0,done:false};PREVN=null;sv();ORD=Q.map(function(c){return shuf(c.o)});var I=document.getElementById('d11i');if(I)I.hidden=false;W().innerHTML=qHTML();var n=document.getElementById('next');if(n){n.disabled=true;n.style.opacity=.45}top()}
+
+/* ---------- tela 3: Marta e Maria ---------- */
+function marta(){return lab('Na casa de Marta')
+ +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Uma coisa boa no lugar da principal.</h3>'
+ +P('Jesus estava a caminho de Jerusalém e parou em Betânia, na casa de Marta. Receber um mestre e os seus discípulos era um dever sagrado, e dava muito trabalho.')
+ +P('Maria, a irmã, sentou-se aos pés de Jesus para ouvir, como fazem os discípulos. Marta ficou “ocupada com muito serviço” (Lc 10.40) e reclamou. Jesus respondeu:')
+ +verso('“Marta! Marta! Você está preocupada e inquieta com muitas coisas; todavia apenas uma é necessária. Maria escolheu a boa parte, e esta não lhe será tirada.”','Lucas 10.41-42 (NVI)')}
+
+/* ---------- tela 4: o Mentor ---------- */
+function fala(){return lab('Uma palavra do Mentor')+'<div class="card mb" style="margin-top:16px"><div class="steplabel">Mentor</div>'
+ +'<p style="margin:4px 0 0;line-height:1.55">Lembra de Marta, lá no Dia 9? Vimos como Jesus falou com ela. Hoje eu quero olhar para outra coisa.</p>'
+ +'<p style="margin:10px 0 0;line-height:1.55">Marta não estava fazendo nada de errado. Estava servindo o próprio Jesus. O problema não era o serviço. Era o lugar que ele ocupava.</p>'
+ +'<p style="margin:10px 0 0;line-height:1.55">Gosto muito de uma frase do C. S. Lewis que diz assim: “Coloque as primeiras coisas em primeiro lugar e as segundas virão junto. Coloque as segundas em primeiro lugar e você perde as duas.”</p>'
+ +'<p style="margin:10px 0 0;line-height:1.55">No casamento é assim: o trabalho que eu faço pela família pode acabar me tirando a família. Percebe?</p></div>'}
+
+/* ---------- tela 5: retrato ---------- */
+var RT={
+g:{h:'Vocês estão guardando tesouro.',m:'Na correria da semana, vocês ainda acham um lugar um para o outro. Isso não acontece por acaso: alguém escolheu. Agora é proteger esse tempo, porque as coisas boas sempre vão querer ocupar o lugar dele.',
+ v:'“Ensina-nos a contar os nossos dias para que o nosso coração alcance sabedoria.”',r:'Salmo 90.12 (NVI)',c:'Uma oração de Moisés sobre como a vida é curta. Quem conta os dias aprende o que vale guardar.'},
+c:{h:'O tesouro está aí, mas sobra pouco tempo para ele.',m:'Vocês ainda se encontram, mas quase sempre no que sobra do dia. O passo agora não é mudar a semana inteira. É transformar um momento que já existe em algo marcado, que não fica à mercê da correria.',
+ v:'“Tenham cuidado com a maneira como vocês vivem; que não seja como insensatos, mas como sábios, aproveitando ao máximo cada oportunidade, porque os dias são maus.”',r:'Efésios 5.15-16 (NVI)',c:'Paulo escreve da prisão a uma igreja numa cidade agitada. Aproveitar o tempo, ali, é não deixar que ele escorra sem direção.'},
+x:{h:'O tempo de vocês está escapando.',m:'Se a semana foi toda ocupada, ou se você se sente sozinh{o} mesmo perto, isso não é motivo de culpa. É motivo de olhar. Jesus não expulsou Marta da sala. Chamou pelo nome e mostrou a boa parte. Ela continua disponível para vocês. O passo de hoje é pequeno, de propósito.',
+ v:'“Maria escolheu a boa parte, e esta não lhe será tirada.”',r:'Lucas 10.42 (NVI)',c:'Jesus fala com carinho a uma mulher cansada. A boa parte não era só para Maria: estava ali, ao alcance de Marta também.'}};
+function fim(){S=ld();PREVN=null;var r=retrato(),R=RT[r],l=ladrao(),n=dias();
+ var it=function(k){var c=S.c[k];if(c==null)return '';return '<div style="padding:7px 0;border-top:1px solid var(--line)"><div class="small" style="margin:0">'+e(Q[k].lb)+'</div><p style="margin:2px 0 0;line-height:1.4">'+e(T(Q[k].o[c][0]))+'</p></div>'};
+ var lista=it(0)+it(1)+it(2)+it(3);if(!lista)lista='<p style="margin:4px 0 0">Você não respondeu às perguntas da dinâmica.</p>';
+ var fest=r==='g'?'<p class="surge" style="text-align:center;font-family:var(--display);font-size:1.2rem;margin:4px 0 0">🎉 Isso merece ser celebrado.</p>':'';
+ return '<div class="dyn">'+lab('Retrato de hoje')+cena(n,l,r==='g')+'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:10px">'+e(R.h)+'</h3>'+fest
+ +'<p class="small" style="margin:6px 0 0">Não é nota. Mostra para onde foi o tempo de vocês nesta semana.</p>'
+ +'<div class="card fl" style="margin-top:12px">'+lista+'</div>'
+ +'<div class="card mb fl" style="margin-top:12px"><div class="steplabel">Do Mentor para você</div><p style="margin:4px 0 0;line-height:1.55">'+e(T(R.m))+'</p></div>'
+ +verso(R.v,R.r,e(R.c))+'</div>'}
+
+/* ---------- tela 6: passo de hoje (1 frase, calculada) ---------- */
+var DICA={trabalho:'Guarde esse horário na agenda como você guarda uma reunião.',filhos:'Pode ser depois que eles dormirem.',casa:'As tarefas esperam meia hora.',igreja:'Cuidar da própria casa também é servir.',celular:'Os dois celulares ficam em outro cômodo.',estudos:'Escolham um dia sem prova nem entrega.'};
+function passoTxt(){S=ld();var r=retrato(),l=ladrao(),d=l&&DICA[l]?' '+DICA[l]:'';
+ if(r==='g')return 'Escolham agora o dia e a hora do tempo de vocês nesta semana, e não deixem nada ocupar esse lugar.'+d;
+ if(r==='x')return 'Hoje, separem 10 minutos só de vocês dois, sem tela: sentem lado a lado e perguntem um ao outro como foi o dia.'+d;
+ return 'Esta semana, marquem 30 minutos só de vocês dois, sem tela. Escolham agora o dia e a hora.'+d}
+function passo(){var t=T(passoTxt());try{localStorage.setItem('fvp-d11passo-txt',t)}catch(z){}
+ return '<div class="dyn">'+lab('Seu passo de hoje')+'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:8px">Devolva um pedaço do tempo a vocês dois.</h3>'
+ +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:16px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.1rem;line-height:1.5">'+e(t)+'</p></div>'
+ +'<p class="small fl" style="margin:12px 0 0;line-height:1.5">O que você respondeu hoje fica guardado no seu celular. Ele volta no Dia 14.</p></div>'}
+return {abre:abre,semana:semana,pick:pick,nx:nx,redo:redo,marta:marta,fala:fala,fim:fim,passo:passo}})();
+
 /* ===== PILAR 3 · Dias 14 e 15 · "Uma renúncia que atravessa o pilar" (prévia 15/12) ===== */
 var P3R=(function(){
 function e(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -3053,7 +3202,7 @@ function texto14(){return L('O caminho para Jerusalém')
  +P('Jesus respondeu:')
  +V('Não será assim entre vocês. Pelo contrário, quem quiser tornar-se importante entre vocês deverá ser servo […] Pois nem mesmo o Filho do homem veio para ser servido, mas para servir e dar a sua vida em resgate por muitos.','Marcos 10.43,45')}
 function mentor14(){return L('Uma palavra do Mentor')+M(['Tiago e João pediram o primeiro lugar. Os outros dez também queriam, só não pediram.','No casamento é parecido: quase ninguém pede o primeiro lugar em voz alta, mas a gente disputa. Disputa a razão, o controle remoto, a última palavra.','Gosto muito de uma frase do Jim Elliot que diz assim: “Não é tolo quem dá o que não pode guardar, para ganhar o que não pode perder.” Percebe? Renunciar não é perder. É escolher o que vale mais.'])}
-function escolha14(){var c=g('fvp-p3r-14'),ord=shuf([0,1,2,3,4]);
+function escolha14(){var c=g('fvp-p3r-14'),ord=shuf([0,1,2,3,4]);if(g('fvp-d11-ladrao')==='celular'){ord.splice(ord.indexOf(2),1);ord.unshift(2)}
  return '<div class="dyn">'+L('Sua escolha')+'<h3 class="t" style="font-size:1.4rem;line-height:1.3;margin-top:8px">Do que você vai abrir mão até amanhã?</h3>'
  +'<p class="small" style="margin:4px 0 0">Escolha uma só, pequena e concreta. Ela é sua: nunca escolha a renúncia do outro.</p>'
  +'<div class="stack" style="gap:8px;margin-top:12px">'+ord.map(function(i){return '<button class="opt dyo'+(c===String(i)?' dysel':'')+'" type="button" data-i="'+i+'" onclick="P3R.e14(this)" style="text-align:left"><span class="small" style="display:block;font-weight:700">'+R14[i][0]+'</span>'+e(T(R14[i][1]))+'</button>'}).join('')
@@ -3207,7 +3356,7 @@ const CAS=[
   ()=>`${lab('Para guardar')}${pausa(['Fidelidade é o amor que permanece comprometido,','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">mesmo quando amar exige escolhas difíceis.</span><br><span style="font-size:.9rem;opacity:.75">Marco Aurélio</span>'])}`,
   ()=>CH2.tela(),
  ]},
-{title:'Onde está o nosso tesouro?',noEnd:true,ask:'',duo:'',screens:[()=>`${lab('Dia 11 · Pilar 3')}<h3 class="t" style="font-size:1.5rem;margin-top:10px">Onde está o nosso tesouro?</h3><p>Este dia ainda está em construção.</p>`]},
+{title:'Onde está o nosso tesouro?',noEnd:true,ask:'',duo:'',screens:[()=>D11.abre(),()=>D11.semana(),()=>D11.marta(),()=>D11.fala(),()=>D11.fim(),()=>D11.passo(),()=>`${lab('Para guardar')}${pausa(['O casamento não precisa de mais tempo.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Precisa do primeiro lugar no tempo que já temos.</span>'])}`]},
 {title:'O que vem antes',noEnd:true,ask:'',duo:'',screens:[()=>`${lab('Dia 12 · Pilar 3')}<h3 class="t" style="font-size:1.5rem;margin-top:10px">O que vem antes</h3><p>Este dia ainda está em construção.</p>`]},
 {title:'Decidir e dividir juntos',noEnd:true,ask:'',duo:'',screens:[()=>`${lab('Dia 13 · Pilar 3')}<h3 class="t" style="font-size:1.5rem;margin-top:10px">Decidir e dividir juntos</h3><p>Este dia ainda está em construção.</p>`]},
 {title:'Abrir mão do primeiro lugar',noEnd:true,ask:'',duo:'',screens:[()=>P3R.abre14(),()=>P3R.texto14(),()=>P3R.mentor14(),()=>P3R.escolha14(),()=>P3R.cada14(),()=>P3R.passo14()]},
@@ -3565,7 +3714,7 @@ if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceW
 </script>
 <script>window.PV3=1;(function(){function abre(d){var m=document.getElementById('pv3');if(m)m.remove();state.track='cas';state.enc=d-1;state.step=0;state.ans={};state.day=d;go('encounter')}
 var m=document.createElement('div');m.id='pv3';m.style.cssText='position:fixed;inset:0;z-index:3000;background:var(--paper,#FAF0E2);display:flex;flex-direction:column;justify-content:center;padding:28px 24px;font-family:var(--body)';
-m.innerHTML='<div class="steplabel" style="color:var(--soft)">Prévia · Pilar 3 · Prioridade e parceria</div><h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:10px">Uma renúncia que atravessa o pilar.</h3><p style="line-height:1.55">No Dia 14 você escolhe uma renúncia. No Dia 15, ela sai do eu e chega no nós.</p><button class="btn" style="margin-top:16px" id="pv14">Abrir o Dia 14</button><button class="btn ghost" style="margin-top:10px" id="pv15">Abrir direto o Dia 15</button><p class="small" style="margin-top:16px">Página de prévia. O app dos casais não mudou e esta prévia não mexe no seu progresso.</p>';
-function ini(){document.body.appendChild(m);document.getElementById('pv14').onclick=function(){abre(14)};document.getElementById('pv15').onclick=function(){abre(15)}}
+m.innerHTML='<div class="steplabel" style="color:var(--soft)">Prévia · Pilar 3 · Prioridade e parceria</div><h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:10px">Os dias que já dá para ver.</h3><p style="line-height:1.55">Dia 11: para onde vai o nosso tempo. No Dia 14 você escolhe uma renúncia. No Dia 15, ela sai do eu e chega no nós.</p><button class="btn" style="margin-top:16px" id="pv11">Abrir o Dia 11</button><button class="btn ghost" style="margin-top:10px" id="pv14">Abrir o Dia 14</button><button class="btn ghost" style="margin-top:10px" id="pv15">Abrir direto o Dia 15</button><p class="small" style="margin-top:16px">Página de prévia. O app dos casais não mudou e esta prévia não mexe no seu progresso.</p>';
+function ini(){document.body.appendChild(m);document.getElementById('pv11').onclick=function(){try{localStorage.removeItem('fvp-d11')}catch(z){}abre(11)};document.getElementById('pv14').onclick=function(){abre(14)};document.getElementById('pv15').onclick=function(){abre(15)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()})();</script></body>
 </html>
