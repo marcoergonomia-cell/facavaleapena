@@ -3443,7 +3443,8 @@ function e(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;
 function pp(){try{return localStorage.getItem('fvp-papel')||''}catch(z){return ''}}
 function cjn(){var p=pp();return p==='esposa'?'seu marido':p==='marido'?'sua esposa':'seu cônjuge'}
 function a(){var p=pp();return p==='esposa'?'a':p==='marido'?'o':'o(a)'}
-function T(t){var c=cjn();return t.replace(/\{Cj\}/g,c.charAt(0).toUpperCase()+c.slice(1)).replace(/\{cj\}/g,c).replace(/\{o\}/g,a())}
+function ele(){var p=pp();return p==='esposa'?'ele':p==='marido'?'ela':'ele(a)'}
+function T(t){var c=cjn();return t.replace(/\{ele\}/g,ele()).replace(/\{Cj\}/g,c.charAt(0).toUpperCase()+c.slice(1)).replace(/\{cj\}/g,c).replace(/\{o\}/g,a())}
 function g(k){try{return localStorage.getItem(k)||''}catch(z){return ''}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(z){}}
 function lab(t){return '<div class="steplabel" style="color:var(--soft);margin-top:6px">'+t+'</div>'}
@@ -3451,32 +3452,41 @@ function P(t){return '<p class="fl" style="font-size:1.05rem;line-height:1.55;ma
 function mentor(t){return '<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">'+e(T(t))+'</p></div>'}
 function mentorP(ps){return '<div class="card mb" style="margin-top:16px"><div class="steplabel">Mentor</div>'+ps.map(function(t,i){return '<p style="margin:'+(i?'10px':'4px')+' 0 0;line-height:1.55">'+T(t)+'</p>'}).join('')+'</div>'}
 
-/* 3 cenas: [rótulo, pergunta, opções [texto, 'c' constrói | 'r' racha | 'n' nunca reparei, fala do Mentor], passo se rachou] */
+/* 3 cenas (texto do Marco 15/12): [texto, 'c' tijolo | 'r' rachadura | 'g' guardado | 'n' nunca reparei, fala do Mentor] + passo se a 1ª rachadura for nesta cena */
+var PS0='Hoje, quando encontrar {cj}, comece com uma palavra de carinho e pergunte como foi o dia. Antes de falar, lembre: isso constrói ou racha?';
+var CURTA=[
+ ['“Você demorou! Está tudo acumulado aqui.”','“Oi, meu amor! Como foi o seu dia?”','“Ainda bem que chegou! Preciso de ajuda.”','Continuo no que estou fazendo.','Vou reparar.'],
+ ['Interrompo para corrigir.','Brincadeira sobre o jeito de contar.','Deixo terminar e converso depois.','Fico incomodad{o} e guardo.','Vou reparar.'],
+ ['“Você sempre esquece essas coisas!”','Comentário irônico.','Resolvo e conversamos depois.','Guardo e trago em outra discussão.','Vou reparar.']];
 var C=[
-{lb:'Quando chega em casa',q:'{Cj} chega em casa depois de um dia cheio. Qual costuma ser a primeira frase que sai da sua boca?',o:[
- ['“Até que enfim. Você viu o que aconteceu aqui?”','r','A notícia ruim chega antes do “oi”. Ela pode ser verdade, mas a primeira frase diz para {cj} como é voltar para casa.'],
- ['“Oi! Como foi o seu dia?”','c','Isso é um tijolo. Parece simples, mas diz: que bom que você chegou.'],
- ['Não digo nada e continuo o que estou fazendo.','r','O silêncio na chegada também fala. Quem chega e não é recebido percebe.'],
+{lb:'Quando chega em casa',q:'{Cj} chega em casa depois de um dia cheio. Qual costuma ser a sua primeira reação?',o:[
+ ['“Você demorou! Está tudo acumulado aqui.”','r','A cobrança chega antes do “oi”. Pode até ser verdade, mas a primeira frase diz a {cj} como é voltar para casa.'],
+ ['“Oi, meu amor! Como foi o seu dia?”','c','Isso é um tijolo. Parece simples, mas diz: que bom que você chegou.'],
+ ['“Ainda bem que chegou! Preciso de ajuda com algumas coisas.”','c','É um pedido honesto, e “ainda bem que chegou” acolhe. Só repare se o pedido não chega todo dia antes do “como foi o seu dia?”.'],
+ ['Continuo fazendo o que estou fazendo, sem demonstrar muito interesse.','r','A falta de palavra também fala. Quem chega e não é recebido percebe.'],
  ['Nunca reparei nisso.','n','Tudo bem. Hoje, quando {cj} chegar, repare qual é a sua primeira frase.']],
- ps:'Hoje, quando {cj} chegar, a primeira frase vai ser “Oi, como foi o seu dia?”. O resto pode esperar dez minutos.'},
-{lb:'Na frente dos outros',q:'Vocês estão com amigos ou família, e {cj} conta uma história do jeito que lembra. O que costuma sair da sua boca?',o:[
- ['“Não foi bem assim…” e corrijo na hora.','r','Corrigir na frente dos outros raramente é sobre o detalhe. Para quem ouve, soa como: você não sabe contar.'],
- ['Faço uma piada sobre o jeito de {cj} contar.','r','Todo mundo ri, menos uma pessoa. Piada que expõe também racha a parede.'],
- ['Deixo contar e completo só se for chamad{o}.','c','Isso é um tijolo. Na frente dos outros, você protege {cj}.'],
+ ps:PS0},
+{lb:'Na frente dos outros',q:'Vocês estão com amigos ou familiares, e {cj} conta uma história de um jeito diferente do que você lembra. Como você costuma reagir?',o:[
+ ['Interrompo para corrigir os detalhes, porque gosto que as coisas sejam contadas corretamente.','r','Corrigir na frente dos outros raramente é sobre o detalhe. Para quem ouve, soa como: você não sabe contar.'],
+ ['Faço uma brincadeira sobre o jeito de {ele} contar a história.','r','Todo mundo ri, menos uma pessoa. Brincadeira que expõe também racha a parede.'],
+ ['Deixo que {ele} termine e, se necessário, converso sobre isso depois.','c','Isso é um tijolo. Na frente dos outros, você protege {cj}.'],
+ ['Fico incomodad{o}, mas prefiro não falar nada para evitar uma situação desagradável.','g','Você evitou a rachadura na hora. Mas o incômodo ficou guardado. Sobre o que a gente guarda, vamos conversar amanhã.'],
  ['Nunca reparei nisso.','n','Tudo bem. Na próxima vez em que estiverem com outras pessoas, repare como você reage quando {cj} fala.']],
  ps:'Hoje, se {cj} contar algo na frente de outras pessoas, deixe terminar. Se precisar corrigir, corrija depois, a sós.'},
-{lb:'Quando o outro erra',q:'{Cj} esqueceu algo que tinha combinado, como pagar uma conta ou comprar alguma coisa. O que costuma sair primeiro?',o:[
- ['“Você sempre esquece.”','r','O “sempre” transforma um esquecimento em um rótulo. A conta se resolve; o rótulo fica.'],
- ['“Também, com a cabeça que você tem…”','r','Aqui a frase deixa o fato e vai para a pessoa. É esse tipo de palavra que estraga.'],
- ['“Esqueceu? Tudo bem. Como a gente resolve?”','c','Isso é um tijolo. Você falou do problema sem diminuir {cj}.'],
+{lb:'Quando o outro erra',q:'{Cj} esqueceu algo que tinha combinado, como pagar uma conta ou comprar alguma coisa. Qual costuma ser a sua reação?',o:[
+ ['“Você sempre esquece essas coisas!”','r','O “sempre” transforma um esquecimento em um rótulo. A conta se resolve; o rótulo fica.'],
+ ['Faço algum comentário irônico, mesmo que seja em tom de brincadeira.','r','A ironia diz em tom de brincadeira o que não teria coragem de dizer a sério. E quem ouve entende o recado.'],
+ ['Procuro resolver a situação e depois conversamos sobre como evitar que aconteça de novo.','c','Isso é um tijolo. Você cuidou do problema sem diminuir {cj}.'],
+ ['Não digo nada na hora, mas fico incomodad{o} e acabo trazendo o assunto em outra discussão.','r','O que não foi dito na hora costuma voltar na pior hora, junto com outra coisa. Aí a rachadura é maior.'],
  ['Nunca reparei nisso.','n','Tudo bem. No próximo esquecimento, repare se você fala do fato ou da pessoa.']],
  ps:'Hoje, troque “você sempre” por “o que aconteceu?”. Fale do fato, não da pessoa.'}];
-/* 4ª pergunta: sentimento (não mexe na parede) */
-var F={q:'E quando é você que ouve uma frase que racha, o que costuma acontecer em você?',o:[
- ['Fico em silêncio e guardo.','Muita gente faz assim. Só que o que a gente guarda não some. Amanhã vamos falar exatamente disso: o que a gente não diz.'],
- ['Respondo no mesmo tom.','É uma reação comum. Uma frase que racha costuma puxar outra. Por isso hoje começamos pelo que sai da nossa boca, não da boca do outro.'],
- ['Fico chatead{o}, mas deixo passar.','Deixar passar às vezes é sabedoria. Mas, se fica doendo, merece ser conversado com calma. Vamos chegar lá neste pilar.'],
- ['Nunca pensei nisso.','Tudo bem. Hoje, repare no que acontece em você quando ouve uma frase dura.']]};
+/* 4ª pergunta: sentimento (não mexe na parede; só faz a ponte, sem aprofundar) */
+var F={q:'E quando é você quem ouve uma frase que machuca, como costuma reagir?',o:[
+ ['Fico em silêncio, guardo aquilo e me afasto.','O que a gente guarda não some. Amanhã vamos falar exatamente disso: o que a gente não diz.'],
+ ['Respondo no mesmo tom, e a conversa acaba virando uma discussão.','Uma frase que racha costuma puxar outra. Sobre como enfrentar as diferenças, vamos chegar lá no Dia 20.'],
+ ['Tento explicar o que senti, mas às vezes acabo me exaltando.','Você tenta falar, e isso é bom. Como falar e quando falar é assunto do Dia 18.'],
+ ['Consigo dizer com calma que aquilo me machucou e explicar o motivo.','Isso não é fácil. Guarde esse jeito: ele constrói até quando a conversa é difícil.'],
+ ['Finjo que não me afetou, mas continuo pensando naquilo depois.','Fingir que não doeu não faz a dor ir embora. Amanhã vamos falar disso: o que a gente não diz.']]};
 
 var S=null;
 function ld(){try{var x=JSON.parse(g('fvp-d16')||'null');if(x&&x.c&&x.c.length===3)return x}catch(z){}return {c:[null,null,null],f:null,i:0,done:false}}
@@ -3487,27 +3497,28 @@ function nc(){var n=0;for(var k=0;k<3;k++)if(tp(k)==='c')n++;return n}
 /* ---------- a parede: alicerce + 1 fileira por cena ---------- */
 function fileira(k,t,nova){var y=128-k*34,h='',off=k%2?-30:0,i,x;
  for(i=0;i<7;i++){x=off+i*60+42;if(x<40||x+56>362){continue}
-  var cor=t==='c'?'#A9573F':t==='r'?'#C9A796':'none',st=t==='n'?' stroke="#7D8A86" stroke-width="1.6" stroke-dasharray="5 4"':' stroke="#8A4532" stroke-width="1"';
+  var cor=t==='c'?'#A9573F':t==='r'?'#C9A796':t==='g'?'#D9BFB0':'none',st=t==='n'?' stroke="#7D8A86" stroke-width="1.6" stroke-dasharray="5 4"':' stroke="#8A4532" stroke-width="1"';
   h+='<rect x="'+x+'" y="'+y+'" width="56" height="30" rx="3" fill="'+cor+'"'+st+'/>'}
+ if(t==='g')h+='<path d="M190 '+(y+6)+' l8 6 -6 6 8 6" fill="none" stroke="#8A4532" stroke-width="1.4" stroke-dasharray="3 3"/>';
  if(t==='r')h+='<path d="M120 '+(y-2)+' l14 10 -10 8 16 8 -8 8" fill="none" stroke="#24302D" stroke-width="2.6" stroke-linecap="round"/><path d="M262 '+(y+30)+' l-12 -9 10 -7 -14 -8 6 -8" fill="none" stroke="#24302D" stroke-width="2.6" stroke-linecap="round"/>';
  return '<g'+(nova?' class="d16in"':'')+'>'+h+'</g>'}
 function parede(nova){var h='<rect x="30" y="162" width="340" height="18" rx="3" fill="#24302D"/><text x="200" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#F3EAD6" font-family="Nunito Sans,sans-serif" letter-spacing="1">ALICERCE</text>',k,lab=[];
- for(k=0;k<3;k++){var t=tp(k);if(t)h+=fileira(k,t,nova===k);lab.push(t==='c'?'tijolo':t==='r'?'rachadura':t==='n'?'a observar':'vazio')}
+ for(k=0;k<3;k++){var t=tp(k);if(t)h+=fileira(k,t,nova===k);lab.push(t==='c'?'tijolo':t==='r'?'rachadura':t==='g'?'guardado':t==='n'?'a observar':'vazio')}
  var tudo=nc()===3;
  return '<div class="dysc d16sc'+(tudo?' d16sol':'')+'"><svg viewBox="0 0 400 190" role="img" aria-label="A parede da casa: '+lab.join(', ')+'">'+h+'</svg></div>'}
 
 /* ---------- tela 1: acolhida ---------- */
 function abre(){return lab('Dia 16 · Pilar 4 · Comunicação')
  +'<h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:12px">O que sai da minha boca?</h3>'
- +mentorP(['As palavras que mais marcam um casamento raramente são as grandes.',
-  'São as de todo dia: a primeira frase quando o outro chega, o que eu digo na frente dos outros, o que sai quando o outro erra.',
-  'Hoje a gente olha só para isso. Não para o que o outro fala. Para o que sai da minha boca.'])}
+ +mentorP(['As palavras que mais marcam um casamento nem sempre são grandes declarações. Muitas vezes, são as pequenas frases de todos os dias.',
+  'A primeira coisa que dizemos quando o outro chega, a maneira como reagimos diante de um erro ou até uma brincadeira feita na frente de outras pessoas.',
+  'São essas pequenas palavras que, pouco a pouco, podem fortalecer ou enfraquecer a relação.'])}
 
 /* ---------- tela 2: As frases da nossa casa ---------- */
 function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
 function W(){return document.getElementById('d16b')}
 function qHTML(){var k=S.i;
- if(k===3)return '<div class="steplabel" style="color:var(--soft)">Pergunta 4 de 4 · O que eu sinto</div>'+dots(3)+'<div id="d16sc">'+parede(-1)+'</div>'
+ if(k===3)return '<div class="steplabel" style="color:var(--soft)">Pergunta 4 de 4 · Quando as palavras machucam</div>'+dots(3)+'<div id="d16sc">'+parede(-1)+'</div>'
   +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(T(F.q))+'</h3><div class="stack" style="gap:8px;margin-top:10px">'
   +F.o.map(function(o,j){return '<button class="opt dyo'+(S.f===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D16.pick(this)" style="text-align:left"><b>'+e(T(o[0]))+'</b></button>'}).join('')
   +'</div><div id="d16r">'+(S.f!=null?resp(3,S.f):'')+'</div>';
@@ -3534,30 +3545,43 @@ function nx(){var I=document.getElementById('d16i');if(I)I.hidden=true;
 /* ---------- tela 3: versículo (tela própria) ---------- */
 function verso(){return lab('Palavra de hoje')
  +'<div class="card fl" style="margin-top:14px"><p class="verse" style="margin:0">“Nenhuma palavra torpe saia da boca de vocês, mas apenas a que for útil para edificar os outros, conforme a necessidade, para que conceda graça aos que a ouvem.”</p><p class="small" style="margin:4px 0 0">Efésios 4.29 (NVI)</p></div>'
- +P('Paulo escreve da prisão, em Roma, para cristãos de Éfeso que tinham saído do paganismo e estavam aprendendo a viver uma vida nova. Antes de falar de grandes temas, ele fala da boca: do que sai dela todo dia.')}
+ +P('Paulo escreve da prisão, em Roma, aos cristãos de Éfeso, orientando-os a viver de maneira coerente com a nova vida em Cristo. Nesse trecho, ele chama atenção para algo presente em todos os relacionamentos: as nossas palavras.')
+ +P('A orientação é clara: o que falamos não deve destruir, mas edificar. Nossas palavras precisam considerar a necessidade de quem ouve e transmitir graça.')
+ +'<div class="card fl" style="margin-top:14px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><p style="margin:0;font-family:var(--display);font-size:1.15rem;line-height:1.4;color:#A9573F">Nossas palavras devem produzir edificação, não destruição.</p></div>'}
 
 /* ---------- tela 4: Mentor (sapros / oikodomé + filtro) ---------- */
 function fala(){return lab('Uma palavra do Mentor')
  +mentorP(['Repare em duas palavras que Paulo usa. “Torpe”, no grego, é <i>sapros</i>: era a palavra para fruta estragada. Uma fruta estragada na fruteira não faz barulho, mas vai estragando as outras.',
   'E “edificar” é <i>oikodomé</i>: construir casa. Percebe? Paulo está dizendo que as palavras constroem ou estragam a casa por dentro.',
-  'Por isso, antes de falar, uma pergunta só basta:'])
+  'Nem toda conversa difícil destrói. Às vezes, precisamos dizer coisas que não são fáceis de ouvir. Mas a verdade não precisa vir acompanhada de humilhação, ironia ou desprezo.',
+  'Antes de falar, uma pergunta só basta:'])
  +'<div class="card" style="margin-top:14px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:14px 16px"><p style="margin:0;font-family:var(--display);font-size:1.3rem;line-height:1.35;color:#A9573F">Isso constrói ou racha?</p></div>'}
 
 /* ---------- tela 5: retrato da parede + passo ---------- */
+/* parede do retrato: a frase escolhida escrita em cada fileira (cena 1 embaixo) */
+var CR='<svg viewBox="0 0 40 40" aria-hidden="true" preserveAspectRatio="none" style="display:block;height:100%;width:26px;opacity:.9"><path d="M14 0 l9 9 -7 7 10 8 -6 8 4 8" fill="none" stroke="#24302D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function fil(k){var x=tp(k),j=S.c[k],t=j==null?'Sem resposta':T(CURTA[k][j]);
+ var st=x==='c'?'background:#A9573F;color:#FBF6EE;border:1px solid #8A4532':x==='r'?'background:#E6D2C6;color:#24302D;border:1px solid #B88A76':x==='g'?'background:#EFE3D9;color:#24302D;border:1px dashed #8A4532':'background:transparent;color:#5E625A;border:1.6px dashed #7D8A86';
+ var tag=x==='c'?'Tijolo':x==='r'?'Rachadura':x==='g'?'Guardado':'A observar';
+ return '<div class="d16in" style="position:relative;overflow:hidden;border-radius:6px;padding:10px '+(x==='r'?'46px':'14px')+' 10px 14px;margin-top:6px;'+st+';animation-delay:'+(0.25*(2-k)+.1)+'s">'
+  +(x==='r'?'<span style="position:absolute;right:10px;top:0;bottom:0;width:26px;display:flex;align-items:center">'+CR+'</span>':'')
+  +'<div style="font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.8">'+e(C[k].lb)+' · '+tag+'</div>'
+  +'<div style="font-size:1rem;line-height:1.35;font-weight:600;margin-top:2px">'+e(t)+'</div></div>'}
+function muro(){return '<div style="margin-top:12px">'+fil(2)+fil(1)+fil(0)+'<div style="background:#24302D;color:#F3EAD6;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.12em;border-radius:4px;padding:5px;margin-top:6px">ALICERCE</div></div>'}
 function passo(){S=ld();var n=nc(),k,rach=-1,nunca=0;for(k=0;k<3;k++){if(tp(k)==='r'&&rach<0)rach=k;if(tp(k)==='n')nunca++}
- var h,cel=false,t,rep=false;
- if(n===3){h='A parede de vocês está de pé.';cel=true;t='Proteja isso: hoje à noite, quando o cansaço chegar, mantenha a primeira frase que constrói.'}
- else if(rach<0&&n===0){h='Comece reparando.';rep=true;t='Hoje, repare nas três primeiras frases que você disser a {cj}. Para cada uma, pergunte: isso constrói ou racha?'}
- else if(rach<0){h=n===1?'Um tijolo de pé. O resto, a observar.':'Dois tijolos de pé. O resto, a observar.';rep=true;t='Hoje, repare nas frases que você disser a {cj}. Para cada uma, pergunte: isso constrói ou racha?'}
- else{var nr=0;for(k=0;k<3;k++)if(tp(k)==='r')nr++;h=nr===3?'As três frases abriram rachaduras.':nr===1?'Uma frase abriu rachadura.':'Duas frases abriram rachaduras.';t=C[rach].ps}
+ var h,cel=false,t,rep=false,nr3=false;
+ var ng=0;for(k=0;k<3;k++)if(tp(k)==='g')ng++;
+ if(n===3){h='A parede de vocês está de pé.';cel=true;t=PS0}
+ else if(rach<0){h=n===0&&ng===0?'Comece reparando.':n===0?'Nenhuma rachadura. Mas algo ficou guardado.':(n===1?'Um tijolo de pé.':'Dois tijolos de pé.')+(ng?' E algo ficou guardado.':'');rep=true;t=PS0}
+ else{var nr=0;for(k=0;k<3;k++)if(tp(k)==='r')nr++;nr3=nr===3;h=nr===3?'As três frases abriram rachaduras.':nr===1?'Uma frase abriu rachadura.':'Duas frases abriram rachaduras.';t=C[rach].ps}
  t=T(t);s('fvp-d16passo-txt',t);
- var lin=C.map(function(c,k){var x=tp(k);return '<div style="padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px"><span class="small" style="margin:0">'+e(c.lb)+'</span><b style="font-size:.95rem">'+(x==='c'?'Tijolo':x==='r'?'Rachadura':x==='n'?'Vou reparar':'Sem resposta')+'</b></div>'}).join('');
+ var lin=C.map(function(c,k){var x=tp(k);return '<div style="padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px"><span class="small" style="margin:0">'+e(c.lb)+'</span><b style="font-size:.95rem">'+(x==='c'?'Tijolo':x==='r'?'Rachadura':x==='g'?'Guardado':x==='n'?'Vou reparar':'Sem resposta')+'</b></div>'}).join('');
  return '<div class="dyn">'+lab('Seu passo de hoje')
  +(cel?'<p class="surge" style="text-align:center;font-family:var(--display);font-size:1.2rem;margin:8px 0 0">🎉 Isso merece ser celebrado.</p>':'')
- +'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:8px">'+h+'</h3>'+parede(-1)
- +'<div style="margin-top:8px">'+lin+'</div>'
+ +'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:8px">'+h+'</h3>'+muro()
+ +(nr3?mentor('Toda parede pode ser refeita, tijolo por tijolo.'):'')
  +(cel?'<div class="card fl" style="margin-top:12px"><p class="verse" style="margin:0">“O coração ansioso deprime o homem, mas uma palavra bondosa o anima.”</p><p class="small" style="margin:4px 0 0">Provérbios 12.25 (NVI)</p></div>':'')
- +(cel||rep?'':'<p class="small" style="margin:8px 0 0">Não é nota. É um retrato de hoje. Rachadura se conserta, um tijolo de cada vez.</p>')
+ +(cel||rep||nr3?'':'<p class="small" style="margin:8px 0 0">Não é nota. É um retrato de hoje.</p>')
  +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.1rem;line-height:1.5">'+e(t)+'</p></div></div>'}
 return {abre:abre,frases:frases,pick:pick,nx:nx,verso:verso,fala:fala,passo:passo}})();
 
