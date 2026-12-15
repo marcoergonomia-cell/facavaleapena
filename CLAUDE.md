@@ -82,5 +82,5 @@ Caligrafia/letra cursiva e assinatura · balão do Mentor verde-escuro, quadrado
 1. **Abertura de todo dia novo**, antes de montar, responder com o Marco: identidade do dia? o que ensinar? que fundamento fincar? o que trouxemos dos dias anteriores do pilar? Só depois a estrutura.
 2. Uma etapa por vez; só avança quando ele disser. Uma pergunta por resposta. Opinar com honestidade e trazer ideias, sempre com base bíblica.
 3. Sempre **prévia antes de publicar**. Ao fechar um dia, conferir sobreposição com os outros 40 e avisar.
-4. **Nada vai direto ao site.** O `index.html` deste repositório é GERADO por um build que roda no projeto (`build.sh`): edição manual aqui some no próximo build. Proposta entra como texto/estrutura (ou script de passo de build), o Marco aprova a prévia e só então o projeto publica.
+4. **Nada vai direto ao site.** O `index.html` deste repositório é GERADO por um build que roda no projeto (`build.sh`): edição manual aqui some no próximo build. Proposta entra como texto/estrutura (ou script de passo de build), o Marco aprova a prévia e só então o projeto publica. Propostas em estudo ficam na pasta `propostas/` (ver `propostas/LEIA-ME.md`).
 5. Não mudar nada fora do dia em trabalho sem avisar.
