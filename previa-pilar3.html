@@ -3123,12 +3123,12 @@ function fala(k,j){var c=Q[k],o=c.o[j];if(!c.num)return o[2];var v=o[1];if(k===1
 var VIS={0:1,2:2,4:3,5:4};
 function precisaNum(k){return (k===0&&ef(0)!=='nenhum'&&ef(0)!=='nl')||k===2}
 function nxBtn(k){return '<button class="btn" type="button" onclick="D11.nx()" style="width:100%;margin-top:14px">'+(k<5?'Próxima pergunta':'Ver a nossa semana')+'</button>'}
-function numHTML(k){var c=Q[k+1],v=S.c[k+1];return '<h3 class="t" style="font-size:1.12rem;line-height:1.32;margin-top:16px">'+e(c.q)+'</h3><div style="gap:8px;margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr)">'
- +[0,1,2,3,4,5,6,7].map(function(j){return '<button class="opt dyo'+(v===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pn(this)"><b>'+e(c.o[j][0])+'</b></button>'}).join('')+'</div><div class="d11n">'+(v!=null?nxBtn(k):'')+'</div>'}
+function numHTML(k){var c=Q[k+1],v=S.c[k+1];return '<div class="d11q"><h3 class="t" style="font-size:1.12rem;line-height:1.32;margin-top:16px">'+e(c.q)+'</h3><div style="gap:8px;margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr)">'
+ +[0,1,2,3,4,5,6,7].map(function(j){return '<button class="opt dyo'+(v===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pn(this)"><b>'+e(c.o[j][0])+'</b></button>'}).join('')+'</div></div><div class="d11n">'+(v!=null?nxBtn(k):'')+'</div>'}
 function pick(b){var k=S.i,j=+b.dataset.j;sel(b);if(S.c[k]!==j&&Q[k+1]&&Q[k+1].num)S.c[k+1]=null;S.c[k]=j;sv();var w=W();
  var sc=w.querySelector('.d11sc');if(sc)sc.outerHTML=cena(dias(),ladrao(),false,ocup());
  w.querySelector('.d11r').innerHTML=mentor(fala(k,j))+(precisaNum(k)?numHTML(k):nxBtn(k));
- if(window.fvpVer)fvpVer(w.querySelector('.d11sc'),w.querySelector('.d11r'))}
+ var nq=w.querySelector('.d11q');if(nq)setTimeout(function(){nq.scrollIntoView({behavior:'smooth',block:'center'})},120);else if(window.fvpVer)fvpVer(w.querySelector('.d11sc'),w.querySelector('.d11r'))}
 function pn(b){var k=S.i,v=+b.dataset.j;sel(b);S.c[k+1]=v;sv();var w=W();
  var sc=w.querySelector('.d11sc');if(sc)sc.outerHTML=cena(dias(),ladrao(),false,ocup());
  w.querySelector('.d11n').innerHTML=nxBtn(k);if(window.fvpVer)fvpVer(w.querySelector('.d11sc'),w.querySelector('.d11n'))}
