@@ -3700,7 +3700,7 @@ function passo(){S=ld();var m=S.m,k=0,j=0,t;
 function meu(v){s('fvp-d17-meu',v)}
 return {abre:abre,frases:frases,pick:pick,nx:nx,verso:verso,fala:fala,passo:passo,meu:meu}})();
 
-/* Dia 18 · Pilar 4 · "Não basta falar o que penso" (16/12/2026, abertura e estrutura aprovadas pelo Marco 12h23)
+/* Dia 18 · Pilar 4 · "Como eu digo o que penso" (16/12/2026, abertura e estrutura aprovadas pelo Marco 12h23)
    COMO, QUANDO e POR QUE eu falo. Ef 4.15 ("cresçamos"). Covey: card literal (título do Hábito 5) + paráfrase na fala.
    Dinâmica "Montar a conversa": assunto → como → quando → por quê; o cônjuge (silhueta verde do D1) se aproxima e vira de frente, ou se afasta e vira de costas.
    Respostas só no celular: fvp-d18 (JSON {c:[...],i,done}), fvp-d18passo-txt. */
@@ -3762,7 +3762,7 @@ function cena(){var eu=pp()==='esposa'?'ela':'ele',ou=eu==='ele'?'ela':'ele',n=s
 
 /* ---------- tela 1 ---------- */
 function abre(){return lab('Dia 18 · Pilar 4 · Comunicação')
- +'<h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:12px">Não basta falar o que penso.</h3>'
+ +'<h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:12px">Como eu digo o que penso.</h3>'
  +mentorP(['Dá para dizer uma verdade e perder a conversa.',
   'Não porque a verdade estava errada, mas porque veio no tom errado, na hora errada ou pelo motivo errado.',
   'Hoje a gente olha para isso: como, quando e por que eu falo.'])}
@@ -3918,7 +3918,7 @@ const CAS=[
 {title:'Abrir mão juntos',noEnd:true,ask:'',duo:'',screens:[()=>P3R.abre15(),()=>P3R.texto15(),()=>P3R.pergunta15(),()=>P3R.mentor15(),()=>P3R.passo15(),()=>CH3.tela()]},
 {title:'O que sai da minha boca?',noEnd:true,ask:'',duo:'',screens:[()=>D16.abre(),()=>D16.frases(),()=>D16.verso(),()=>D16.fala(),()=>D16.passo(),()=>`${lab('Para guardar')}${pausa(['Cada palavra entra na casa de vocês.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Ou ela constrói, ou ela racha.</span>'])}`]},
 {title:'O que eu não digo',noEnd:true,ask:'',duo:'',screens:[()=>D17.abre(),()=>D17.frases(),()=>D17.verso(),()=>D17.fala(),()=>D17.passo(),()=>`${lab('Para guardar')}${pausa(['Quem cobra espera que o outro adivinhe.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Quem pede dá ao outro a chance de acertar.</span>'])}`]},
-{title:'Não basta falar o que penso',noEnd:true,ask:'',duo:'',screens:[()=>D18.abre(),()=>D18.montar(),()=>D18.verso(),()=>D18.fala(),()=>D18.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade dita para ganhar afasta.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Verdade dita para crescer aproxima.</span>'])}`]},
+{title:'Como eu digo o que penso',noEnd:true,ask:'',duo:'',screens:[()=>D18.abre(),()=>D18.montar(),()=>D18.verso(),()=>D18.fala(),()=>D18.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade dita para ganhar afasta.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Verdade dita para crescer aproxima.</span>'])}`]},
 {title:'Verdade e graça',noEnd:true,ask:'',duo:'',screens:[()=>`${lab('Dia 19 · Pilar 4')}<h3 class="t" style="font-size:1.5rem;margin-top:10px">Verdade e graça</h3><p>Este dia ainda está em construção.</p>`]},
 {title:'Como enfrentamos nossas diferenças?',noEnd:true,ask:'',duo:'',screens:[()=>`${lab('Dia 20 · Pilar 4')}<h3 class="t" style="font-size:1.5rem;margin-top:10px">Como enfrentamos nossas diferenças?</h3><p>Este dia ainda está em construção.</p>`]}
 
@@ -4270,7 +4270,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)stopA
 var q=0;new MutationObserver(function(m){if(cur&&!document.body.contains(cur.t))stopAll();if(q)return;q=setTimeout(function(){q=0;scan()},60)}).observe(document.documentElement,{childList:true,subtree:true});
 setTimeout(scan,300)})();</script><script>window.PV4=1;(function(){function abre(d){var m=document.getElementById('pv4');if(m)m.remove();state.track='cas';state.enc=d-1;state.step=0;state.ans={};state.day=d;go('encounter')}
 var m=document.createElement('div');m.id='pv4';m.style.cssText='position:fixed;inset:0;z-index:3000;background:var(--paper,#FAF0E2);display:flex;flex-direction:column;justify-content:center;padding:28px 24px;font-family:var(--body)';
-m.innerHTML='<div class="steplabel" style="color:var(--soft)">Prévia · Pilar 4 · Comunicação</div><h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:10px">Não basta dividir a mesma casa.</h3><p style="line-height:1.55">É preciso aprender a compartilhar o coração. Dia 16: o que sai da minha boca. Dia 17: o que eu não digo. Dia 18: não basta falar o que penso.</p><button class="btn" style="margin-top:16px" id="pv16">Abrir o Dia 16</button><button class="btn ghost" style="margin-top:10px" id="pv17">Abrir o Dia 17</button><button class="btn ghost" style="margin-top:10px" id="pv18">Abrir o Dia 18</button><p class="small" style="margin-top:16px">Página de prévia. O app dos casais não mudou e esta prévia não mexe no seu progresso.</p>';
+m.innerHTML='<div class="steplabel" style="color:var(--soft)">Prévia · Pilar 4 · Comunicação</div><h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:10px">Não basta dividir a mesma casa.</h3><p style="line-height:1.55">É preciso aprender a compartilhar o coração. Dia 16: o que sai da minha boca. Dia 17: o que eu não digo. Dia 18: como eu digo o que penso.</p><button class="btn" style="margin-top:16px" id="pv16">Abrir o Dia 16</button><button class="btn ghost" style="margin-top:10px" id="pv17">Abrir o Dia 17</button><button class="btn ghost" style="margin-top:10px" id="pv18">Abrir o Dia 18</button><p class="small" style="margin-top:16px">Página de prévia. O app dos casais não mudou e esta prévia não mexe no seu progresso.</p>';
 function d17(v){window.D17V=v;try{localStorage.removeItem('fvp-d17')}catch(z){}abre(17)}
 function d18(){try{localStorage.removeItem('fvp-d18')}catch(z){}abre(18)}
 function ini(){if(location.hash==='#d18'){d18();return}if(/^#d17/.test(location.hash)){d17('');return}if(location.hash==='#d16'){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16);return}document.body.appendChild(m);document.getElementById('pv16').onclick=function(){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16)};document.getElementById('pv17').onclick=function(){d17('')};document.getElementById('pv18').onclick=d18}
