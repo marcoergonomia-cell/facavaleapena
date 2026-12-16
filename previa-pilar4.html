@@ -4053,7 +4053,31 @@ function metade(){return lab('Metade da jornada')
  +mentorP(['O povo reconstruiu os muros de Jerusalém trabalhando junto, mesmo diante das dificuldades e da oposição. Reconstruir exige esforço, perseverança e cooperação.',
   'No casamento também é assim. Nem sempre vocês terão a mesma opinião, mas podem escolher trabalhar juntos.','Chegar à metade da jornada não significa que tudo está resolvido. Significa que vocês já percorreram um caminho e ainda têm muito a construir. As diferenças continuarão existindo, mas a maneira de enfrentá-las pode mudar.'])}
 
-return {abre:abre,conversa:conversa,pick:pick,fim:fim,verso:verso,fala:fala,passo:passo,sug:sug,meu:meu,metade:metade}})();
+/* ---------- tela 8: Acordo de conversa do casal (16/12, aprovado pelo Marco) ----------
+   Junta o que a pessoa escreveu/escolheu nos Dias 16-20. Campo vazio → frase sugerida do dia (nunca folha em branco).
+   Só no celular: fvp-p4-acordo. */
+var MOV=['Aproximar-me antes de abordar o problema.','Conduzir a conversa até a verdade, sem acusar.','Continuar a conversa oferecendo esperança e buscando uma solução.'];
+function limpa(t){t=String(t||'').trim().replace(/^Hoje,\s*/,'');return t?t.charAt(0).toUpperCase()+t.slice(1):''}
+function depois(t){t=String(t||'');var i=t.indexOf(': ');return i>=0?t.slice(i+2):''}
+function acordoDados(){var d19={};try{d19=JSON.parse(g('fvp-d19')||'{}')||{}}catch(z){}
+ return [
+  ['Dia 16 · As palavras que eu escolho',limpa(g('fvp-d16passo-txt'))||'Antes de falar, pergunto: isso constrói ou racha?'],
+  ['Dia 17 · O meu pedido',limpa(g('fvp-d17-meu'))||limpa(depois(g('fvp-d17passo-txt')))||'Em vez de cobrar, vou pedir: “Eu preciso de… Você pode…?”'],
+  ['Dia 18 · Como eu começo',limpa(depois(g('fvp-d18passo-txt')))||'Começo pelo que eu sinto, na hora certa, sem ironia e sem acusação.'],
+  ['Dia 19 · O movimento de Jesus que vou praticar',(d19.q!=null&&d19.q<3)?MOV[d19.q]:'Aproximar, perguntar sem acusar e oferecer esperança.'],
+  ['Dia 20 · A nossa frase de pausa',limpa(g('fvp-d20-pausa'))||T(SUG[0])]]}
+function acordo(){var A=acordoDados();s('fvp-p4-acordo',JSON.stringify(A));
+ var txt='Acordo de conversa do casal\n\n'+A.map(function(r){return r[0]+'\n'+r[1]}).join('\n\n');
+ return lab('Pilar 4 · Comunicação')
+ +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Acordo de conversa do casal.</h3>'
+ +'<p style="margin:6px 0 0;line-height:1.5">O que você escreveu e escolheu nestes cinco dias, numa folha só. Para voltar aqui na próxima conversa difícil.</p>'
+ +'<div style="margin-top:14px;background:#FBF6EE;border:1.5px solid #1F4E4A;border-radius:16px;padding:6px 16px 14px">'
+ +A.map(function(r,k){return '<div style="padding:12px 0;'+(k?'border-top:1px solid #E5D8C6':'')+'"><div class="steplabel" style="color:#A9573F">'+e(r[0])+'</div><p style="margin:4px 0 0;line-height:1.45;font-weight:600">'+e(r[1])+'</p></div>'}).join('')
+ +'</div>'
+ +'<a class="btn" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Mostrar para '+e(cjn())+'</a>'
+ +'<p class="small" style="margin:10px 0 0">Fica guardado só neste celular, na Minha jornada.</p>'}
+
+return {abre:abre,conversa:conversa,pick:pick,fim:fim,verso:verso,fala:fala,passo:passo,sug:sug,meu:meu,metade:metade,acordo:acordo,acordoDados:acordoDados}})();
 
 var CH4=(function(){
 var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
@@ -4263,7 +4287,7 @@ const CAS=[
 {title:'O que eu não digo',noEnd:true,ask:'',duo:'',screens:[()=>D17.abre(),()=>D17.frases(),()=>D17.verso(),()=>D17.fala(),()=>D17.passo(),()=>`${lab('Para guardar')}${pausa(['Quem cobra espera que o outro adivinhe.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Quem pede dá ao outro a chance de acertar.</span>'])}`]},
 {title:'Como eu digo o que penso',noEnd:true,ask:'',duo:'',screens:[()=>D18.abre(),()=>D18.montar(),()=>D18.verso(),()=>D18.fala(),()=>D18.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade dita para ganhar afasta.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Verdade dita para crescer aproxima.</span>'])}`]},
 {title:'Como Jesus fez: verdade e graça',noEnd:true,ask:'',duo:'',screens:[()=>D19.abre(),()=>D19.conversa(),()=>D19.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade sem graça machuca.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Graça sem verdade não muda nada.</span>'])}`]},
-{title:'Como enfrentamos nossas diferenças?',noEnd:true,ask:'',duo:'',screens:[()=>D20.conversa(),()=>D20.verso(),()=>D20.fala(),()=>D20.passo(),()=>`${lab('Para guardar')}${pausa(['Vocês não estão um contra o outro.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Estão os dois contra o problema.</span>'])}`,()=>D20.metade(),()=>CH4.tela()]}
+{title:'Como enfrentamos nossas diferenças?',noEnd:true,ask:'',duo:'',screens:[()=>D20.conversa(),()=>D20.verso(),()=>D20.fala(),()=>D20.passo(),()=>`${lab('Para guardar')}${pausa(['Vocês não estão um contra o outro.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Estão os dois contra o problema.</span>'])}`,()=>D20.metade(),()=>D20.acordo(),()=>CH4.tela()]}
 
 ];
 
