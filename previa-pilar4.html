@@ -3963,17 +3963,17 @@ var M=[
   p:'Diante dessa mensagem, como você responde?',
   o:[['Rebater','É sempre a mesma coisa! Você nunca gostou da minha família.','Viu? Não dá para falar nada com você.',1,'Rebater tende a aumentar a tensão.'],
      ['Se calar','Deixa pra lá. Não adianta conversar.','…',0,'Ficar em silêncio para se acalmar pode ser saudável. O problema é usar o silêncio para punir, fugir ou impedir o diálogo.'],
-     ['Parar para entender','Quero entender melhor. O que está pesando mais para você?','Obrigad{o2} por perguntar.',-1,'Procurar entender abre espaço para que os dois expliquem o que estão sentindo.']]},
+     ['Procurar entender','Quero entender melhor. Você sente que suas vontades não estão sendo consideradas quando fazemos esses planos?','Sinto. Obrigad{o2} por perguntar.',-1,'Procurar entender abre espaço para que os dois expliquem o que estão sentindo.']]},
  {fala:'Eu sinto que sempre preciso pedir para a gente fazer algo diferente. E isso também me desgasta.',
   p:'Como você reage agora?',
-  o:[['Desqualificar','Você está exagerando. Não é tudo isso.','Então o que eu sinto não conta?',1,'Desqualificar o sentimento do outro fecha a conversa.'],
+  o:[['Desqualificar','Você está exagerando. Não é tudo isso.','Então o que eu sinto não conta?',1,'Desqualificar o sentimento do outro fecha a conversa. Escutar não significa concordar com tudo, mas reconhecer que o que o outro sente merece ser compreendido.'],
      ['Se defender','E você não vê tudo o que eu já faço para agradar você?','Eu não estou falando disso…',1,'Quem se defende antes de ouvir faz a conversa virar um placar.'],
      ['Reconhecer','Entendo que isso esteja pesando para você. Vamos olhar juntos para isso?','Vamos. Era isso que eu queria: ser ouvid{o2}.',-1,'Reconhecer o sentimento do outro não significa concordar com todas as conclusões. Significa ouvir antes de se defender.']]},
  {antes:'Mais tarde, o assunto volta e a conversa esquenta de novo.',fala:'Eu não quero continuar discutindo desse jeito!',
   p:'O que você faz?',
   o:[['Insistir','Não! Vamos resolver isso agora!','Você não está me ouvindo!',1,'Insistir no meio da raiva costuma aumentar o conflito.'],
      ['Abandonar','Então esquece. Não quero mais saber.',null,0,'O assunto ficou sem resposta. Sair sem combinar a volta deixa o problema esperando.'],
-     ['Propor uma pausa','Também não quero que a gente se machuque. Vamos respirar e voltar a conversar daqui a 20 minutos?','Combinado. Daqui a 20 minutos.',-1,'Uma pausa ajuda a recuperar a calma. Mas ela precisa ter um compromisso de volta.']]}];
+     ['Fazer uma pausa responsável','Eu quero resolver isso com você, mas percebi que estamos ficando nervosos. Vamos parar um pouco e combinar um horário para continuar essa conversa?','Combinado. Depois do jantar a gente volta.',-1,'A conversa é interrompida sem que o assunto seja abandonado. Os dois têm a oportunidade de se acalmar e voltar a conversar.']]}];
 var S=null;
 function ld(){try{var x=JSON.parse(g('fvp-d20')||'null');if(x&&x.r&&x.r.length===3)return x}catch(z){}return {r:[null,null,null],done:false}}
 function sv(){s('fvp-d20',JSON.stringify(S))}
@@ -4000,7 +4000,7 @@ function corpo(){var k=atual(),h=dots(Math.min(k,3))+chat();
  return h+retrato()}
 function retrato(){var n=S.r.filter(function(j){return j===2}).length,t,f;
  if(n===3){t='Uma conversa que esfriou sem ninguém fugir.';f=mentorP(['Vocês discordaram, e a conversa não virou guerra. Isso é maturidade.','Paulo escreveu aos efésios: “Façam todo o esforço para conservar a unidade do Espírito pelo vínculo da paz.” Proteja esse jeito de conversar: ele vale mais do que vencer qualquer discussão.'])}
- else if(n===0){t=parado()?'Uma conversa que parou sem resolver.':'Uma conversa que só esquentou.';f=mentor('Tudo bem reconhecer isso. É muito comum. O que muda a conversa não é ter razão, é escolher outra reação no momento certo. É isso que a gente vai ver agora.')}
+ else if(n===0){t=parado()?'Uma conversa que parou sem resolver.':'Uma conversa que só esquentou.';f=mentor('Tudo bem reconhecer que essa reação acontece. É muito comum. O que muda a conversa não é simplesmente ter razão, mas aprender a escolher outra reação no momento certo. É isso que vamos trabalhar agora.')}
  else{t='Em '+n+' dos 3 momentos, você abriu a conversa.';f=mentor('Repare: nos momentos em que você parou para entender, o clima baixou. Nos outros, ele subiu ou travou. A diferença não estava no assunto. Estava na reação.')}
  return '<div class="card" style="margin-top:16px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><div class="steplabel" style="color:#A9573F">Sua conversa</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.2rem;line-height:1.35;color:#A9573F">'+e(t)+'</p></div>'+f
  +'<button class="btn" type="button" onclick="D20.fim()" style="width:100%;margin-top:14px">Continuar</button>'}
@@ -4022,11 +4022,12 @@ function verso(){return lab('Palavra de hoje')
 /* ---------- tela 4: a pausa (Mentor + ferramenta) ---------- */
 function fala(){return lab('Uma pausa também pode ser uma escolha madura')
  +'<h3 class="t" style="font-size:1.4rem;line-height:1.28;margin-top:8px">Nem toda conversa precisa continuar naquele momento.</h3>'
- +mentorP(['A Bíblia não diz que nunca sentiremos raiva. Ela nos ensina a não deixar que a raiva decida as nossas atitudes. Provérbios já dizia: “A resposta calma desvia a fúria, mas a palavra ríspida desperta a ira.”',
-  'Às vezes, continuar conversando muito irritado só aumenta o conflito. Reconhecer que você está perdendo a calma e pedir uma pausa também é maturidade. Claro, falo de desacordos comuns: onde há agressão, ameaça ou coação, a prioridade é se proteger, não negociar.'])
+ +mentorP(['A Bíblia não ensina que nunca sentiremos raiva. Ela nos ensina que não devemos permitir que ela controle nossas atitudes. No casamento, podemos discordar, ficar frustrados e até nos sentir injustiçados. Mas precisamos aprender a lidar com essas emoções sem transformar o conflito em ofensa, desprezo ou humilhação.',
+  'Provérbios nos ensina: “A resposta calma desvia a fúria, mas a palavra ríspida desperta a ira.” Às vezes, continuar falando quando os dois estão nervosos só aumenta a distância. Reconhecer o próprio limite e pedir uma pausa pode ser uma atitude de maturidade. Nem toda discussão precisa ser resolvida na hora.',
+  'Mas existe uma diferença importante: fazer uma pausa não é fugir do problema. É criar condições para voltar a conversar melhor. Claro, falo de desacordos comuns: onde há agressão, ameaça ou coação, a prioridade é se proteger, não negociar.'])
  +'<div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><div class="steplabel" style="color:#A9573F">Ferramenta · a frase de pausa</div>'
  +'<p style="margin:6px 0 0;line-height:1.5;font-weight:600">“Estou ficando nervos'+a()+'. Não quero falar de uma maneira que machuque você. Vamos parar por 20 minutos e depois voltar a conversar?”</p>'
- +'<ol style="margin:10px 0 0;padding-left:20px;line-height:1.6"><li>A pausa não é castigo nem ameaça.</li><li>Vocês combinam quando retomar.</li><li>Quem pediu a pausa assume o compromisso de voltar ao assunto.</li></ol></div>'
+ +'<p style="margin:10px 0 0;font-weight:700">Três compromissos para essa pausa:</p><ol style="margin:10px 0 0;padding-left:20px;line-height:1.6"><li>A pausa não é castigo, ameaça ou uma forma de ignorar o outro.</li><li>Os dois combinam quando vão retomar a conversa. Os 20 minutos são só uma sugestão: combinem um horário realista.</li><li>Quem pediu a pausa assume o compromisso de voltar ao assunto.</li></ol></div>'
  +'<p style="margin:16px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.35;color:#A9573F;text-align:center">Pausa com volta marcada não é abandono.</p>'}
 
 /* ---------- tela 5: passo (2 sugestões + campo) ---------- */
@@ -4040,7 +4041,7 @@ function passo(){var v=g('fvp-d20-pausa');s('fvp-d20passo-txt','Combine com '+cj
  +'<p style="margin:14px 0 6px;font-weight:600">Quando nossa conversa começar a esquentar, podemos dizer:</p>'
  +'<textarea id="d20p" rows="3" placeholder="Escreva a frase de vocês" oninput="D20.meu(this.value)" style="width:100%;box-sizing:border-box;border:1.5px solid #1F4E4A;border-radius:12px;padding:12px;font:inherit;background:#FBF6EE">'+e(v)+'</textarea>'
  +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.05rem;line-height:1.5">Mostre essa frase para '+e(cjn())+' e combinem: quando um disser, os dois param, e quem pediu a pausa traz o assunto de volta.</p></div>'
- +'<p class="small" style="margin:10px 0 0">A pausa serve para recuperar a calma, não para fugir de resolver o assunto.</p></div>'}
+ +'<p class="small" style="margin:10px 0 0">Escolham juntos uma frase que faça sentido para os dois. O importante é que ela represente um compromisso de pausa e de retomada, e não uma maneira de encerrar a conversa.</p></div>'}
 function sug(b){var t=T(SUG[+b.dataset.j]);var x=document.getElementById('d20p');if(x){x.value=t;x.dispatchEvent(new Event('input'))}meu(t);
  b.parentNode.querySelectorAll('.dyo').forEach(function(y){y.classList.remove('dysel')});b.classList.add('dysel')}
 function meu(v){s('fvp-d20-pausa',v);s('fvp-d20passo-txt','Combine com '+cjn()+' a frase de pausa de vocês.'+(v?' A nossa: “'+v+'”':''))}
@@ -4050,7 +4051,7 @@ function metade(){return lab('Metade da jornada')
  +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Vinte dias. Metade do caminho.</h3>'
  +'<div class="card fl" style="margin-top:14px"><p class="verse" style="margin:0">“Nesse meio-tempo, fomos reconstruindo o muro, até que chegamos à metade da sua altura em toda a sua extensão, pois o povo trabalhava com disposição.”</p><p class="small" style="margin:4px 0 0">Neemias 4.6 (NVI)</p></div>'
  +mentorP(['O povo reconstruiu os muros de Jerusalém trabalhando junto, mesmo diante das dificuldades e da oposição. Reconstruir exige esforço, perseverança e cooperação.',
-  'No casamento também é assim. Nem sempre vocês terão a mesma opinião, mas podem escolher trabalhar juntos. Não se trata de descobrir quem está certo o tempo todo. Trata-se de construir uma relação em que os dois possam crescer.'])}
+  'No casamento também é assim. Nem sempre vocês terão a mesma opinião, mas podem escolher trabalhar juntos.','Chegar à metade da jornada não significa que tudo está resolvido. Significa que vocês já percorreram um caminho e ainda têm muito a construir. As diferenças continuarão existindo, mas a maneira de enfrentá-las pode mudar.'])}
 
 return {abre:abre,conversa:conversa,pick:pick,fim:fim,verso:verso,fala:fala,passo:passo,sug:sug,meu:meu,metade:metade}})();
 
@@ -4262,7 +4263,7 @@ const CAS=[
 {title:'O que eu não digo',noEnd:true,ask:'',duo:'',screens:[()=>D17.abre(),()=>D17.frases(),()=>D17.verso(),()=>D17.fala(),()=>D17.passo(),()=>`${lab('Para guardar')}${pausa(['Quem cobra espera que o outro adivinhe.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Quem pede dá ao outro a chance de acertar.</span>'])}`]},
 {title:'Como eu digo o que penso',noEnd:true,ask:'',duo:'',screens:[()=>D18.abre(),()=>D18.montar(),()=>D18.verso(),()=>D18.fala(),()=>D18.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade dita para ganhar afasta.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Verdade dita para crescer aproxima.</span>'])}`]},
 {title:'Como Jesus fez: verdade e graça',noEnd:true,ask:'',duo:'',screens:[()=>D19.abre(),()=>D19.conversa(),()=>D19.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade sem graça machuca.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Graça sem verdade não muda nada.</span>'])}`]},
-{title:'Como enfrentamos nossas diferenças?',noEnd:true,ask:'',duo:'',screens:[()=>D20.abre(),()=>D20.conversa(),()=>D20.verso(),()=>D20.fala(),()=>D20.passo(),()=>`${lab('Para guardar')}${pausa(['Vocês não estão um contra o outro.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Estão os dois contra o problema.</span>'])}`,()=>D20.metade(),()=>CH4.tela()]}
+{title:'Como enfrentamos nossas diferenças?',noEnd:true,ask:'',duo:'',screens:[()=>D20.conversa(),()=>D20.verso(),()=>D20.fala(),()=>D20.passo(),()=>`${lab('Para guardar')}${pausa(['Vocês não estão um contra o outro.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Estão os dois contra o problema.</span>'])}`,()=>D20.metade(),()=>CH4.tela()]}
 
 ];
 
