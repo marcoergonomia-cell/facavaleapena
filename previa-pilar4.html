@@ -3942,7 +3942,8 @@ function cjn(){var p=pp();return p==='esposa'?'seu marido':p==='marido'?'sua esp
 function nome(){var p=pp();return p==='esposa'?'Marido':p==='marido'?'Esposa':'Cônjuge'}
 function a(){var p=pp();return p==='esposa'?'a':p==='marido'?'o':'o(a)'}
 function a2(){var p=pp();return p==='esposa'?'o':p==='marido'?'a':'o(a)'}
-function T(t){var c=cjn();return t.replace(/\{Cj\}/g,c.charAt(0).toUpperCase()+c.slice(1)).replace(/\{cj\}/g,c).replace(/\{o\}/g,a()).replace(/\{o2\}/g,a2())}
+function el(){var p=pp();return p==='esposa'?'ele':p==='marido'?'ela':'seu cônjuge'}
+function T(t){var c=cjn(),l=el();return t.replace(/\{El\}/g,l.charAt(0).toUpperCase()+l.slice(1)).replace(/\{el\}/g,l).replace(/\{Cj\}/g,c.charAt(0).toUpperCase()+c.slice(1)).replace(/\{cj\}/g,c).replace(/\{o\}/g,a()).replace(/\{o2\}/g,a2())}
 function g(k){try{return localStorage.getItem(k)||''}catch(z){return ''}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(z){}}
 function lab(t){return '<div class="steplabel" style="color:var(--soft);margin-top:6px">'+t+'</div>'}
@@ -3961,19 +3962,19 @@ function abre(){return lab('Dia 20 · Pilar 4 · Comunicação')
 var M=[
  {fala:'Precisamos conversar sobre o fim de semana. Toda vez a gente vai para a casa da sua família, e ninguém pergunta o que eu queria.',
   p:'Diante dessa mensagem, como você responde?',
-  o:[['Rebater','É sempre a mesma coisa! Você nunca gostou da minha família.','Viu? Não dá para falar nada com você.',1,'Rebater tende a aumentar a tensão.'],
-     ['Se calar','Deixa pra lá. Não adianta conversar.','…',0,'Ficar em silêncio para se acalmar pode ser saudável. O problema é usar o silêncio para punir, fugir ou impedir o diálogo.'],
-     ['Procurar entender','Quero entender melhor. Você sente que suas vontades não estão sendo consideradas quando fazemos esses planos?','Sinto. Obrigad{o2} por perguntar.',-1,'Procurar entender abre espaço para que os dois expliquem o que estão sentindo.']]},
+  o:[['Rebater','É sempre a mesma coisa! Você nunca gostou da minha família.','Viu? Não dá para falar nada com você.',1,'{El} falou de uma vontade. Você ouviu um ataque à sua família e defendeu a família, mas não ouviu {cj}.'],
+     ['Se calar','Deixa pra lá. Não adianta conversar.','…',0,'{El} trouxe um incômodo e recebeu silêncio. Silêncio para se acalmar pode ser saudável; silêncio para encerrar a conversa só guarda o problema.'],
+     ['Procurar entender','Quero entender melhor. Você sente que suas vontades não estão sendo consideradas quando fazemos esses planos?','Sinto. Obrigad{o2} por perguntar.',-1,'Foi o que Jesus fez com a samaritana: perguntou antes de apontar qualquer coisa. Você fez o mesmo, e {el} se sentiu considerad{o2}.']]},
  {fala:'Eu sinto que sempre preciso pedir para a gente fazer algo diferente. E isso também me desgasta.',
   p:'Como você reage agora?',
-  o:[['Desqualificar','Você está exagerando. Não é tudo isso.','Então o que eu sinto não conta?',1,'Desqualificar o sentimento do outro fecha a conversa. Escutar não significa concordar com tudo, mas reconhecer que o que o outro sente merece ser compreendido.'],
-     ['Se defender','E você não vê tudo o que eu já faço para agradar você?','Eu não estou falando disso…',1,'Quem se defende antes de ouvir faz a conversa virar um placar.'],
-     ['Reconhecer','Entendo que isso esteja pesando para você. Vamos olhar juntos para isso?','Vamos. Era isso que eu queria: ser ouvid{o2}.',-1,'Reconhecer o sentimento do outro não significa concordar com todas as conclusões. Significa ouvir antes de se defender.']]},
+  o:[['Desqualificar','Você está exagerando. Não é tudo isso.','Então o que eu sinto não conta?',1,'{El} contou um cansaço, e você respondeu medindo se ele era justo. Escutar não significa concordar com tudo, mas reconhecer que o que o outro sente merece ser compreendido.'],
+     ['Se defender','E você não vê tudo o que eu já faço para agradar você?','Eu não estou falando disso…',1,'{El} falou do que sente, e você respondeu com o que você faz. A conversa virou placar: duas listas, em vez de um problema dos dois.'],
+     ['Reconhecer','Entendo que isso esteja pesando para você. Vamos olhar juntos para isso?','Vamos. Era isso que eu queria: ser ouvid{o2}.',-1,'Lembra de Jesus reconhecendo o que a samaritana disse de verdadeiro? Você fez o mesmo: acolheu o que {el} sentiu, sem precisar concordar com tudo.']]},
  {antes:'Mais tarde, o assunto volta e a conversa esquenta de novo.',fala:'Eu não quero continuar discutindo desse jeito!',
   p:'O que você faz?',
-  o:[['Insistir','Não! Vamos resolver isso agora!','Você não está me ouvindo!',1,'Insistir no meio da raiva costuma aumentar o conflito.'],
-     ['Abandonar','Então esquece. Não quero mais saber.',null,0,'O assunto ficou sem resposta. Sair sem combinar a volta deixa o problema esperando.'],
-     ['Fazer uma pausa responsável','Eu quero resolver isso com você, mas percebi que estamos ficando nervosos. Vamos parar um pouco e combinar um horário para continuar essa conversa?','Combinado. Depois do jantar a gente volta.',-1,'A conversa é interrompida sem que o assunto seja abandonado. Os dois têm a oportunidade de se acalmar e voltar a conversar.']]}];
+  o:[['Insistir','Não! Vamos resolver isso agora!','Você não está me ouvindo!',1,'{El} pediu para parar, e você insistiu. No meio da raiva, insistir faz o outro se sentir encurralado, e ninguém resolve nada encurralado.'],
+     ['Abandonar','Então esquece. Não quero mais saber.',null,0,'{El} pediu outro jeito de conversar, e você ouviu um fim de conversa. Sair sem combinar a volta deixa o problema esperando, e {el} sozinh{o2} com ele.'],
+     ['Fazer uma pausa responsável','Eu quero resolver isso com você, mas percebi que estamos ficando nervosos. Vamos parar um pouco e combinar um horário para continuar essa conversa?','Combinado. Depois do jantar a gente volta.',-1,'Jesus não encerrou a conversa no poço; deixou um caminho aberto. A sua pausa fez o mesmo: parou a briga sem abandonar o assunto.']]}];
 var S=null;
 function ld(){try{var x=JSON.parse(g('fvp-d20')||'null');if(x&&x.r&&x.r.length===3)return x}catch(z){}return {r:[null,null,null],done:false}}
 function sv(){s('fvp-d20',JSON.stringify(S))}
@@ -3994,7 +3995,7 @@ function chat(){var h='',k;for(k=0;k<3;k++){var m=M[k];if(k>0&&S.r[k-1]==null)br
 function atual(){for(var k=0;k<3;k++)if(S.r[k]==null)return k;return 3}
 function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
 function corpo(){var k=atual(),h=dots(Math.min(k,3))+chat();
- if(k>0){var u=M[k-1].o[S.r[k-1]];h+='<div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:10px 14px"><p style="margin:0;line-height:1.5">'+e(u[4])+'</p></div>'}
+ if(k>0){var u=M[k-1].o[S.r[k-1]];h+='<div class="card d16in" style="margin-top:14px;background:#F6E6DA;border:none;border-left:6px solid #A9573F;border-radius:0 16px 16px 0;padding:14px 16px"><div class="steplabel" style="color:#A9573F;font-size:.8rem">O que aconteceu aqui</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.18rem;line-height:1.42;color:#24302D">'+e(T(u[4]))+'</p></div>'}
  if(k<3){var m=M[k];h+='<h3 class="t" style="font-size:1.2rem;line-height:1.32;margin-top:14px">'+(k+1)+'º momento · '+e(m.p)+'</h3><div class="stack" style="gap:8px;margin-top:8px">'
   +m.o.map(function(o,j){return '<button class="opt dyo" type="button" data-j="'+j+'" onclick="D20.pick(this)" style="text-align:left"><b>'+e(o[0])+':</b> “'+e(T(o[1]))+'”</button>'}).join('')+'</div>';return h}
  return h+retrato()}
