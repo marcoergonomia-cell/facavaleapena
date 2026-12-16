@@ -3583,8 +3583,8 @@ function passo(){S=ld();var n=nc(),k,rach=-1,nunca=0;for(k=0;k<3;k++){if(tp(k)==
  +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.1rem;line-height:1.5">'+e(t)+'</p></div></div>'}
 return {abre:abre,frases:frases,pick:pick,nx:nx,verso:verso,fala:fala,passo:passo}})();
 
-/* Dia 17 · Pilar 4 · "O que eu não digo" (16/12/2026). Duas versões das telas 3-4 para o Marco escolher:
-   A = Pv 20.5 + Bartimeu no gancho · B = só Bartimeu (Lc 18.41). window.D17V = 'a' | 'b' (padrão b).
+/* Dia 17 · Pilar 4 · "O que eu não digo" (16/12/2026). VERSÃO FINAL do Marco consolidada (12h07): Pv 20.5 + Bartimeu (Mc 10.51).
+   Covey saiu (vai para o D18). Versões A/B antigas em bk-d17-v1-AB.js.
    Dinâmica do poço: frase de superfície → o que está no fundo → pedido. Respostas só no celular: fvp-d17, fvp-d17passo-txt, fvp-d17-meu. */
 var D17=(function(){
 function e(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -3593,25 +3593,27 @@ function eu(){var p=pp();return p==='esposa'?'a':p==='marido'?'o':'o(a)'}
 function T(t){return t.replace(/\{o\}/g,eu())}
 function g(k){try{return localStorage.getItem(k)||''}catch(z){return ''}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(z){}}
-function V(){return window.D17V==='a'?'a':'b'}
 function lab(t){return '<div class="steplabel" style="color:var(--soft);margin-top:6px">'+t+'</div>'}
 function mentorP(ps){return '<div class="card mb" style="margin-top:16px"><div class="steplabel">Mentor</div>'+ps.map(function(t,i){return '<p style="margin:'+(i?'10px':'4px')+' 0 0;line-height:1.55">'+T(t)+'</p>'}).join('')+'</div>'}
 function destaque(t){return '<div class="card fl" style="margin-top:14px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><p style="margin:0;font-family:var(--display);font-size:1.15rem;line-height:1.4;color:#A9573F">'+t+'</p></div>'}
 
-/* frases de superfície: [rótulo, frase, opções [o que está no fundo, pedido]] */
+/* frases de superfície: [rótulo, frase, opções [o que está no fundo, pedido | null = nunca pensei]] */
 var F=[
 {lb:'A indireta',fr:'“Que bom que você lembrou de mim…”',o:[
  ['Senti sua falta.','“Senti sua falta hoje. Você pode me mandar uma mensagem no meio do dia?”'],
  ['Me senti esquecid{o}.','“Preciso saber que você lembra de mim. Você pode me avisar quando for se atrasar?”'],
- ['Queria mais atenção.','“Preciso de um pouco da sua atenção. Você pode me contar como foi o seu dia?”']]},
+ ['Queria ter recebido mais atenção.','“Preciso de um pouco da sua atenção. Você pode me contar como foi o seu dia?”'],
+ ['Não sei explicar o que senti.','“Tô sentindo uma coisa que ainda não sei explicar. Você pode conversar comigo mais tarde?”']]},
 {lb:'A cobrança',fr:'“Sempre sou eu que faço tudo.”',o:[
  ['Estou cansad{o}.','“Estou cansad{o} e preciso de ajuda. Você pode lavar a louça hoje?”'],
  ['Queria dividir melhor as tarefas.','“Preciso que a gente divida melhor as tarefas. Você pode sentar comigo hoje para combinar?”'],
- ['Queria que você visse o que eu faço.','“Preciso saber que você vê o que eu faço. Você pode me dizer quando perceber?”']]},
+ ['Queria que você reconhecesse o que eu faço.','“Preciso saber que você vê o que eu faço. Você pode me dizer quando perceber?”'],
+ ['Nunca pensei nisso.',null]]},
 {lb:'O silêncio',fr:'“Nada. Tô bem.”',o:[
  ['Fiquei chatead{o} com uma coisa.','“Fiquei chatead{o} com uma coisa. Você pode conversar comigo hoje à noite?”'],
  ['Não sei como começar a falar.','“Tenho uma coisa para falar e não sei como começar. Você pode me ouvir com calma?”'],
- ['Preciso de um tempo antes de falar.','“Preciso de um tempo. A gente pode conversar mais tarde?”']]}];
+ ['Preciso de um tempo antes de conversar.','“Preciso de um tempo. A gente pode conversar mais tarde?”'],
+ ['Nunca pensei nisso.',null]]}];
 var NUNCA='Nunca pensei nisso.';
 var S=null;
 function ld(){try{var x=JSON.parse(g('fvp-d17')||'null');if(x&&x.c&&x.c.length===3)return x}catch(z){}return {c:[null,null,null],m:null,i:0,done:false}}
@@ -3629,8 +3631,9 @@ function poco(up,txt){
 /* ---------- tela 1 ---------- */
 function abre(){return lab('Dia 17 · Pilar 4 · Comunicação')
  +'<h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:12px">O que eu não digo.</h3>'
- +mentorP(['Ontem olhamos para o que sai da boca. Hoje, para o que fica dentro.',
-  'Tem coisa que a gente não diz, mas que aparece do mesmo jeito: numa indireta, numa cobrança, num “tô bem” que não está bem.'])}
+ +mentorP(['Tem coisas que a gente não diz, mas que aparecem de outras formas: numa indireta, numa cobrança, numa resposta atravessada ou até no silêncio.',
+  'Às vezes, por trás de uma reclamação existe uma saudade. Por trás de uma cobrança, um cansaço. E por trás do silêncio, uma necessidade que ainda não encontrou palavras.',
+  'Hoje, vamos descobrir o que existe por trás do que você costuma dizer, ou deixar de dizer.'])}
 
 /* ---------- tela 2: o que está no fundo ---------- */
 function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
@@ -3640,26 +3643,26 @@ function qHTML(){var k=S.i;
  if(k===3){var arr=F.map(function(f){return f.fr}).concat(['Nenhuma delas.','Nunca reparei nisso.']);
   return '<div class="steplabel" style="color:var(--soft)">Pergunta 4 de 4 · E você?</div>'+dots(3)
   +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">Qual dessas frases mais sai de você?</h3>'+opts(arr,S.m)+'<div id="d17r">'+(S.m!=null?resp(3,S.m):'')+'</div>'}
- var f=F[k],c=S.c[k],up=c!=null&&c<3;
+ var f=F[k],c=S.c[k],up=c!=null&&f.o[c][1]!=null;
  return '<div class="steplabel" style="color:var(--soft)">Frase '+(k+1)+' de 3 · '+e(f.lb)+'</div>'+dots(k)
  +'<p style="text-align:center;font-family:var(--display);font-size:1.35rem;line-height:1.3;margin:10px 0 4px;color:#24302D">'+e(f.fr)+'</p>'
  +'<div id="d17sc">'+poco(up,up?f.o[c][0]:'')+'</div>'
  +'<h3 class="t" style="font-size:1.2rem;line-height:1.32;margin-top:8px">Quando essa frase sai, o que costuma estar no fundo?</h3>'
- +opts(f.o.map(function(o){return o[0]}).concat([NUNCA]),c)+'<div id="d17r">'+(c!=null?resp(k,c):'')+'</div>'}
+ +opts(f.o.map(function(o){return o[0]}),c)+'<div id="d17r">'+(c!=null?resp(k,c):'')+'</div>'}
 function resp(k,j){var h,bt=k<2?'Próxima frase':k===2?'Última pergunta':'Continuar';
  if(k===3)h=j<3?'<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">Obrigado pela honestidade. Amanhã você vai ver o que fazer com ela.</p></div>':'<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">'+(j===3?'Que bom. Mesmo assim, guarde a ferramenta de hoje: ela serve para o dia em que alguma coisa ficar guardada.':'Tudo bem. Hoje, repare: quando uma frase dessas sair, pergunte o que está no fundo.')+'</p></div>';
- else if(j===3)h='<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">Tudo bem. Na próxima vez que essa frase sair, pare e pergunte: o que está no fundo?</p></div>';
+ else if(F[k].o[j][1]==null)h='<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">Tudo bem. Na próxima vez que essa frase sair, pare e pergunte: o que está no fundo?</p></div>';
  else h='<div class="card fl d17in" style="margin-top:12px;background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A"><div class="steplabel" style="color:inherit;opacity:.85">Dito como pedido</div><p style="margin:6px 0 0;font-size:1.08rem;line-height:1.5">'+e(T(F[k].o[j][1]))+'</p></div>';
  if(k===3)bt='Ver o seu pedido';
  return h+'<button class="btn" type="button" onclick="D17.nx()" style="width:100%;margin-top:14px">'+bt+'</button>'}
 function frases(){S=ld();if(S.done){S={c:[null,null,null],m:null,i:0,done:false};sv()}
  return '<div class="dyn">'+lab('O que está no fundo')
  +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">O que está no fundo?</h3>'
- +'<div id="d17i"'+(S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Três frases que quase todo casal já ouviu. Escolha o que você acha que costuma estar no fundo de cada uma. Não existe resposta certa.</p></div>'
+ +'<div id="d17i"'+(S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Três frases que quase todo casal já ouviu. Escolha o que costuma estar no fundo de cada uma. Não existe resposta certa.</p></div>'
  +'<div id="d17b">'+qHTML()+'</div><i data-r="d17" hidden></i></div>'}
 function pick(b){var k=S.i,j=+b.dataset.j;b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel');
  if(k===3)S.m=j;else S.c[k]=j;sv();
- if(k<3){var sc=document.getElementById('d17sc');sc.innerHTML=poco(false,'');if(j<3)setTimeout(function(){sc.innerHTML=poco(true,F[k].o[j][0])},40)}
+ if(k<3){var sc=document.getElementById('d17sc');sc.innerHTML=poco(false,'');if(F[k].o[j][1]!=null)setTimeout(function(){sc.innerHTML=poco(true,F[k].o[j][0])},40)}
  document.getElementById('d17r').innerHTML=resp(k,j);
  if(window.fvpVer)fvpVer(document.getElementById(k<3?'d17sc':'d17r'),document.getElementById('d17r'))}
 function nx(){var I=document.getElementById('d17i');if(I)I.hidden=true;
@@ -3667,31 +3670,31 @@ function nx(){var I=document.getElementById('d17i');if(I)I.hidden=true;
  S.done=true;sv();W().innerHTML='<p style="font-size:1.08rem;line-height:1.55;margin:10px 0 0">Pronto. Toque em Continuar.</p>';
  document.querySelectorAll('[data-r=d17]').forEach(function(d){d.remove()});var n=document.getElementById('next');if(n){n.disabled=false;n.style.opacity='';n.title=''}}
 
-/* ---------- tela 3: versículo (A ou B) ---------- */
-function verso(){var a=V()==='a';return lab('Palavra de hoje')
- +'<div class="card fl" style="margin-top:14px"><p class="verse" style="margin:0">'+(a?'“Os propósitos do coração do homem são águas profundas, mas quem tem discernimento os traz à tona.”':'“O que você quer que eu lhe faça?” “Senhor, eu quero ver”, respondeu ele.')+'</p><p class="small" style="margin:4px 0 0">'+(a?'Provérbios 20.5 (NVI)':'Lucas 18.41 (NVI)')+'</p></div>'
- +destaque(a?'O que está no fundo precisa ser trazido à tona.':'A necessidade precisou ser dita.')}
+/* ---------- tela 3: Pv 20.5 (sem parágrafo de contexto, regra do Marco 16/12) ---------- */
+function verso(){return lab('Palavra de hoje')
+ +'<div class="card fl" style="margin-top:14px"><p class="verse" style="margin:0">“Os propósitos do coração do homem são águas profundas, mas quem tem discernimento os traz à tona.”</p><p class="small" style="margin:4px 0 0">Provérbios 20.5 (NVI)</p></div>'
+ +destaque('O que está no fundo precisa encontrar palavras para vir à tona.')}
 
-/* ---------- tela 4: Mentor (A ou B) + ferramenta ---------- */
-function fala(){var a=V()==='a';return lab('Uma palavra do Mentor')
- +mentorP(a?['Salomão compara o coração a um poço fundo. A água está lá, mas não sobe sozinha.',
-  'O que eu não digo também não sobe sozinho: ou eu trago à tona, ou sai torto, em forma de cobrança.',
-  'Jesus perguntou ao cego Bartimeu: “O que você quer que eu lhe faça?”. Ele sabia a resposta, mas a necessidade precisou ser dita.']
- :['Repare no que Bartimeu fazia antes: gritava “tem misericórdia de mim!”. Era verdade, mas era geral.',
-  'Jesus para e pergunta: o que você quer? E ele diz uma coisa só: eu quero ver.',
-  'Muita cobrança em casa é um grito geral: “você nunca me ajuda”. O pedido é uma coisa só: “Preciso que você dê banho nas crianças hoje. Você pode?” Percebe?'])
- +'<div class="card" style="margin-top:14px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:14px 16px"><div class="steplabel" style="color:#A9573F">A ferramenta de hoje</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.3rem;line-height:1.35;color:#A9573F">Eu preciso de… Você pode…?</p></div>'}
+/* ---------- tela 4: Mentor + ferramenta ---------- */
+function fala(){return lab('Uma palavra do Mentor')
+ +mentorP(['Salomão compara o coração a águas profundas. Tem muita coisa dentro de nós que nem sempre conseguimos dizer. E, no casamento, o que não é comunicado acaba sendo interpretado. Nem sempre o outro interpreta certo.',
+  'Bartimeu era um cego que pedia esmola na saída de Jericó. Quando soube que Jesus passava, gritou: “Tem misericórdia de mim!”. Jesus parou e perguntou: “O que você quer que eu lhe faça?” (Mc 10.51). Ele sabia a resposta, mas a necessidade precisou ser dita. E Bartimeu disse uma coisa só: “Mestre, eu quero ver”.',
+  'O seu cônjuge não tem a obrigação de adivinhar o que você ainda não conseguiu dizer. Percebe?'])
+ +'<div class="card" style="margin-top:14px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:14px 16px"><div class="steplabel" style="color:#A9573F">A ferramenta de hoje</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.3rem;line-height:1.35;color:#A9573F">Eu preciso de… Você pode…?</p><p style="margin:8px 0 0;line-height:1.45">Um pedido claro não é uma cobrança disfarçada.</p></div>'}
 
 /* ---------- tela 5: passo ---------- */
-function passo(){S=ld();var m=S.m,t;
- if(m!=null&&m<3){var j=S.c[m];if(j==null||j>2)j=0;t='Hoje, troque “'+F[m].fr.replace(/[“”]/g,'').replace(/[.…]+$/,'')+'” por um pedido: '+F[m].o[j][1]}
- else t='Hoje, quando perceber que guardou alguma coisa, transforme em pedido: “Eu preciso de… Você pode…?”';
- t=T(t);s('fvp-d17passo-txt',t);
+function passo(){S=ld();var m=S.m,k=0,j=0,t;
+ if(m!=null&&m<3){k=m;j=S.c[m]}else{for(var q=0;q<3;q++)if(S.c[q]!=null&&F[q].o[S.c[q]][1]){k=q;j=S.c[q];break}}
+ if(j==null||F[k].o[j][1]==null){k=0;j=0}
+ var de=F[k].fr,pr=T(F[k].o[j][1]);
+ t='Hoje, troque “'+de.replace(/[“”]/g,'').replace(/[.…]+$/,'')+'” por um pedido: '+pr;s('fvp-d17passo-txt',t);
  return '<div class="dyn">'+lab('Seu passo de hoje')
  +'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:8px">Do fundo para a boca, em forma de pedido.</h3>'
- +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.1rem;line-height:1.5">'+e(t)+'</p></div>'
- +'<p class="small" style="margin:16px 0 6px">Se quiser, escreva o seu próprio pedido. Fica só no seu celular.</p>'
- +'<textarea class="d17meu" rows="3" placeholder="Eu preciso de… Você pode…?" oninput="D17.meu(this.value)" style="width:100%;box-sizing:border-box;border:1.5px solid #1F4E4A;border-radius:12px;padding:12px;font:inherit;background:#FBF6EE">'+e(g('fvp-d17-meu'))+'</textarea></div>'}
+ +'<p style="font-size:1.03rem;line-height:1.5;margin:8px 0 0">Hoje, em vez de esperar que o seu cônjuge perceba, transforme a sua necessidade em um pedido claro.</p>'
+ +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Em vez de</div><p style="margin:4px 0 0;font-size:1.02rem;line-height:1.45;opacity:.85">'+e(de)+'</p><div class="steplabel" style="color:inherit;opacity:.85;margin-top:12px">Experimente</div><p style="margin:4px 0 0;font-size:1.1rem;line-height:1.5">'+e(pr)+'</p></div>'
+ +'<p style="margin:16px 0 6px;font-weight:700">Agora é a sua vez:</p>'
+ +'<textarea class="d17meu" rows="3" placeholder="Eu preciso de ____. Você pode ____?" oninput="D17.meu(this.value)" style="width:100%;box-sizing:border-box;border:1.5px solid #1F4E4A;border-radius:12px;padding:12px;font:inherit;background:#FBF6EE">'+e(g('fvp-d17-meu'))+'</textarea>'
+ +'<p class="small" style="margin:6px 0 0">Se quiser, escreva o seu próprio pedido. Fica só no seu celular.</p></div>'}
 function meu(v){s('fvp-d17-meu',v)}
 return {abre:abre,frases:frases,pick:pick,nx:nx,verso:verso,fala:fala,passo:passo,meu:meu}})();
 
@@ -4149,9 +4152,9 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)stopA
 var q=0;new MutationObserver(function(m){if(cur&&!document.body.contains(cur.t))stopAll();if(q)return;q=setTimeout(function(){q=0;scan()},60)}).observe(document.documentElement,{childList:true,subtree:true});
 setTimeout(scan,300)})();</script><script>window.PV4=1;(function(){function abre(d){var m=document.getElementById('pv4');if(m)m.remove();state.track='cas';state.enc=d-1;state.step=0;state.ans={};state.day=d;go('encounter')}
 var m=document.createElement('div');m.id='pv4';m.style.cssText='position:fixed;inset:0;z-index:3000;background:var(--paper,#FAF0E2);display:flex;flex-direction:column;justify-content:center;padding:28px 24px;font-family:var(--body)';
-m.innerHTML='<div class="steplabel" style="color:var(--soft)">Prévia · Pilar 4 · Comunicação</div><h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:10px">Não basta dividir a mesma casa.</h3><p style="line-height:1.55">É preciso aprender a compartilhar o coração. Dia 16: o que sai da minha boca. Dia 17: o que eu não digo, em duas versões para comparar.</p><button class="btn" style="margin-top:16px" id="pv16">Abrir o Dia 16</button><button class="btn ghost" style="margin-top:10px" id="pv17a">Dia 17 · Versão A (Provérbios + Bartimeu)</button><button class="btn ghost" style="margin-top:10px" id="pv17b">Dia 17 · Versão B (só Bartimeu)</button><p class="small" style="margin-top:16px">Página de prévia. O app dos casais não mudou e esta prévia não mexe no seu progresso.</p>';
+m.innerHTML='<div class="steplabel" style="color:var(--soft)">Prévia · Pilar 4 · Comunicação</div><h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:10px">Não basta dividir a mesma casa.</h3><p style="line-height:1.55">É preciso aprender a compartilhar o coração. Dia 16: o que sai da minha boca. Dia 17: o que eu não digo.</p><button class="btn" style="margin-top:16px" id="pv16">Abrir o Dia 16</button><button class="btn ghost" style="margin-top:10px" id="pv17">Abrir o Dia 17</button><p class="small" style="margin-top:16px">Página de prévia. O app dos casais não mudou e esta prévia não mexe no seu progresso.</p>';
 function d17(v){window.D17V=v;try{localStorage.removeItem('fvp-d17')}catch(z){}abre(17)}
-function ini(){if(location.hash==='#d17a'){d17('a');return}if(location.hash==='#d17b'){d17('b');return}if(location.hash==='#d16'){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16);return}document.body.appendChild(m);document.getElementById('pv16').onclick=function(){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16)};document.getElementById('pv17a').onclick=function(){d17('a')};document.getElementById('pv17b').onclick=function(){d17('b')}}
+function ini(){if(/^#d17/.test(location.hash)){d17('');return}if(location.hash==='#d16'){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16);return}document.body.appendChild(m);document.getElementById('pv16').onclick=function(){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16)};document.getElementById('pv17').onclick=function(){d17('')}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()})();</script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
