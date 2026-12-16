@@ -3720,31 +3720,35 @@ function cit(q,au){return '<div class="card fl cit" style="margin-top:12px;borde
 /* passos: [rótulo, pergunta, opções [texto, +1 abre | 0 | -1 fecha, fala do Mentor]] ; o passo 0 é o assunto */
 var A=['o celular na hora de dormir','uma promessa que não foi cumprida','as tarefas da casa','esse assunto'];
 var P=[
-{lb:'O assunto',q:'Pense em algo que você precisa dizer a {cj}. Qual assunto está mais perto?',o:[
+{lb:'O assunto',q:'Pense em algo que você precisa conversar com {cj}. Qual assunto está mais perto da sua realidade?',o:[
  ['O celular na hora de dormir.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
  ['Uma promessa que não foi cumprida.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
  ['As tarefas da casa.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
  ['Outro assunto.',0,'Bom. Pense nele enquanto monta a conversa em três escolhas.']]},
 {lb:'Como',q:'Como você costuma começar essa conversa?',o:[
  ['Com ironia: “Nossa, que surpresa…”','-1','A ironia faz o outro se defender antes de ouvir. A conversa começa fechada.'],
- ['Do jeito que sair, mesmo que a voz suba.','-1','Quando a voz sobe, o outro escuta o tom e perde o assunto.'],
- ['Com calma, falando de mim e não acusando.','1','Isso abre a porta. “Eu fico chatead{o} quando…” é bem diferente de “você sempre…”.'],
+ ['No impulso, mesmo que minha voz suba.','-1','Quando a voz sobe, o outro escuta o tom e perde o assunto.'],
+ ['Com calma, falando do que sinto, sem acusar.','1','Isso abre a porta. “Eu fico chatead{o} quando…” é bem diferente de “você sempre…”.'],
  ['Nunca pensei no tom.','0','Tudo bem. Na próxima conversa, repare: como sai a primeira frase?']]},
 {lb:'Quando',q:'E quando você costuma falar?',o:[
  ['Na hora, enquanto ainda estou com raiva.','-1','Na hora da raiva, a gente fala para descarregar, não para resolver.'],
  ['Na correria, no meio de outra coisa.','-1','No meio da correria, o assunto vira mais uma tarefa. E ninguém consegue pensar direito.'],
- ['Num momento calmo, perguntando antes: “Podemos conversar sobre uma coisa?”','1','Isso respeita o outro. Perguntar antes dá a {cj} a chance de chegar inteir{o} na conversa.'],
+ ['Quando estou mais calm{o}, procuro um momento adequado e pergunto: “Podemos conversar sobre uma coisa?”','1','Isso respeita o outro. Perguntar antes dá a {cj} a chance de chegar inteir{o} na conversa.'],
  ['Nunca pensei na hora.','0','Tudo bem. Hoje, repare em qual momento do dia vocês dois estão mais tranquilos.']]},
 {lb:'Por quê',q:'Lá no fundo, por que você quer falar?',o:[
  ['Para mostrar que eu tenho razão.','-1','Dá para ganhar a discussão e perder a pessoa. Quando o objetivo é vencer, o outro sente.'],
- ['Para desabafar o que está entalado.','0','Desabafar alivia, e às vezes é necessário. Mas, se só eu saio aliviad{o}, a conversa ainda não terminou.'],
+ ['Para colocar para fora tudo o que está entalado.','0','Desabafar alivia, e às vezes é necessário. Mas, se só eu saio aliviad{o}, a conversa ainda não terminou.'],
  ['Para a gente resolver e crescer junto.','1','Esse é o melhor motivo. Quando o outro percebe que você quer o bem dos dois, ele baixa a guarda.'],
  ['Não sei bem por quê.','0','Tudo bem. Antes da próxima conversa, pergunte a si: eu quero ganhar ou quero que a gente cresça?']]}];
 /* passo para a primeira dimensão que fechou ou ficou neutra */
+var EX=['“Eu sinto falta de estar mais presente com você no fim do dia. Gostaria que tivéssemos um tempo juntos sem o celular.”',
+ '“Eu fico chatead{o} quando uma promessa não é cumprida, porque isso afeta a minha confiança. Gostaria que conversássemos sobre isso.”',
+ '“Eu me sinto sobrecarregad{o} quando as tarefas ficam concentradas em mim. Gostaria que pudéssemos dividir melhor as responsabilidades.”',
+ '“Eu me sinto ____ quando ____. Gostaria que pudéssemos conversar sobre isso.”'];
 var PS=[null,
  'Hoje, quando falar sobre {a}, comece por você, sem ironia e sem subir a voz: “Eu fico chatead{o} quando…”.',
- 'Hoje, escolha um momento calmo e pergunte antes: “Podemos conversar sobre {a}?”.',
- 'Hoje, antes de falar sobre {a}, pergunte a si mesm{o}: eu quero ganhar ou quero que a gente cresça?'];
+ 'E escolha um momento calmo, perguntando antes: “Podemos conversar sobre {a}?”',
+ 'E, antes de falar, pergunte a si mesm{o}: eu quero ganhar ou quero que a gente cresça?'];
 var S=null;
 function ld(){try{var x=JSON.parse(g('fvp-d18')||'null');if(x&&x.c&&x.c.length===4)return x}catch(z){}return {c:[null,null,null,null],i:0,done:false}}
 function sv(){s('fvp-d18',JSON.stringify(S))}
@@ -3763,9 +3767,9 @@ function cena(){var eu=pp()==='esposa'?'ela':'ele',ou=eu==='ele'?'ela':'ele',n=s
 /* ---------- tela 1 ---------- */
 function abre(){return lab('Dia 18 · Pilar 4 · Comunicação')
  +'<h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:12px">Como eu digo o que penso.</h3>'
- +mentorP(['Dá para dizer uma verdade e perder a conversa.',
+ +mentorP(['É possível dizer algo verdadeiro e, ainda assim, fechar a porta para uma boa conversa.',
   'Não porque a verdade estava errada, mas porque veio no tom errado, na hora errada ou pelo motivo errado.',
-  'Hoje a gente olha para isso: como, quando e por que eu falo.'])}
+  'Hoje a gente vai olhar para isso: como, quando e por que eu falo.'])}
 
 /* ---------- tela 2: montar a conversa ---------- */
 function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
@@ -3779,7 +3783,7 @@ function resp(k,j){return mentor(P[k].o[j][2])+'<button class="btn" type="button
 function montar(){S=ld();if(S.done){S={c:[null,null,null,null],i:0,done:false};sv()}
  return '<div class="dyn">'+lab('Montar a conversa')
  +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Montar a conversa.</h3>'
- +'<div id="d18i"'+(S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Uma conversa real, em três escolhas: como, quando e por quê. Responda pelo que você costuma fazer. A cada escolha, repare em {cj}.</p></div>'.replace('{cj}',e(cjn()))
+ +'<div id="d18i"'+(S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Uma conversa real, em três escolhas: como, quando e por quê. Responda pelo que você costuma fazer. A cada escolha, repare em {cj} na cena e no que as suas respostas revelam sobre o seu jeito de conversar.</p></div>'.replace('{cj}',e(cjn()))
  +'<div id="d18b">'+qHTML()+'</div><i data-r="d18" hidden></i></div>'}
 function pick(b){var k=S.i,j=+b.dataset.j;b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel');S.c[k]=j;sv();
  document.getElementById('d18sc').innerHTML=cena();document.getElementById('d18r').innerHTML=resp(k,j);
@@ -3796,24 +3800,27 @@ function verso(){return lab('Palavra de hoje')
 
 /* ---------- tela 4: Mentor + Covey (paráfrase na fala, título literal no card) ---------- */
 function fala(){return lab('Uma palavra do Mentor')
- +mentorP(['Repare que Paulo não escreveu só “sigam a verdade”. Escreveu “a verdade em amor”, e deu o motivo: cresçamos. Quando eu falo para ganhar, posso até ter razão e perder a pessoa.',
+ +mentorP(['Repare que Paulo não fala apenas sobre seguir a verdade. Ele fala sobre seguir a verdade em amor, e aponta o propósito: crescer.',
+  'No casamento, não é só querer falar a verdade. Preciso pensar em como ela vai ser recebida e se a minha intenção é construir ou apenas vencer uma discussão. A verdade não precisa ser escondida, mas também não deve ser usada como arma.',
   'Gosto muito de uma ideia do Stephen Covey, no livro <i>Os 7 Hábitos das Pessoas Altamente Eficazes</i>. Ele explica que, para ser compreendido, três coisas vêm nesta ordem: quem eu sou para o outro, o que o outro está sentindo e, só no fim, o meu argumento.',
   'A gente costuma começar pelo argumento. Faz sentido?'])
  +cit('Procure primeiro compreender, depois ser compreendido.','Stephen R. Covey, <i>Os 7 Hábitos das Pessoas Altamente Eficazes</i> (Hábito 5)')}
 
 /* ---------- tela 5: a conversa montada + passo ---------- */
-function passo(){S=ld();var n=sc(),k,f=-1,cel=false,h,t,as=A[S.c[0]==null?3:S.c[0]];
+function passo(){S=ld();var n=sc(),k,f=-1,cel=false,h,as=S.c[0]==null?3:S.c[0];
  for(k=1;k<4;k++)if(v(k)!==1){f=k;break}
- if(f<0){cel=true;h='Uma conversa que abre a porta.';t='Proteja isso: marque hoje um momento calmo para falar sobre {a}, do jeito que você montou.'}
- else{h=n>0?'Uma conversa quase aberta.':n===0?'Uma conversa a meio caminho.':'Uma conversa que começa fechada.';t=PS[f]}
- t=T(t).replace('{a}',as);s('fvp-d18passo-txt',t);
- var lin=[1,2,3].map(function(k){var x=v(k),j=S.c[k];return '<div style="padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px"><span class="small" style="margin:0">'+e(P[k].lb)+'</span><b style="font-size:.95rem;text-align:right">'+(j==null?'Sem resposta':x===1?'Abre':x===-1?'Fecha':'A observar')+'</b></div>'}).join('');
- return '<div class="dyn">'+lab('Seu passo de hoje')
+ if(f<0){cel=true;h='Uma conversa que abre a porta.'}
+ else h=n>0?'Uma conversa quase aberta.':n===0?'Uma conversa a meio caminho.':'Uma conversa que começa fechada.';
+ var ex=T(EX[as]),dica=(f===2||f===3)?T(PS[f]).replace('{a}',as<3?A[as]:'esse assunto'):'';
+ s('fvp-d18passo-txt','Hoje, comece pelo que você sente, sem ironia e sem acusação: '+ex);
+ /* retrato: a resposta escolhida em cada escolha, sem rótulo */
+ var lin=[1,2,3].map(function(k){var j=S.c[k];return '<div style="padding:8px 0;border-top:1px solid var(--line)"><span class="small" style="margin:0;display:block">'+e(P[k].lb)+'</span><b style="font-size:.98rem;line-height:1.35">'+(j==null?'Sem resposta':e(T(P[k].o[j][0])))+'</b></div>'}).join('');
+ return '<div class="dyn">'+lab('Um retrato da sua comunicação')
  +(cel?'<p class="surge" style="text-align:center;font-family:var(--display);font-size:1.2rem;margin:8px 0 0">🎉 Isso merece ser celebrado.</p>':'')
  +'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:8px">'+h+'</h3>'+cena()
  +'<div style="margin-top:8px">'+lin+'</div>'
- +(cel?'<div class="card fl" style="margin-top:12px"><p class="verse" style="margin:0">“Dar resposta apropriada é motivo de alegria; e como é bom um conselho na hora certa!”</p><p class="small" style="margin:4px 0 0">Provérbios 15.23 (NVI)</p></div>':'<p class="small" style="margin:8px 0 0">Não é nota. É um retrato de como você costuma começar.</p>')
- +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.1rem;line-height:1.5">'+e(t)+'</p></div></div>'}
+ +(cel?'<div class="card fl" style="margin-top:12px"><p class="verse" style="margin:0">“Dar resposta apropriada é motivo de alegria; e como é bom um conselho na hora certa!”</p><p class="small" style="margin:4px 0 0">Provérbios 15.23 (NVI)</p></div>':'<p class="small" style="margin:8px 0 0">Não é uma nota. É um retrato de como você costuma começar as suas conversas.</p>')
+ +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.05rem;line-height:1.5">Quando for conversar sobre '+e(as<3?A[as]:'o assunto que você escolheu')+', comece pelo que você sente, sem ironia e sem acusação. Experimente:</p><p style="margin:8px 0 0;font-size:1.1rem;line-height:1.5;font-weight:600">'+e(ex)+'</p>'+(dica?'<p style="margin:10px 0 0;font-size:.98rem;line-height:1.45;opacity:.9">'+e(dica)+'</p>':'')+'</div></div>'}
 return {abre:abre,montar:montar,pick:pick,nx:nx,verso:verso,fala:fala,passo:passo}})();
 
 const CAS=[
