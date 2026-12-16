@@ -3995,7 +3995,7 @@ function chat(){var h='',k;for(k=0;k<3;k++){var m=M[k];if(k>0&&S.r[k-1]==null)br
 function atual(){for(var k=0;k<3;k++)if(S.r[k]==null)return k;return 3}
 function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
 function corpo(){var k=atual(),h=dots(Math.min(k,3))+chat();
- if(k>0){var u=M[k-1].o[S.r[k-1]];h+='<div class="card d16in" style="margin-top:14px;background:#F6E6DA;border:none;border-left:6px solid #A9573F;border-radius:0 16px 16px 0;padding:14px 16px"><div class="steplabel" style="color:#A9573F;font-size:.8rem">O que aconteceu aqui</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.18rem;line-height:1.42;color:#24302D">'+e(T(u[4]))+'</p></div>'}
+ if(k>0){var u=M[k-1].o[S.r[k-1]];h+='<div class="card d16in" style="margin-top:14px;background:#FBF6EE;border:1.5px solid #E5D8C6;border-left:6px solid #A9573F;border-radius:0 16px 16px 0;padding:14px 16px"><div class="steplabel" style="color:#A9573F;font-size:.8rem">O que aconteceu aqui</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.18rem;line-height:1.42;color:#24302D">'+e(T(u[4]))+'</p></div>'}
  if(k<3){var m=M[k];h+='<h3 class="t" style="font-size:1.2rem;line-height:1.32;margin-top:14px">'+(k+1)+'º momento · '+e(m.p)+'</h3><div class="stack" style="gap:8px;margin-top:8px">'
   +m.o.map(function(o,j){return '<button class="opt dyo" type="button" data-j="'+j+'" onclick="D20.pick(this)" style="text-align:left"><b>'+e(o[0])+':</b> “'+e(T(o[1]))+'”</button>'}).join('')+'</div>';return h}
  return h+retrato()}
