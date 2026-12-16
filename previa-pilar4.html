@@ -3847,17 +3847,17 @@ var M=[
  'Jesus podia começar falando da vida dela. Começou com um pedido simples. No casamento, antes de um assunto delicado, procure se aproximar. Nem toda conversa precisa começar com uma cobrança.',
  'Estou procurando uma oportunidade de conversar ou só esperando uma oportunidade de reclamar?',
  'Jesus estava cansado da viagem e sentou-se junto a um poço, na região da Samaria. Era por volta do meio-dia quando uma mulher samaritana chegou para tirar água. Judeus e samaritanos não se falavam, e um mestre judeu não puxava conversa com uma mulher sozinha. Mesmo assim, Jesus falou com ela:'],
-['Disse a verdade','Jesus não escondeu a verdade, mas não reduziu aquela mulher à sua história.','“Você falou corretamente ao dizer que não tem marido.”','João 4.17',
- 'Repare: Jesus começa reconhecendo o que ela disse de verdadeiro. Ele fala do fato, sem colocar um rótulo. No casamento, dá para falar de uma atitude que machucou sem dizer que o outro é uma pessoa ruim.',
- 'Em vez de “Você nunca se importa comigo!”, experimente: “Eu sei que você anda sobrecarregad{o2}. Mesmo assim, ontem eu me senti deixad{o} de lado.”',
- 'Ela estranhou o pedido, e a conversa continuou. Jesus falou de uma “água viva”, que mata a sede de verdade, e ela pediu dessa água. Então Jesus tocou na vida dela: “Vá, chame o seu marido”. Ela respondeu: “Não tenho marido”. E Jesus disse:'],
+['Conduziu até a verdade','Jesus conhecia a questão, mas não começou com uma acusação.','“Você falou corretamente ao dizer que não tem marido.”','João 4.17',
+ 'Jesus sabia da questão dela e não usou isso para acusar. No casamento, muitas vezes a gente também sabe onde o outro está falhando. E, por saber, começa acusando: “Eu já sei o que está acontecendo com você!”. Aí o outro se defende ou fecha o coração.|Jesus foi gentil, fez uma pergunta pontual e deixou que ela mesma respondesse. Mas cuidado: perguntar já sabendo, só para pegar o outro na mentira, é outra forma de acusar. Uma pergunta sincera deixa o outro participar.|Não entre na conversa só para provar que você sabe onde está o problema. Conduza a conversa para que vocês possam reconhecê-lo juntos.',
+ 'Em vez de “Você anda estourad{o2} com todo mundo!”, experimente: “Tenho percebido você mais cansad{o2} esses dias. Está tudo bem?”',
+ 'Jesus sabia que havia uma questão importante na vida daquela mulher. Mesmo assim, não começou expondo a vida dela. Falou de uma “água viva”, ela pediu dessa água, e então Ele fez uma pergunta pontual: “Vá, chame o seu marido”. Ela respondeu: “Não tenho marido”. E Jesus disse:'],
 ['Permaneceu e ofereceu esperança','Jesus não encerrou a conversa no passado dela.','“Então, deixando o seu cântaro, a mulher voltou à cidade e disse ao povo: Venham ver…”','João 4.28-29',
  'A conversa não acabou na parte difícil. Ela abriu um caminho novo. No casamento, uma conversa difícil não termina só apontando o que está errado. Ela abre espaço para mudança.',
  'Depois de falar do problema, pergunte: “O que podemos fazer daqui para frente para que isso seja diferente?”',
  'Jesus não parou ali. Ela continuou perguntando, agora sobre Deus e a adoração, e Jesus continuou respondendo, até dizer quem Ele era. A mulher, que tinha vindo buscar água, deixou o cântaro para trás:']];
-var Q=['Aproximar-me antes de abordar o problema.','Falar a verdade sem acusar ou humilhar.','Continuar a conversa oferecendo esperança e buscando uma solução.','Nunca pensei nisso.'];
-var PQ=['Antes de começar, pergunte a si: estou me aproximando ou só preparando uma cobrança?','Antes de começar, pergunte a si: consigo falar do problema sem atacar a pessoa?','Antes de começar, pergunte a si: quero só apontar o erro ou também construir um caminho de mudança?'];
-var RQ=['Que bom reconhecer isso. Amanhã, antes de qualquer assunto difícil, comece se aproximando.','Que bom reconhecer isso. A verdade continua importante; o que muda é não atacar a pessoa.','Que bom reconhecer isso. A conversa difícil não termina no problema; ela aponta um caminho.','Tudo bem. Na próxima conversa difícil, repare qual desses três movimentos aparece primeiro em você.'];
+var Q=['Aproximar-me antes de abordar o problema.','Conduzir a conversa até a verdade, sem acusar.','Continuar a conversa oferecendo esperança e buscando uma solução.','Nunca pensei nisso.'];
+var PQ=['Antes de começar, pergunte a si: estou me aproximando ou só preparando uma cobrança?','Antes de começar, pergunte a si: vou acusar ou vou fazer uma pergunta que deixe o outro reconhecer?','Antes de começar, pergunte a si: quero só apontar o erro ou também construir um caminho de mudança?'];
+var RQ=['Que bom reconhecer isso. Amanhã, antes de qualquer assunto difícil, comece se aproximando.','Que bom reconhecer isso. A verdade continua importante; o que muda é o caminho: uma pergunta sincera em vez de uma acusação.','Que bom reconhecer isso. A conversa difícil não termina no problema; ela aponta um caminho.','Tudo bem. Na próxima conversa difícil, repare qual desses três movimentos aparece primeiro em você.'];
 var S=null;
 function ld(){try{var x=JSON.parse(g('fvp-d19')||'null');if(x&&typeof x.i==='number')return x}catch(z){}return {i:0,q:null,done:false}}
 function sv(){s('fvp-d19',JSON.stringify(S))}
@@ -3886,7 +3886,7 @@ function mHTML(){var k=S.i;
  return '<div class="steplabel" style="color:var(--soft)">Movimento '+(k+1)+' de 3</div>'+dots(k)+poco(k)
  +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(m[1])+'</h3>'
  +'<p style="margin:10px 0 0;line-height:1.55">'+e(m[6])+'</p>'+'<div class="card fl" style="margin-top:8px"><p class="verse" style="margin:0">'+e(m[2])+'</p><p class="small" style="margin:4px 0 0">'+m[3]+' (NVI)</p></div>'
- +mentor(e(m[4]))
+ +mentorP(m[4].split('|').map(e))
  +'<div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><div class="steplabel" style="color:#A9573F">Para levar</div><p style="margin:6px 0 0;line-height:1.5;font-weight:600">'+e(T(m[5]))+'</p></div>'
  +'<button class="btn" type="button" onclick="D19.nx()" style="width:100%;margin-top:14px">'+(k<2?'Próximo movimento':'E você?')+'</button>'}
 function resp(j){return mentor(e(RQ[j]))+'<button class="btn" type="button" onclick="D19.nx()" style="width:100%;margin-top:14px">Continuar</button>'}
