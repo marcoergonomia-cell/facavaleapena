@@ -3841,17 +3841,20 @@ function lab(t){return '<div class="steplabel" style="color:var(--soft);margin-t
 function mentor(t){return '<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">'+T(t)+'</p></div>'}
 function mentorP(ps){return '<div class="card mb" style="margin-top:16px"><div class="steplabel">Mentor</div>'+ps.map(function(t,i){return '<p style="margin:'+(i?'10px':'4px')+' 0 0;line-height:1.55">'+T(t)+'</p>'}).join('')+'</div>'}
 
-/* os 3 movimentos: [nome, título, versículo, ref, no casamento, para levar] */
+/* os 3 movimentos: [nome, título, versículo, ref, no casamento, para levar, a história (16/12: costura pedida pelo Marco)] */
 var M=[
 ['Aproximou-se','Jesus começou com uma conversa, não com uma acusação.','“Dê-me um pouco de água.”','João 4.7',
- 'Jesus atravessou barreiras culturais e religiosas e começou com um pedido simples. No casamento, antes de um assunto delicado, procure se aproximar. Nem toda conversa precisa começar com uma cobrança.',
- 'Estou procurando uma oportunidade de conversar ou só esperando uma oportunidade de reclamar?'],
+ 'Jesus podia começar falando da vida dela. Começou com um pedido simples. No casamento, antes de um assunto delicado, procure se aproximar. Nem toda conversa precisa começar com uma cobrança.',
+ 'Estou procurando uma oportunidade de conversar ou só esperando uma oportunidade de reclamar?',
+ 'Jesus estava cansado da viagem e sentou-se junto a um poço, na região da Samaria. Era por volta do meio-dia quando uma mulher samaritana chegou para tirar água. Judeus e samaritanos não se falavam, e um mestre judeu não puxava conversa com uma mulher sozinha. Mesmo assim, Jesus falou com ela:'],
 ['Disse a verdade','Jesus não escondeu a verdade, mas não reduziu aquela mulher à sua história.','“Você falou corretamente ao dizer que não tem marido.”','João 4.17',
- 'Repare: antes de falar da vida dela, Jesus reconhece o que ela disse de verdadeiro. Ele fala do fato, não coloca um rótulo. No casamento, dá para falar de uma atitude que machucou sem dizer que o outro é uma pessoa ruim.',
- 'Em vez de “Você nunca se importa comigo!”, experimente: “Eu sei que você anda sobrecarregad{o2}. Mesmo assim, ontem eu me senti deixad{o} de lado.”'],
+ 'Repare: Jesus começa reconhecendo o que ela disse de verdadeiro. Ele fala do fato, sem colocar um rótulo. No casamento, dá para falar de uma atitude que machucou sem dizer que o outro é uma pessoa ruim.',
+ 'Em vez de “Você nunca se importa comigo!”, experimente: “Eu sei que você anda sobrecarregad{o2}. Mesmo assim, ontem eu me senti deixad{o} de lado.”',
+ 'Ela estranhou o pedido, e a conversa continuou. Jesus falou de uma “água viva”, que mata a sede de verdade, e ela pediu dessa água. Então Jesus tocou na vida dela: “Vá, chame o seu marido”. Ela respondeu: “Não tenho marido”. E Jesus disse:'],
 ['Permaneceu e ofereceu esperança','Jesus não encerrou a conversa no passado dela.','“Então, deixando o seu cântaro, a mulher voltou à cidade e disse ao povo: Venham ver…”','João 4.28-29',
- 'Jesus continuou o diálogo e falou da água viva. A mulher deixou o cântaro e foi à cidade contar do encontro. No casamento, uma conversa difícil não termina só apontando o que está errado. Ela abre espaço para mudança.',
- 'Depois de falar do problema, pergunte: “O que podemos fazer daqui para frente para que isso seja diferente?”']];
+ 'A conversa não acabou na parte difícil. Ela abriu um caminho novo. No casamento, uma conversa difícil não termina só apontando o que está errado. Ela abre espaço para mudança.',
+ 'Depois de falar do problema, pergunte: “O que podemos fazer daqui para frente para que isso seja diferente?”',
+ 'Jesus não parou ali. Ela continuou perguntando, agora sobre Deus e a adoração, e Jesus continuou respondendo, até dizer quem Ele era. A mulher, que tinha vindo buscar água, deixou o cântaro para trás:']];
 var Q=['Aproximar-me antes de abordar o problema.','Falar a verdade sem acusar ou humilhar.','Continuar a conversa oferecendo esperança e buscando uma solução.','Nunca pensei nisso.'];
 var PQ=['Antes de começar, pergunte a si: estou me aproximando ou só preparando uma cobrança?','Antes de começar, pergunte a si: consigo falar do problema sem atacar a pessoa?','Antes de começar, pergunte a si: quero só apontar o erro ou também construir um caminho de mudança?'];
 var RQ=['Que bom reconhecer isso. Amanhã, antes de qualquer assunto difícil, comece se aproximando.','Que bom reconhecer isso. A verdade continua importante; o que muda é não atacar a pessoa.','Que bom reconhecer isso. A conversa difícil não termina no problema; ela aponta um caminho.','Tudo bem. Na próxima conversa difícil, repare qual desses três movimentos aparece primeiro em você.'];
@@ -3882,7 +3885,7 @@ function mHTML(){var k=S.i;
  var m=M[k];
  return '<div class="steplabel" style="color:var(--soft)">Movimento '+(k+1)+' de 3</div>'+dots(k)+poco(k)
  +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(m[1])+'</h3>'
- +'<div class="card fl" style="margin-top:10px"><p class="verse" style="margin:0">'+e(m[2])+'</p><p class="small" style="margin:4px 0 0">'+m[3]+' (NVI)</p></div>'
+ +'<p style="margin:10px 0 0;line-height:1.55">'+e(m[6])+'</p>'+'<div class="card fl" style="margin-top:8px"><p class="verse" style="margin:0">'+e(m[2])+'</p><p class="small" style="margin:4px 0 0">'+m[3]+' (NVI)</p></div>'
  +mentor(e(m[4]))
  +'<div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><div class="steplabel" style="color:#A9573F">Para levar</div><p style="margin:6px 0 0;line-height:1.5;font-weight:600">'+e(T(m[5]))+'</p></div>'
  +'<button class="btn" type="button" onclick="D19.nx()" style="width:100%;margin-top:14px">'+(k<2?'Próximo movimento':'E você?')+'</button>'}
@@ -4382,7 +4385,10 @@ function d17(v){window.D17V=v;try{localStorage.removeItem('fvp-d17')}catch(z){}a
 function d18(){try{localStorage.removeItem('fvp-d18')}catch(z){}abre(18)}
 function d19(){try{localStorage.removeItem('fvp-d19')}catch(z){}abre(19)}
 function ini(){if(location.hash==='#d19'){d19();return}if(location.hash==='#d18'){d18();return}if(/^#d17/.test(location.hash)){d17('');return}if(location.hash==='#d16'){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16);return}document.body.appendChild(m);document.getElementById('pv16').onclick=function(){try{localStorage.removeItem('fvp-d16')}catch(z){}abre(16)};document.getElementById('pv17').onclick=function(){d17('')};document.getElementById('pv18').onclick=d18;document.getElementById('pv19').onclick=d19}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()})();</script>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()})();</script><script>(function(){document.addEventListener('click',function(e){try{if(typeof state==='undefined'||!(state.enc>=15))return}catch(z){return}
+var t=e.target;if(!t||!t.closest||t.closest('button,a,input,textarea,select,label,summary,details,.mb,#topbar,#tabs'))return;
+var b=[].slice.call(document.querySelectorAll('.mb.mbtyping')).filter(function(x){if(!x.offsetParent)return false;var r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+if(b.length)b[0].click()})})();</script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
