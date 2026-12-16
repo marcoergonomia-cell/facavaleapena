@@ -684,6 +684,11 @@ body.cor-tsuave .mvid{color:#F3EEE5}
 .mb.mbwait>.mbseta{opacity:.85;animation:mbpulsa 2.4s ease-in-out infinite}
 @keyframes mbpulsa{0%,100%{opacity:.35}50%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.mb.mbwait>.mbseta{animation:none;opacity:.8}}
+.mb>.mbseta{position:absolute!important;right:16px;bottom:3px;display:flex;align-items:center;gap:3px;opacity:0;pointer-events:none;transition:opacity .4s ease;color:#A9573F;font-size:.72rem;font-weight:600;letter-spacing:.02em;line-height:1}
+.mbseta i{font-style:normal;display:none;color:#A9573F!important}.mbseta.mbtxt i{display:inline}
+.mb.mbwait>.mbseta{opacity:.85;animation:mbpulsa 2.4s ease-in-out infinite}
+@keyframes mbpulsa{0%,100%{opacity:.35}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.mb.mbwait>.mbseta{animation:none;opacity:.8}}
 .mbfonte{opacity:0;transition:opacity .8s ease}.mbfonte.on{opacity:1}
 .dq{border-left:3px solid #A9573F;padding:4px 0 4px 14px;margin:14px 0 4px}.dq .q{font-family:var(--display);font-size:1.12rem;line-height:1.4;color:#A9573F;margin:0;text-wrap:balance}.dq .q span{color:#A9573F!important;background:none!important;-webkit-text-fill-color:#A9573F!important}.dq p:not(.q){color:var(--ink);opacity:.85;font-size:.98rem}#view h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){color:#A9573F!important}#view:has(.steps) h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){font-size:1.3rem!important;line-height:1.3!important}section.word{background:transparent!important;color:var(--ink)!important;border-left:3px solid #A9573F;border-radius:0!important;padding:4px 0 4px 16px!important}section.word .k{color:#A9573F!important;opacity:1!important}section.word .q{font-size:1.1rem!important;color:var(--ink)!important}section.word .hi,section.word .who,section.word summary,section.word p{color:var(--ink)!important}section.word button,section.word .btn{background:transparent!important;color:#1F4E4A!important;border:1.5px solid #1F4E4A!important}</style>
 <style id="modo-app">
@@ -3931,6 +3936,258 @@ function passo(){S=ld();var q=S.q,t;
  +'<p class="small" style="margin:10px 0 0">O objetivo não é garantir que a conversa será perfeita, mas escolher um jeito mais amoroso de começar.</p></div>'}
 return {abre:abre,conversa:conversa,pick:pick,nx:nx,verso:verso,fala:fala,passo:passo}})();
 
+/* Dia 20 · Pilar 4 · Como enfrentamos nossas diferenças? (16/12/2026). Texto do Marco (15h15) + ajustes aprovados:
+   a pessoa é quem RECEBEU a reclamação; assunto = fim de semana na casa da família (não repetir tarefas do D17/D18);
+   Pv 15.1 numa linha do Mentor; ressalva de segurança numa linha só; 2 sugestões de frase de pausa + campo.
+   Respostas só no celular: fvp-d20, fvp-d20-pausa, fvp-d20passo-txt. */
+var D20=(function(){
+function e(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pp(){try{return localStorage.getItem('fvp-papel')||''}catch(z){return ''}}
+function cjn(){var p=pp();return p==='esposa'?'seu marido':p==='marido'?'sua esposa':'seu cônjuge'}
+function nome(){var p=pp();return p==='esposa'?'Marido':p==='marido'?'Esposa':'Cônjuge'}
+function a(){var p=pp();return p==='esposa'?'a':p==='marido'?'o':'o(a)'}
+function a2(){var p=pp();return p==='esposa'?'o':p==='marido'?'a':'o(a)'}
+function T(t){var c=cjn();return t.replace(/\{Cj\}/g,c.charAt(0).toUpperCase()+c.slice(1)).replace(/\{cj\}/g,c).replace(/\{o\}/g,a()).replace(/\{o2\}/g,a2())}
+function g(k){try{return localStorage.getItem(k)||''}catch(z){return ''}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(z){}}
+function lab(t){return '<div class="steplabel" style="color:var(--soft);margin-top:6px">'+t+'</div>'}
+function mentor(t){return '<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">'+T(t)+'</p></div>'}
+function mentorP(ps){return '<div class="card mb" style="margin-top:16px"><div class="steplabel">Mentor</div>'+ps.map(function(t,i){return '<p style="margin:'+(i?'10px':'4px')+' 0 0;line-height:1.55">'+T(t)+'</p>'}).join('')+'</div>'}
+
+/* ---------- tela 1: abertura (texto do Marco) ---------- */
+function abre(){return lab('Dia 20 · Pilar 4 · Comunicação')
+ +'<h3 class="t" style="font-size:1.6rem;line-height:1.25;margin-top:12px">Como enfrentamos nossas diferenças?</h3>'
+ +mentorP(['Nem sempre vocês vão pensar da mesma maneira. Ter opiniões diferentes faz parte de qualquer relacionamento.',
+  'O problema começa quando a diferença vira disputa, quando um tenta vencer o outro e a conversa deixa de buscar uma solução.',
+  'No casamento, vocês não precisam ser adversários. Precisam aprender a enfrentar juntos aquilo que está prejudicando a relação.'])}
+
+/* ---------- tela 2: a conversa no celular (3 escolhas, consequência por escolha) ----------
+   M[k] = {antes: texto narrado opcional, fala: msg do cônjuge, p: pergunta, o:[[rótulo, sua mensagem, resposta do cônjuge ou null, calor(+1/0/-1), nota]]} */
+var M=[
+ {fala:'Precisamos conversar sobre o fim de semana. Toda vez a gente vai para a casa da sua família, e ninguém pergunta o que eu queria.',
+  p:'Diante dessa mensagem, como você responde?',
+  o:[['Rebater','É sempre a mesma coisa! Você nunca gostou da minha família.','Viu? Não dá para falar nada com você.',1,'Rebater tende a aumentar a tensão.'],
+     ['Se calar','Deixa pra lá. Não adianta conversar.','…',0,'Ficar em silêncio para se acalmar pode ser saudável. O problema é usar o silêncio para punir, fugir ou impedir o diálogo.'],
+     ['Procurar entender','Quero entender melhor. Você sente que suas vontades não estão sendo consideradas quando fazemos esses planos?','Sinto. Obrigad{o2} por perguntar.',-1,'Procurar entender abre espaço para que os dois expliquem o que estão sentindo.']]},
+ {fala:'Eu sinto que sempre preciso pedir para a gente fazer algo diferente. E isso também me desgasta.',
+  p:'Como você reage agora?',
+  o:[['Desqualificar','Você está exagerando. Não é tudo isso.','Então o que eu sinto não conta?',1,'Desqualificar o sentimento do outro fecha a conversa. Escutar não significa concordar com tudo, mas reconhecer que o que o outro sente merece ser compreendido.'],
+     ['Se defender','E você não vê tudo o que eu já faço para agradar você?','Eu não estou falando disso…',1,'Quem se defende antes de ouvir faz a conversa virar um placar.'],
+     ['Reconhecer','Entendo que isso esteja pesando para você. Vamos olhar juntos para isso?','Vamos. Era isso que eu queria: ser ouvid{o2}.',-1,'Reconhecer o sentimento do outro não significa concordar com todas as conclusões. Significa ouvir antes de se defender.']]},
+ {antes:'Mais tarde, o assunto volta e a conversa esquenta de novo.',fala:'Eu não quero continuar discutindo desse jeito!',
+  p:'O que você faz?',
+  o:[['Insistir','Não! Vamos resolver isso agora!','Você não está me ouvindo!',1,'Insistir no meio da raiva costuma aumentar o conflito.'],
+     ['Abandonar','Então esquece. Não quero mais saber.',null,0,'O assunto ficou sem resposta. Sair sem combinar a volta deixa o problema esperando.'],
+     ['Fazer uma pausa responsável','Eu quero resolver isso com você, mas percebi que estamos ficando nervosos. Vamos parar um pouco e combinar um horário para continuar essa conversa?','Combinado. Depois do jantar a gente volta.',-1,'A conversa é interrompida sem que o assunto seja abandonado. Os dois têm a oportunidade de se acalmar e voltar a conversar.']]}];
+var S=null;
+function ld(){try{var x=JSON.parse(g('fvp-d20')||'null');if(x&&x.r&&x.r.length===3)return x}catch(z){}return {r:[null,null,null],done:false}}
+function sv(){s('fvp-d20',JSON.stringify(S))}
+function W(){return document.getElementById('d20b')}
+function calor(){var h=1;S.r.forEach(function(j,k){if(j!=null)h=Math.max(0,Math.min(4,h+M[k].o[j][3]))});return h}
+function parado(){return S.r.some(function(j,k){return j!=null&&M[k].o[j][3]===0})}
+function termo(){var h=calor(),lb=['Calma','Morna','Esquentando','Quente','Fervendo'][h];
+ var bar='';for(var i=0;i<4;i++)bar+='<i style="display:inline-block;width:22px;height:7px;border-radius:4px;margin-left:3px;background:'+(i<h?'#A9573F':'#E5D8C6')+';transition:background .5s"></i>';
+ return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#1F4E4A;color:#FBF6EE;border-radius:16px 16px 0 0">'
+ +'<span style="font-weight:700">'+e(nome())+'</span><span style="font-size:.82rem;opacity:.9;white-space:nowrap">Clima: '+lb+bar+'</span></div>'}
+function bo(t){return '<div class="d20m" style="display:flex;justify-content:flex-start;margin:8px 0"><div style="max-width:80%;background:#FBF6EE;border:1.5px solid #E5D8C6;border-radius:16px 16px 16px 4px;padding:9px 12px;line-height:1.45">'+e(T(t))+'</div></div>'}
+function eu(t){return '<div class="d20m" style="display:flex;justify-content:flex-end;margin:8px 0"><div style="max-width:80%;background:#1F4E4A;color:#FBF6EE;border-radius:16px 16px 4px 16px;padding:9px 12px;line-height:1.45">'+e(T(t))+'</div></div>'}
+function nar(t){return '<p class="small" style="text-align:center;margin:12px 0 4px;font-style:italic">'+e(t)+'</p>'}
+function chat(){var h='',k;for(k=0;k<3;k++){var m=M[k];if(k>0&&S.r[k-1]==null)break;
+  if(m.antes)h+=nar(m.antes);h+=bo(m.fala);var j=S.r[k];if(j==null)break;var o=m.o[j];h+=eu(o[1]);
+  if(o[2]==='…')h+=nar('Silêncio. O assunto fica parado.');else if(o[2]==null)h+=nar('Visualizado. Sem resposta.');else h+=bo(o[2])}
+ return '<div style="border:1.5px solid #1F4E4A;border-radius:18px;overflow:hidden;margin-top:12px;background:#F5EDE0">'+termo()+'<div style="padding:4px 12px 10px">'+h+'</div></div>'}
+function atual(){for(var k=0;k<3;k++)if(S.r[k]==null)return k;return 3}
+function dots(k){var h='<div class="dydots">';for(var j=0;j<4;j++)h+='<i class="'+(j<=k?'on':'')+'"></i>';return h+'</div>'}
+function corpo(){var k=atual(),h=dots(Math.min(k,3))+chat();
+ if(k>0){var u=M[k-1].o[S.r[k-1]];h+='<div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:10px 14px"><p style="margin:0;line-height:1.5">'+e(u[4])+'</p></div>'}
+ if(k<3){var m=M[k];h+='<h3 class="t" style="font-size:1.2rem;line-height:1.32;margin-top:14px">'+(k+1)+'º momento · '+e(m.p)+'</h3><div class="stack" style="gap:8px;margin-top:8px">'
+  +m.o.map(function(o,j){return '<button class="opt dyo" type="button" data-j="'+j+'" onclick="D20.pick(this)" style="text-align:left"><b>'+e(o[0])+':</b> “'+e(T(o[1]))+'”</button>'}).join('')+'</div>';return h}
+ return h+retrato()}
+function retrato(){var n=S.r.filter(function(j){return j===2}).length,t,f;
+ if(n===3){t='Uma conversa que esfriou sem ninguém fugir.';f=mentorP(['Vocês discordaram, e a conversa não virou guerra. Isso é maturidade.','Paulo escreveu aos efésios: “Façam todo o esforço para conservar a unidade do Espírito pelo vínculo da paz.” Proteja esse jeito de conversar: ele vale mais do que vencer qualquer discussão.'])}
+ else if(n===0){t=parado()?'Uma conversa que parou sem resolver.':'Uma conversa que só esquentou.';f=mentor('Tudo bem reconhecer que essa reação acontece. É muito comum. O que muda a conversa não é simplesmente ter razão, mas aprender a escolher outra reação no momento certo. É isso que vamos trabalhar agora.')}
+ else{t='Em '+n+' dos 3 momentos, você abriu a conversa.';f=mentor('Repare: nos momentos em que você parou para entender, o clima baixou. Nos outros, ele subiu ou travou. A diferença não estava no assunto. Estava na reação.')}
+ return '<div class="card" style="margin-top:16px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><div class="steplabel" style="color:#A9573F">Sua conversa</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.2rem;line-height:1.35;color:#A9573F">'+e(t)+'</p></div>'+f
+ +'<button class="btn" type="button" onclick="D20.fim()" style="width:100%;margin-top:14px">Continuar</button>'}
+function conversa(){S=ld();if(S.done){S={r:[null,null,null],done:false};sv()}
+ return '<div class="dyn">'+lab('Reescreva a conversa')
+ +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Uma conversa que está esquentando.</h3>'
+ +'<p style="margin:6px 0 0;line-height:1.5">Imagine que '+e(cjn())+' manda esta mensagem. Em três momentos, você escolhe como reagir.</p>'
+ +'<div id="d20b">'+corpo()+'</div><i data-r="d20" hidden></i></div>'}
+function pick(b){var k=atual();if(k>2)return;S.r[k]=+b.dataset.j;sv();W().innerHTML=corpo();
+ setTimeout(function(){var ms=W().querySelectorAll('.d20m');var l=ms[ms.length-1];if(l)l.scrollIntoView({behavior:'smooth',block:'center'})},60)}
+function fim(){S.done=true;sv();document.querySelectorAll('[data-r=d20]').forEach(function(d){d.remove()});
+ var n=document.getElementById('next');if(n){n.disabled=false;n.style.opacity='';n.title='';n.click()}}
+
+/* ---------- tela 3: Ef 4.26 ---------- */
+function verso(){return lab('Palavra de hoje')
+ +'<div class="card fl" style="margin-top:14px"><p class="verse" style="margin:0">“Quando ficarem irados, não pequem.”</p><p class="small" style="margin:4px 0 0">Efésios 4.26 (NVI)</p></div>'
+ +'<div class="card fl" style="margin-top:14px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><p style="margin:0;font-family:var(--display);font-size:1.15rem;line-height:1.4;color:#A9573F">Sentir raiva é diferente de usar a raiva para ferir.</p></div>'}
+
+/* ---------- tela 4: a pausa (Mentor + ferramenta) ---------- */
+function fala(){return lab('Uma pausa também pode ser uma escolha madura')
+ +'<h3 class="t" style="font-size:1.4rem;line-height:1.28;margin-top:8px">Nem toda conversa precisa continuar naquele momento.</h3>'
+ +mentorP(['A Bíblia não ensina que nunca sentiremos raiva. Ela nos ensina que não devemos permitir que ela controle nossas atitudes. No casamento, podemos discordar, ficar frustrados e até nos sentir injustiçados. Mas precisamos aprender a lidar com essas emoções sem transformar o conflito em ofensa, desprezo ou humilhação.',
+  'Provérbios nos ensina: “A resposta calma desvia a fúria, mas a palavra ríspida desperta a ira.” Às vezes, continuar falando quando os dois estão nervosos só aumenta a distância. Reconhecer o próprio limite e pedir uma pausa pode ser uma atitude de maturidade. Nem toda discussão precisa ser resolvida na hora.',
+  'Mas existe uma diferença importante: fazer uma pausa não é fugir do problema. É criar condições para voltar a conversar melhor. Claro, falo de desacordos comuns: onde há agressão, ameaça ou coação, a prioridade é se proteger, não negociar.'])
+ +'<div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><div class="steplabel" style="color:#A9573F">Ferramenta · a frase de pausa</div>'
+ +'<p style="margin:6px 0 0;line-height:1.5;font-weight:600">“Estou ficando nervos'+a()+'. Não quero falar de uma maneira que machuque você. Vamos parar por 20 minutos e depois voltar a conversar?”</p>'
+ +'<p style="margin:10px 0 0;font-weight:700">Três compromissos para essa pausa:</p><ol style="margin:10px 0 0;padding-left:20px;line-height:1.6"><li>A pausa não é castigo, ameaça ou uma forma de ignorar o outro.</li><li>Os dois combinam quando vão retomar a conversa. Os 20 minutos são só uma sugestão: combinem um horário realista.</li><li>Quem pediu a pausa assume o compromisso de voltar ao assunto.</li></ol></div>'
+ +'<p style="margin:16px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.35;color:#A9573F;text-align:center">Pausa com volta marcada não é abandono.</p>'}
+
+/* ---------- tela 5: passo (2 sugestões + campo) ---------- */
+var SUG=['Estou ficando nervos{o}. Vamos respirar e voltar a conversar daqui a pouco?','Quero resolver isso com você, mas preciso me acalmar primeiro.'];
+function passo(){var v=g('fvp-d20-pausa');s('fvp-d20passo-txt','Combine com '+cjn()+' a frase de pausa de vocês.'+(v?' A nossa: “'+v+'”':''));
+ return '<div class="dyn">'+lab('Seu passo de hoje')
+ +'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:8px">Qual será a frase de pausa de vocês?</h3>'
+ +'<p style="font-size:1.03rem;line-height:1.5;margin:8px 0 0">Quando a conversa começar a esquentar, vocês precisam de uma maneira combinada de parar sem abandonar o assunto.</p>'
+ +'<div class="steplabel" style="color:var(--soft);margin-top:14px">Toque numa sugestão ou escreva a sua</div><div class="stack" style="gap:8px;margin-top:8px">'
+ +SUG.map(function(t,j){return '<button class="opt dyo" type="button" data-j="'+j+'" onclick="D20.sug(this)" style="text-align:left">“'+e(T(t))+'”</button>'}).join('')+'</div>'
+ +'<p style="margin:14px 0 6px;font-weight:600">Quando nossa conversa começar a esquentar, podemos dizer:</p>'
+ +'<textarea id="d20p" rows="3" placeholder="Escreva a frase de vocês" oninput="D20.meu(this.value)" style="width:100%;box-sizing:border-box;border:1.5px solid #1F4E4A;border-radius:12px;padding:12px;font:inherit;background:#FBF6EE">'+e(v)+'</textarea>'
+ +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.05rem;line-height:1.5">Mostre essa frase para '+e(cjn())+' e combinem: quando um disser, os dois param, e quem pediu a pausa traz o assunto de volta.</p></div>'
+ +'<p class="small" style="margin:10px 0 0">Escolham juntos uma frase que faça sentido para os dois. O importante é que ela represente um compromisso de pausa e de retomada, e não uma maneira de encerrar a conversa.</p></div>'}
+function sug(b){var t=T(SUG[+b.dataset.j]);var x=document.getElementById('d20p');if(x){x.value=t;x.dispatchEvent(new Event('input'))}meu(t);
+ b.parentNode.querySelectorAll('.dyo').forEach(function(y){y.classList.remove('dysel')});b.classList.add('dysel')}
+function meu(v){s('fvp-d20-pausa',v);s('fvp-d20passo-txt','Combine com '+cjn()+' a frase de pausa de vocês.'+(v?' A nossa: “'+v+'”':''))}
+
+/* ---------- tela 7: metade da jornada (Neemias 4.6) ---------- */
+function metade(){return lab('Metade da jornada')
+ +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Vinte dias. Metade do caminho.</h3>'
+ +'<div class="card fl" style="margin-top:14px"><p class="verse" style="margin:0">“Nesse meio-tempo, fomos reconstruindo o muro, até que chegamos à metade da sua altura em toda a sua extensão, pois o povo trabalhava com disposição.”</p><p class="small" style="margin:4px 0 0">Neemias 4.6 (NVI)</p></div>'
+ +mentorP(['O povo reconstruiu os muros de Jerusalém trabalhando junto, mesmo diante das dificuldades e da oposição. Reconstruir exige esforço, perseverança e cooperação.',
+  'No casamento também é assim. Nem sempre vocês terão a mesma opinião, mas podem escolher trabalhar juntos.','Chegar à metade da jornada não significa que tudo está resolvido. Significa que vocês já percorreram um caminho e ainda têm muito a construir. As diferenças continuarão existindo, mas a maneira de enfrentá-las pode mudar.'])}
+
+/* ---------- tela 8: Acordo de conversa do casal (16/12, aprovado pelo Marco) ----------
+   Junta o que a pessoa escreveu/escolheu nos Dias 16-20. Campo vazio → frase sugerida do dia (nunca folha em branco).
+   Só no celular: fvp-p4-acordo. */
+var MOV=['Aproximar-me antes de abordar o problema.','Conduzir a conversa até a verdade, sem acusar.','Continuar a conversa oferecendo esperança e buscando uma solução.'];
+function limpa(t){t=String(t||'').trim().replace(/^Hoje,\s*/,'');return t?t.charAt(0).toUpperCase()+t.slice(1):''}
+function depois(t){t=String(t||'');var i=t.indexOf(': ');return i>=0?t.slice(i+2):''}
+function acordoDados(){var d19={};try{d19=JSON.parse(g('fvp-d19')||'{}')||{}}catch(z){}
+ return [
+  ['Dia 16 · As palavras que eu escolho',limpa(g('fvp-d16passo-txt'))||'Antes de falar, pergunto: isso constrói ou racha?'],
+  ['Dia 17 · O meu pedido',limpa(g('fvp-d17-meu'))||limpa(depois(g('fvp-d17passo-txt')))||'Em vez de cobrar, vou pedir: “Eu preciso de… Você pode…?”'],
+  ['Dia 18 · Como eu começo',limpa(depois(g('fvp-d18passo-txt')))||'Começo pelo que eu sinto, na hora certa, sem ironia e sem acusação.'],
+  ['Dia 19 · O movimento de Jesus que vou praticar',(d19.q!=null&&d19.q<3)?MOV[d19.q]:'Aproximar, perguntar sem acusar e oferecer esperança.'],
+  ['Dia 20 · A nossa frase de pausa',limpa(g('fvp-d20-pausa'))||T(SUG[0])]]}
+function acordo(){var A=acordoDados();s('fvp-p4-acordo',JSON.stringify(A));
+ var txt='Acordo de conversa do casal\n\n'+A.map(function(r){return r[0]+'\n'+r[1]}).join('\n\n');
+ return lab('Pilar 4 · Comunicação')
+ +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Acordo de conversa do casal.</h3>'
+ +'<p style="margin:6px 0 0;line-height:1.5">O que você escreveu e escolheu nestes cinco dias, numa folha só. Para voltar aqui na próxima conversa difícil.</p>'
+ +'<div style="margin-top:14px;background:#FBF6EE;border:1.5px solid #1F4E4A;border-radius:16px;padding:6px 16px 14px">'
+ +A.map(function(r,k){return '<div style="padding:12px 0;'+(k?'border-top:1px solid #E5D8C6':'')+'"><div class="steplabel" style="color:#A9573F">'+e(r[0])+'</div><p style="margin:4px 0 0;line-height:1.45;font-weight:600">'+e(r[1])+'</p></div>'}).join('')
+ +'</div>'
+ +'<a class="btn" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Mostrar para '+e(cjn())+'</a>'
+ +'<p class="small" style="margin:10px 0 0">Fica guardado só neste celular, na Minha jornada.</p>'}
+
+return {abre:abre,conversa:conversa,pick:pick,fim:fim,verso:verso,fala:fala,passo:passo,sug:sug,meu:meu,metade:metade,acordo:acordo,acordoDados:acordoDados}})();
+
+var CH4=(function(){
+var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
+var NOMES=['Unidade','Fidelidade','Entrega','Crescimento','Iniciativa','Cuidado','Perdão','Esperança'];
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function lab(t){return '<div class="steplabel" style="color:var(--c2l);margin-top:6px">'+t+'</div>'}
+function coracao(){return '<svg class="c2heart" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 104C20 76 4 52 4 34C4 16 18 4 34 4C46 4 55 11 60 20C65 11 74 4 86 4C102 4 116 16 116 34C116 52 100 76 60 104Z" fill="var(--c2hf)" stroke="var(--c2hs)" stroke-width="4"/><g class="c2hole"><circle cx="60" cy="44" r="7" fill="var(--c2hs)"/><path d="M56 48h8l3 18h-14z" fill="var(--c2hs)"/></g></svg>'}
+function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=3;return '<div class="c2ri'+(on?' on':'')+(i===3?' nova':'')+'"><img src="chave-mini.png" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
+function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}vib([90,50,160]);setTimeout(function(){vib([60,40,60,40,120])},3600);
+ var c=document.createElement('canvas');c.className='chfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+ var fl=document.createElement('div');fl.className='chflash';document.body.appendChild(fl);setTimeout(function(){fl.remove()},1400);
+ var x=c.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1),P=[],F=[],t0=performance.now();
+ W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+ var PAL=[['#F3DC9A','#E8AE4C'],['#FBF9F5','#F0D58C'],['#E8AE4C','#C9973F'],['#F6E7C1','#FBF9F5'],['#F0B76A','#F3DC9A']];
+ function boom(fx,fy,big){var pal=PAL[Math.floor(Math.random()*PAL.length)],n=big?160:110,sp=big?5.2:4;
+  for(var i=0;i<n;i++){var a=Math.random()*6.283,v=(Math.random()*.6+.4)*sp*dpr*(big?1.15:1);
+   P.push({x:fx,y:fy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.006+Math.random()*.007,c:pal[i%2],r:(1.3+Math.random()*1.8)*dpr,tw:Math.random()<.3})}
+  for(var k=0;k<24;k++){var a2=Math.random()*6.283;P.push({x:fx,y:fy,vx:Math.cos(a2)*1.2*dpr,vy:Math.sin(a2)*1.2*dpr,l:1,d:.004,c:'#FBF9F5',r:1*dpr,tw:true})}}
+ function foguete(tx,ty,big){F.push({x:tx*W+(Math.random()-.5)*40*dpr,y:H+10,tx:tx*W,ty:ty*H,big:big})}
+ var plano=[[0,.5,.28,1],[120,.2,.22],[260,.8,.2],[600,.35,.14],[750,.68,.34],[1100,.12,.4],[1250,.9,.38],[1600,.5,.12,1],[1900,.28,.3],[2100,.74,.16],[2500,.45,.42],[2800,.15,.18],[3000,.85,.24],
+  [3600,.3,.2,1],[3650,.7,.22,1],[3750,.5,.12,1],[3850,.15,.35],[3900,.85,.32],[4100,.5,.32,1]],k=0;
+ (function f(now){var dt=now-t0;while(k<plano.length&&dt>=plano[k][0]){foguete(plano[k][1],plano[k][2],plano[k][3]);k++}
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  for(var i=F.length-1;i>=0;i--){var r=F[i];var vy=(r.ty-r.y)*.075-2*dpr;r.y+=vy;r.x+=(r.tx-r.x)*.06;
+   x.globalAlpha=.9;x.fillStyle='#F6E7C1';x.beginPath();x.arc(r.x,r.y,1.8*dpr,0,6.283);x.fill();
+   x.globalAlpha=.35;x.fillRect(r.x-.8*dpr,r.y,1.6*dpr,14*dpr);
+   if(r.y<=r.ty+6*dpr){boom(r.x,r.y,r.big);F.splice(i,1)}}
+  for(var i2=P.length-1;i2>=0;i2--){var p=P[i2];p.vx*=.982;p.vy=p.vy*.982+.05*dpr;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0){P.splice(i2,1);continue}
+   x.globalAlpha=Math.max(0,p.l)*(p.tw?(.4+.6*Math.random()):1);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+  x.globalAlpha=1;if(dt<9000&&(P.length||F.length||k<plano.length))requestAnimationFrame(f);else c.remove()})(t0)}
+
+function chaveSVG(){var H='M100 172C42 128 14 98 14 64C14 34 36 14 62 14C80 14 93 25 100 40C107 25 120 14 138 14C164 14 186 34 186 64C186 98 158 128 100 172Z';
+ return '<svg viewBox="0 0 200 380" role="img" aria-label="Chave dourada em pé, com o cabo em forma de coração e duas alianças dentro"><defs>'
+ +'<linearGradient id="c2gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6E22"/><stop offset=".3" stop-color="#F3DC9A"/><stop offset=".55" stop-color="#C9973F"/><stop offset=".8" stop-color="#F0D58C"/><stop offset="1" stop-color="#8A6420"/></linearGradient>'
+ +'<linearGradient id="c2gV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5418"/><stop offset=".35" stop-color="#F3DC9A"/><stop offset=".6" stop-color="#C9973F"/><stop offset="1" stop-color="#6E4A14"/></linearGradient></defs>'
+ +'<path d="M92 198h16v158a8 8 0 0 1-16 0z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2"/>'
+ +'<path d="M92 292H56v16h18v9H56v14h18v9H56v14h36z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2" stroke-linejoin="round"/>'
+ +'<rect x="84" y="168" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="88" y="179" width="24" height="7" rx="3" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="84" y="187" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/>'
+ +'<path d="'+H+'" fill="none" stroke="#6E4A14" stroke-width="17" stroke-linejoin="round"/>'
+ +'<path d="'+H+'" fill="none" stroke="url(#c2gH)" stroke-width="13" stroke-linejoin="round"/>'
+ +'<path d="'+H+'" fill="none" stroke="#FFF3D0" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>'
+ +'<image href="aliancas-entrelacadas.png" x="46" y="64" width="108" height="70" preserveAspectRatio="xMidYMid meet"/></svg>'}
+var caiu=false,ov=null,st=0,tocando=null;
+function guardar(){var u=ov&&ov.querySelector('.c2un');if(!u||caiu)return;caiu=true;u.classList.add('c2fall');setTimeout(render,RM?50:2300)}
+var TELAS=[
+ function(){if(!caiu)return '<div class="c2un">'
+   +'<div class="c2stamp"><span style="'+GOLD+'">Pilar concluído</span></div>'
+   +'<div class="c2stage"><div class="c2keyw">'+chaveSVG()+'</div>'+coracao()+'</div>'
+   +'<div class="c2name"><div class="c2card"><div class="steplabel" style="color:var(--c2l)">Chave 4 de 8</div><h3 style="font-family:Libre Baskerville,Baskerville,Georgia,serif;font-weight:700;font-size:2.4rem;line-height:1.1;margin:6px 0 0;'+GOLD+'">Crescimento</h3>'
+   +'<p style="margin:12px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t)">Cinco dias sobre comunicação. Agora você tem nas mãos uma ferramenta para quando uma conversa difícil começar.</p></div>'
+   +'<button class="c2go" type="button" onclick="CH4.guardar()">Guardar no meu coração</button></div></div>';
+  return '<div class="c2un c2done">'+lab('Pilar 4 · Comunicação')
+   +'<div class="c2stage c2small">'+coracao()+'</div>'
+   +'<div class="steplabel" style="color:var(--c2l);text-align:center">Guarde no seu coração</div>'
+   +'<p style="font-family:var(--display);font-size:1.4rem;line-height:1.35;text-align:center;margin:8px auto 0;max-width:24ch;color:var(--c2t)">Não basta dividir a mesma casa. É preciso aprender a compartilhar o coração.</p>'
+   +'<p style="text-align:center;margin:10px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t);opacity:.9">Sempre que uma conversa difícil começar, abra o coração e use a chave do Crescimento.</p>'+'<div class="steplabel" style="color:var(--c2l);text-align:center;margin-top:22px">Guardado no coração · 4 de 8</div>'+fileira()+'</div>'},
+ function(){return lab('De onde vem o nosso crescimento')
+  +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">A gente não cresce sozinho. Cresce em Cristo.</h3>'
+  +'<p style="margin:12px 0 0;line-height:1.6;color:var(--c2t)">Paulo mostrou para onde a conversa de um casal aponta:</p>'
+  +'<div class="c2q"><p style="margin:0;font-family:var(--display);font-size:1.3rem;line-height:1.4;'+GOLD+'">“Antes, seguindo a verdade em amor, cresçamos em todas as coisas naquele que é a cabeça, Cristo.”</p><p class="small" style="margin:8px 0 0;color:var(--c2t);opacity:.8">Efésios 4.15 (NVI)</p></div>'
+  +'<p style="margin:16px 0 0;line-height:1.6;color:var(--c2t)">Verdade dita com amor faz os dois crescerem na direção de Cristo.</p>'},
+ function(){return lab('Como usar a chave')
+  +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">Use esta chave quando uma conversa difícil começar.</h3>'
+  +'<div class="c2use"><img src="chave-mini.png" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">Isso nos faz crescer ou só vencer?</p></div></div>'
+  +'<p style="margin:16px 0 8px;font-weight:700;color:var(--c2t)">Por exemplo:</p><ul style="margin:0;padding-left:20px;line-height:1.7;color:var(--c2t)"><li>antes de uma palavra que pode rachar a parede</li><li>quando eu quiser cobrar em vez de pedir</li><li>quando a conversa começar a esquentar</li></ul>'
+  +'<p class="small" style="margin:14px 0 0;color:var(--c2t);opacity:.8">A chave fica guardada no coração, na Minha jornada.</p>'},
+ function(){return '<div class="c2call" role="group" aria-label="O Mentor está te chamando">'
+  +'<p class="c2cl">O Mentor está te chamando</p>'
+  +'<div class="c2ph"><span class="c2ring"></span><span class="c2ring r2"></span><img src="marco-ligacao.jpg" alt="Foto de Marco Aurélio"></div>'
+  +'<p class="c2nm">Marco Aurélio</p><p class="c2sb">Mentor · Faça Valer a Pena</p>'
+  +'<p class="c2ap">Esta é uma mensagem de voz do app, gravada para quem concluiu o Pilar 4.</p>'
+  +'<div class="c2bt"><button type="button" class="c2no" onclick="CH4.recusa()"><span>✕</span>Agora não</button><button type="button" class="c2yes" onclick="CH4.atende()"><span>✆</span>Atender</button></div></div>'},
+ function(){return '<div class="c2call c2on"><p class="c2cl">Em ligação · Marco Aurélio</p>'
+  +'<div class="c2ph"><img src="marco-ligacao.jpg" alt="Foto de Marco Aurélio"></div>'
+  +'<p class="c2nm">Uma palavra do Mentor</p>'
+  +'<audio id="c4au" src="mentor-pilar4.mp3" preload="none" onerror="CH4.semAudio()"></audio>'
+  +'<div id="c4aud" class="c2q" style="text-align:center"><p style="margin:0;color:#F3EEE5;line-height:1.55">Aqui toca a sua voz, Marco: cerca de 1 minuto sobre comunicação.</p><p class="small" style="margin:8px 0 0;color:#F3EEE5;opacity:.75">Na prévia ainda não há áudio gravado.</p></div>'
+  +'<div class="c2bt"><button type="button" class="c2no" onclick="CH4.recusa()"><span>✕</span>Encerrar</button></div></div>'}
+];
+function vibra(){if(RM)return;try{if(navigator.vibrate){navigator.vibrate([400,250,400,900,400,250,400]);tocando=setTimeout(function(){tocando=null},3000)}}catch(z){}}
+function para(){try{if(navigator.vibrate)navigator.vibrate(0)}catch(z){}if(tocando){clearTimeout(tocando);tocando=null}}
+var TEMA='preto',VIDRO=false;function tema(t,v){TEMA=t;if(v!=null)VIDRO=!!v;if(ov)render()}
+function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
+ ov.className='c2ov t-'+(call?'preto':TEMA)+(VIDRO&&!call?' c2vid':'');
+ var dots='<div class="c2dots">'+[0,1,2].map(function(k){return '<i class="'+(k<=st?'on':'')+'"></i>'}).join('')+'</div>';
+ ov.innerHTML='<div class="c2in"><button class="c2x" type="button" aria-label="Fechar">✕</button>'+(limpa||call?'<div style="height:28px"></div>':dots)+'<div>'+TELAS[st]()+'</div>'
+  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">Continuar</button></div>')+'</div>';
+ ov.querySelector('.c2x').onclick=function(){fechar();segue()};
+ var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
+function atende(){para();st=4;render();var au=document.getElementById('c4au');if(au){au.play().catch(function(){})}}
+function semAudio(){}
+function recusa(){para();fechar();segue()}
+function segue(){try{localStorage.setItem('fvp-chave4-vista','1')}catch(z){}try{if(state.track==='cas'&&state.enc===19){state.step++;renderStep();var v=document.getElementById('view');if(v)v.scrollTop=0}}catch(z){}}
+function fechar(){para();var au=document.getElementById('c4au');if(au)au.pause();if(ov){ov.remove();ov=null}}
+function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 4');document.body.appendChild(ov);render();if(!st)setTimeout(fogos,1750);if(st===3)vibra()}
+function vista(){try{return localStorage.getItem('fvp-chave4-vista')==='1'}catch(z){return false}}
+function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
+ return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 4 · Comunicação</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 4.</h3>'
+ +'<button type="button" class="c2fimb" onclick="CH4.abrir(0)" style="margin-top:22px"><img src="chave-mini.png" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave do Crescimento</span></span></button></div>'}
+function bloco(){setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},2600);
+ return '<button type="button" class="c2fimb" onclick="CH4.abrir(0)"><img src="chave-mini.png" alt="" width="46"><span><b>Pilar concluído</b><span>Chave do Crescimento · abrir</span></span></button>'}
+return {tema:tema,abrir:abrir,bloco:bloco,tela:tela,guardar:guardar,atende:atende,recusa:recusa,semAudio:semAudio,fechar:fechar}})();
 const CAS=[
  {title:'A ideia foi de Deus',noEnd:true,ask:'',duo:'',screens:[
   ()=>`${lab('Dia 1 · Antes de começar')}<div class="pausa" style="gap:12px;padding:26px 22px"><p style="animation-delay:0s;font-size:1.08rem"><span style="font-size:1rem;opacity:.85">Lá no começo, Deus olhou para Adão e disse:</span></p><p style="animation-delay:2s;font-size:1.08rem">"Não é bom que o homem esteja só."<br><span style="font-family:var(--body,inherit);font-size:.8rem;opacity:.6">Gênesis 2.18</span></p><p style="animation-delay:4s;font-size:1.08rem">E Deus fez alguém que lhe correspondesse.</p><p style="animation-delay:6s;font-size:1.08rem"><span style="font-size:1.4rem;color:#F2B142">O casamento começou no coração de Deus.</span></p></div><details class="ctx surge" style="margin-top:12px;animation-delay:7s"><summary style="font-weight:700;cursor:pointer">Saiba mais sobre este texto</summary><p style="margin-top:8px">Adão tinha a presença de Deus e um lugar extraordinário. Mesmo assim, Deus olhou para ele e disse:</p><p class="verse">"Não é bom que o homem esteja só; farei para ele alguém que o auxilie e lhe corresponda."</p><p class="small" style="margin-top:-4px">Gênesis 2.18 (NVI)</p><p>Adão vivia no Éden, um jardim onde não faltava nada: alimento, trabalho (cultivar e guardar o jardim, Gn 2.15) e a presença de Deus. Mesmo assim, Deus diz que algo não está bom. É a primeira vez, na criação, que isso aparece.</p><p>Logo depois, Deus traz os animais para Adão dar nome a cada um (Gn 2.19-20). Dar nome era conhecer de perto. No fim, o texto registra que, entre todos eles, não havia ninguém que lhe correspondesse.</p><p>Adão percebe a própria falta antes de receber a mulher. Não era falta de coisas. Era falta de alguém.</p><p>Logo depois, o texto resume o projeto em Gênesis 2.24: deixar pai e mãe, unir-se e ser uma só carne. Até ali, Adão recebe uma companheira; aqui, nasce o casamento.</p></details>`,
@@ -4035,7 +4292,7 @@ const CAS=[
 {title:'O que eu não digo',noEnd:true,ask:'',duo:'',screens:[()=>D17.abre(),()=>D17.frases(),()=>D17.verso(),()=>D17.fala(),()=>D17.passo(),()=>`${lab('Para guardar')}${pausa(['Quem cobra espera que o outro adivinhe.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Quem pede dá ao outro a chance de acertar.</span>'])}`]},
 {title:'Como eu digo o que penso',noEnd:true,ask:'',duo:'',screens:[()=>D18.abre(),()=>D18.montar(),()=>D18.verso(),()=>D18.fala(),()=>D18.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade dita para ganhar afasta.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Verdade dita para crescer aproxima.</span>'])}`]},
 {title:'Como Jesus fez: verdade e graça',noEnd:true,ask:'',duo:'',screens:[()=>D19.abre(),()=>D19.conversa(),()=>D19.passo(),()=>`${lab('Para guardar')}${pausa(['Verdade sem graça machuca.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Graça sem verdade não muda nada.</span>'])}`]},
-{title:'Como enfrentamos nossas diferenças?',noEnd:true,ask:'',duo:'',screens:[()=>`${lab('Dia 20 · Pilar 4')}<h3 class="t" style="font-size:1.5rem;margin-top:10px">Como enfrentamos nossas diferenças?</h3><p>Este dia ainda está em construção.</p>`]}
+{title:'Como enfrentamos nossas diferenças?',noEnd:true,ask:'',duo:'',screens:[()=>D20.conversa(),()=>D20.verso(),()=>D20.fala(),()=>D20.passo(),()=>`${lab('Para guardar')}${pausa(['Vocês não estão um contra o outro.','<span style="color:#E8AE4C;background:linear-gradient(100deg,#C9973F 0%,#F3DC9A 45%,#D9A84E 70%,#F0D58C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone">Estão os dois contra o problema.</span>'])}`,()=>D20.metade(),()=>D20.acordo(),()=>CH4.tela()]}
 
 ];
 
@@ -4339,12 +4596,17 @@ function run(el){el.dataset.mbr='1';if(RO)RO.observe(el);var ps=simple(el);if(!p
   if(!step()&&i===P.length-1&&P.length>1&&!el.classList.contains('mbtyping')){box.style.minHeight=mh+'px';el.classList.add('mbtyping');show(0)}});
  function step(){var t=Date.now();if(t-LAST<250)return true;if(!el.classList.contains('mbtyping'))return false;LAST=t;TOCOU=1;
   if(box.classList.contains('out'))return true;if(writing){fill();return true}if(i<P.length-1){next();return true}return false}
- el._mbstep=step;
+ el._mbstep=step;el._mball=all;
  if(DONE[key]){show(P.length-1,true)}else{el.classList.add('mbtyping');show(0)}
  draw(el)}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest||t.closest('button,a,input,textarea,select,label,summary,details,.mb,#topbar,#tabs,[contenteditable]'))return;
  var b=[].slice.call(document.querySelectorAll('.mb.mbtyping')).filter(function(x){if(!x.offsetParent||!x._mbstep)return false;var r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
  if(b.length)b[0]._mbstep()});
+/* 16/12 (Marco): Continuar com a fala pela metade -> o 1º toque mostra a fala inteira; o 2º segue */
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest||!t.closest('#next'))return;
+ var b=[].slice.call(document.querySelectorAll('.mb.mbtyping')).filter(function(x){return x.offsetParent&&x._mball});
+ if(!b.length)return;e.preventDefault();e.stopImmediatePropagation();b.forEach(function(x){x._mball()});
+ var r=b[0].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)b[0].scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},true);
 function scan(){[].forEach.call(document.querySelectorAll('.mb'),function(el){if(el.dataset.mbr||!vis(el))return;run(el)})}
 var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;scan()},40)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 setTimeout(scan,250)})();
@@ -4392,10 +4654,7 @@ function bind(t){
 function scan(){[].forEach.call(document.querySelectorAll('textarea'),function(t){if(t.offsetParent!==null||t.closest('details'))bind(t)})}
 document.addEventListener('visibilitychange',function(){if(document.hidden)stopAll()});
 var q=0;new MutationObserver(function(m){if(cur&&!document.body.contains(cur.t))stopAll();if(q)return;q=setTimeout(function(){q=0;scan()},60)}).observe(document.documentElement,{childList:true,subtree:true});
-setTimeout(scan,300)})();</script><script>(function(){document.addEventListener('click',function(e){try{if(typeof state==='undefined'||!(state.enc>=15))return}catch(z){return}
-var t=e.target;if(!t||!t.closest||t.closest('button,a,input,textarea,select,label,summary,details,.mb,#topbar,#tabs'))return;
-var b=[].slice.call(document.querySelectorAll('.mb.mbtyping')).filter(function(x){if(!x.offsetParent)return false;var r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
-if(b.length)b[0].click()})})();</script><script>(function(){markDone=function(){};function abre(d){var m=document.getElementById('pvt');if(m)m.remove();state.track='cas';state.enc=d-1;state.step=0;state.ans={};state.day=d;go('encounter')}
+setTimeout(scan,300)})();</script><script>(function(){markDone=function(){};function abre(d){var m=document.getElementById('pvt');if(m)m.remove();state.track='cas';state.enc=d-1;state.step=0;state.ans={};state.day=d;go('encounter')}
 var m=document.createElement('div');m.id='pvt';m.style.cssText='position:fixed;inset:0;z-index:3000;background:var(--paper,#FAF0E2);display:flex;flex-direction:column;justify-content:center;padding:28px 24px;font-family:var(--body);overflow:auto';
 m.innerHTML='<div class="steplabel" style="color:var(--soft)">Prévia · Fala do Mentor</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:10px">A fala agora espera o seu toque.</h3><p style="line-height:1.55">Cada parte aparece e fica parada. Toque em qualquer lugar da tela para seguir. Escolha um dia:</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px"><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="1">1</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="2">2</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="3">3</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="4">4</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="5">5</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="6">6</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="7">7</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="8">8</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="9">9</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="10">10</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="11">11</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="12">12</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="13">13</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="14">14</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="15">15</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="16">16</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="17">17</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="18">18</button><button class="btn ghost" style="margin:0;padding:10px 0;min-width:0" data-d="19">19</button></div>';
 function ini(){var h=location.hash.match(/^#d(\d+)$/);if(h){abre(+h[1]);return}document.body.appendChild(m);[].forEach.call(m.querySelectorAll('[data-d]'),function(b){b.onclick=function(){abre(+b.dataset.d)}})}
