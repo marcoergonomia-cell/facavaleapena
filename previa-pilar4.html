@@ -3601,14 +3601,14 @@ function destaque(t){return '<div class="card fl" style="margin-top:14px;border-
 var F=[
 {lb:'A indireta',fr:'“Que bom que você lembrou de mim…”',o:[
  ['Senti sua falta.','“Senti sua falta hoje. Você pode me mandar uma mensagem no meio do dia?”'],
- ['Me senti esquecid{o}.','“Preciso saber que você lembra de mim. Você pode me avisar quando for se atrasar?”'],
+ ['Me senti esquecid{o}.','“Quando você se atrasa e não me avisa, sinto que não fui considerad{o}. Você pode me avisar quando perceber que vai chegar mais tarde?”'],
  ['Queria ter recebido mais atenção.','“Preciso de um pouco da sua atenção. Você pode me contar como foi o seu dia?”'],
  ['Não sei explicar o que senti.','“Tô sentindo uma coisa que ainda não sei explicar. Você pode conversar comigo mais tarde?”']]},
 {lb:'A cobrança',fr:'“Sempre sou eu que faço tudo.”',o:[
  ['Estou cansad{o}.','“Estou cansad{o} e preciso de ajuda. Você pode lavar a louça hoje?”'],
- ['Queria dividir melhor as tarefas.','“Preciso que a gente divida melhor as tarefas. Você pode sentar comigo hoje para combinar?”'],
+ ['Queria dividir melhor as tarefas.','“Eu preciso de mais parceria nas tarefas de casa. Você pode assumir comigo a organização da cozinha durante a semana?”'],
  ['Queria que você reconhecesse o que eu faço.','“Preciso saber que você vê o que eu faço. Você pode me dizer quando perceber?”'],
- ['Nunca pensei nisso.',null]]},
+ ['Preciso sentir que não estou sozinh{o} nessa responsabilidade.','“Preciso sentir que não estou sozinh{o} nisso. Você pode assumir uma dessas tarefas comigo esta semana?”']]},
 {lb:'O silêncio',fr:'“Nada. Tô bem.”',o:[
  ['Fiquei chatead{o} com uma coisa.','“Fiquei chatead{o} com uma coisa. Você pode conversar comigo hoje à noite?”'],
  ['Não sei como começar a falar.','“Tenho uma coisa para falar e não sei como começar. Você pode me ouvir com calma?”'],
@@ -3659,7 +3659,7 @@ function resp(k,j){var h,bt=k<2?'Próxima frase':k===2?'Última pergunta':'Conti
 function frases(){S=ld();if(S.done){S={c:[null,null,null],m:null,i:0,done:false};sv()}
  return '<div class="dyn">'+lab('O que está no fundo')
  +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">O que está no fundo?</h3>'
- +'<div id="d17i"'+(S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Três frases que quase todo casal já ouviu. Escolha o que costuma estar no fundo de cada uma. Não existe resposta certa.</p></div>'
+ +'<div id="d17i"'+(S.i>0?' hidden':'')+'><p style="font-size:1.02rem;line-height:1.5;margin:4px 0 4px">Três frases que quase todo casal já ouviu. Uma mesma frase pode esconder sentimentos e necessidades diferentes. Escolha a opção que mais se aproxima do que você costuma sentir. Não existe resposta certa.</p></div>'
  +'<div id="d17b">'+qHTML()+'</div><i data-r="d17" hidden></i></div>'}
 function pick(b){var k=S.i,j=+b.dataset.j;b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel');
  if(k===3)S.m=j;else S.c[k]=j;sv();
@@ -3680,7 +3680,8 @@ function verso(){return lab('Palavra de hoje')
 function fala(){return lab('Uma palavra do Mentor')
  +mentorP(['Salomão compara o coração a águas profundas. Tem muita coisa dentro de nós que nem sempre conseguimos dizer. E, no casamento, o que não é comunicado acaba sendo interpretado. Nem sempre o outro interpreta certo.',
   'Bartimeu era um cego que pedia esmola na saída de Jericó. Quando soube que Jesus passava, gritou: “Tem misericórdia de mim!”. Jesus parou e perguntou: “O que você quer que eu lhe faça?” (Mc 10.51). Ele sabia a resposta, mas a necessidade precisou ser dita. E Bartimeu disse uma coisa só: “Mestre, eu quero ver”.',
-  'O seu cônjuge não tem a obrigação de adivinhar o que você ainda não conseguiu dizer. Percebe?'])
+  'O seu cônjuge não tem a obrigação de adivinhar o que você ainda não conseguiu dizer. Percebe?',
+  'Isso não significa que você precise falar tudo imediatamente, nem que toda conversa será fácil. Significa reconhecer o que acontece dentro de você e encontrar uma maneira respeitosa de dizer.'])
  +'<div class="card" style="margin-top:14px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:14px 16px"><div class="steplabel" style="color:#A9573F">A ferramenta de hoje</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.3rem;line-height:1.35;color:#A9573F">Eu preciso de… Você pode…?</p><p style="margin:8px 0 0;line-height:1.45">Um pedido claro não é uma cobrança disfarçada.</p></div>'}
 
 /* ---------- tela 5: passo ---------- */
