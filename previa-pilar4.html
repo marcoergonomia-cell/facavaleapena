@@ -3720,10 +3720,11 @@ function cit(q,au){return '<div class="card fl cit" style="margin-top:12px;borde
 /* passos: [rótulo, pergunta, opções [texto, +1 abre | 0 | -1 fecha, fala do Mentor]] ; o passo 0 é o assunto */
 var A=['o celular na hora de dormir','uma promessa que não foi cumprida','as tarefas da casa','esse assunto'];
 var P=[
-{lb:'O assunto',q:'Pense em algo que você precisa conversar com {cj}. Qual assunto está mais perto da sua realidade?',o:[
- ['O celular na hora de dormir.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
- ['Uma promessa que não foi cumprida.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
- ['As tarefas da casa.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
+{lb:'O assunto',q:'Pense em uma conversa que você vem adiando ou que gostaria de ter com {cj}. Sobre o que você precisa conversar?',o:[
+ ['Algo que me incomodou e ainda não consegui falar.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
+ ['Uma necessidade minha que não está sendo atendida.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
+ ['Uma situação que precisamos resolver juntos.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
+ ['Algo importante que gostaria de alinhar com {cj}.',0,'Bom. Vamos montar essa conversa em três escolhas.'],
  ['Outro assunto.',0,'Bom. Pense nele enquanto monta a conversa em três escolhas.']]},
 {lb:'Como',q:'Como você costuma começar essa conversa?',o:[
  ['Com ironia: “Nossa, que surpresa…”','-1','A ironia faz o outro se defender antes de ouvir. A conversa começa fechada.'],
@@ -3741,9 +3742,10 @@ var P=[
  ['Para a gente resolver e crescer junto.','1','Esse é o melhor motivo. Quando o outro percebe que você quer o bem dos dois, ele baixa a guarda.'],
  ['Não sei bem por quê.','0','Tudo bem. Antes da próxima conversa, pergunte a si: eu quero ganhar ou quero que a gente cresça?']]}];
 /* passo para a primeira dimensão que fechou ou ficou neutra */
-var EX=['“Eu sinto falta de estar mais presente com você no fim do dia. Gostaria que tivéssemos um tempo juntos sem o celular.”',
- '“Eu fico chatead{o} quando uma promessa não é cumprida, porque isso afeta a minha confiança. Gostaria que conversássemos sobre isso.”',
- '“Eu me sinto sobrecarregad{o} quando as tarefas ficam concentradas em mim. Gostaria que pudéssemos dividir melhor as responsabilidades.”',
+var EX=['“Eu fiquei chatead{o} com uma coisa que aconteceu e ainda não consegui falar. Gostaria que pudéssemos conversar sobre isso com calma.”',
+ '“Eu sinto falta de ____. Gostaria que pudéssemos conversar sobre como cuidar disso juntos.”',
+ '“Eu fico preocupad{o} com ____ e não quero resolver isso sozinh{o}. Gostaria que a gente pensasse nisso junto.”',
+ '“Eu me sinto insegur{o} quando a gente não combina ____ antes. Gostaria que pudéssemos alinhar isso.”',
  '“Eu me sinto ____ quando ____. Gostaria que pudéssemos conversar sobre isso.”'];
 var PS=[null,
  'Hoje, quando falar sobre {a}, comece por você, sem ironia e sem subir a voz: “Eu fico chatead{o} quando…”.',
@@ -3807,11 +3809,11 @@ function fala(){return lab('Uma palavra do Mentor')
  +cit('Procure primeiro compreender, depois ser compreendido.','Stephen R. Covey, <i>Os 7 Hábitos das Pessoas Altamente Eficazes</i> (Hábito 5)')}
 
 /* ---------- tela 5: a conversa montada + passo ---------- */
-function passo(){S=ld();var n=sc(),k,f=-1,cel=false,h,as=S.c[0]==null?3:S.c[0];
+function passo(){S=ld();var n=sc(),k,f=-1,cel=false,h,as=S.c[0]==null?4:S.c[0];
  for(k=1;k<4;k++)if(v(k)!==1){f=k;break}
  if(f<0){cel=true;h='Uma conversa que abre a porta.'}
  else h=n>0?'Uma conversa quase aberta.':n===0?'Uma conversa a meio caminho.':'Uma conversa que começa fechada.';
- var ex=T(EX[as]),dica=(f===2||f===3)?T(PS[f]).replace('{a}',as<3?A[as]:'esse assunto'):'';
+ var ex=T(EX[as]),dica=(f===2||f===3)?T(PS[f]).replace('{a}','isso'):'';
  s('fvp-d18passo-txt','Hoje, comece pelo que você sente, sem ironia e sem acusação: '+ex);
  /* retrato: a resposta escolhida em cada escolha, sem rótulo */
  var lin=[1,2,3].map(function(k){var j=S.c[k];return '<div style="padding:8px 0;border-top:1px solid var(--line)"><span class="small" style="margin:0;display:block">'+e(P[k].lb)+'</span><b style="font-size:.98rem;line-height:1.35">'+(j==null?'Sem resposta':e(T(P[k].o[j][0])))+'</b></div>'}).join('');
@@ -3820,7 +3822,7 @@ function passo(){S=ld();var n=sc(),k,f=-1,cel=false,h,as=S.c[0]==null?3:S.c[0];
  +'<h3 class="t" style="font-size:1.45rem;line-height:1.28;margin-top:8px">'+h+'</h3>'+cena()
  +'<div style="margin-top:8px">'+lin+'</div>'
  +(cel?'<div class="card fl" style="margin-top:12px"><p class="verse" style="margin:0">“Dar resposta apropriada é motivo de alegria; e como é bom um conselho na hora certa!”</p><p class="small" style="margin:4px 0 0">Provérbios 15.23 (NVI)</p></div>':'<p class="small" style="margin:8px 0 0">Não é uma nota. É um retrato de como você costuma começar as suas conversas.</p>')
- +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.05rem;line-height:1.5">Quando for conversar sobre '+e(as<3?A[as]:'o assunto que você escolheu')+', comece pelo que você sente, sem ironia e sem acusação. Experimente:</p><p style="margin:8px 0 0;font-size:1.1rem;line-height:1.5;font-weight:600">'+e(ex)+'</p>'+(dica?'<p style="margin:10px 0 0;font-size:.98rem;line-height:1.45;opacity:.9">'+e(dica)+'</p>':'')+'</div></div>'}
+ +'<div class="card" style="background:#1F4E4A;color:#FBF9F5;border-color:#1F4E4A;margin-top:14px"><div class="steplabel" style="color:inherit;opacity:.85">Para hoje</div><p style="margin:6px 0 0;font-size:1.05rem;line-height:1.5">Quando for ter essa conversa, comece pelo que você sente, sem ironia e sem acusação. Experimente:</p><p style="margin:8px 0 0;font-size:1.1rem;line-height:1.5;font-weight:600">'+e(ex)+'</p>'+(dica?'<p style="margin:10px 0 0;font-size:.98rem;line-height:1.45;opacity:.9">'+e(dica)+'</p>':'')+'</div></div>'}
 return {abre:abre,montar:montar,pick:pick,nx:nx,verso:verso,fala:fala,passo:passo}})();
 
 const CAS=[
