@@ -1,0 +1,5 @@
+/* Barra de cima no celular, copiada da prévia aprovada (versão 1797808950-2ed0, 20/12 20h23).
+   20/12: no celular, a marca não encosta no PT e o Ajuda não fica cortado.
+   Atenção: vale para o app inteiro (todas as telas com #topbar), não só para o Pilar 5. Conferir nas outras telas antes de publicar.
+   Fica de fora a regra body{padding-top:50px} da prévia: ela só abre espaço para a pílula "Prévia · Dia", que não vai para o app. */
+@media (max-width:440px){#topbar{padding:4px 10px 10px!important;gap:6px}#topbar .tbl{min-width:0;flex:1 1 auto;overflow:hidden;display:flex;align-items:center;gap:4px}#topbar .brandbtn{font-size:.9rem!important;min-width:0;overflow:hidden;text-overflow:ellipsis}#topbar>span:last-child{flex:none;gap:4px!important}#topbar .langbtn,#topbar .helpbtn{padding:5px 8px!important;font-size:.8rem!important}}
