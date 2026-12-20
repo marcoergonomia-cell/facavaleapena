@@ -20,5 +20,4 @@ A prévia aprovada pelo Marco: artifact "Prévia · Dias 21 a 25 · Pilar 5", **
 ## Pendências
 - Faltam 2 imagens novas: Dia 24 cena 1 (versão dela) e Dia 25 cena 4 (versão dele). Na prévia elas usam a imagem antiga e o layout antigo; podem ir assim até o Marco mandar as novas.
 - Dia 25 cena 1 (versão dele): o balão da 2ª fala encosta um pouco no rosto dele (casal muito junto na imagem).
-- Ordem dos pilares: o site está até o Dia 15. O Pilar 4 (Dias 16 a 20) ainda está só em `previa-pilar4.html`. Combinar com o Marco se o Pilar 5 entra antes do 4 ou junto.
 - Fechamento do Pilar 5 (chave Iniciativa, áudio do Mentor): conferir se a prévia ou o build já têm; este pacote não trata disso.
