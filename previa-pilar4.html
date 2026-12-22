@@ -3710,6 +3710,7 @@ return {abre:abre,frases:frases,pick:pick,nx:nx,verso:verso,fala:fala,passo:pass
    Dinâmica "Montar a conversa": assunto → como → quando → por quê; o cônjuge (silhueta verde do D1) se aproxima e vira de frente, ou se afasta e vira de costas.
    Respostas só no celular: fvp-d18 (JSON {c:[...],i,done}), fvp-d18passo-txt. */
 var D18=(function(){
+var IMG={ele:'d18-ele.png',ela:'d18-ela.png'};
 function e(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pp(){try{return localStorage.getItem('fvp-papel')||''}catch(z){return ''}}
 function cjn(){var p=pp();return p==='esposa'?'seu marido':p==='marido'?'sua esposa':'seu cônjuge'}
@@ -3765,10 +3766,10 @@ function sc(){var n=0;for(var k=1;k<4;k++)n+=(v(k)||0);return n}
 /* ---------- cena: eu (esquerda, de frente) e o cônjuge (perto e de frente, ou longe e de costas) ---------- */
 function cena(){var eu=pp()==='esposa'?'ela':'ele',ou=eu==='ele'?'ela':'ele',n=sc(),costas=n<0,dx=Math.max(0,Math.min(150,70-n*28)),x2=190+dx;
  var w1=eu==='ele'?42:60,w2=ou==='ele'?42:60,h=140;
- var f2=costas?'<image href="d18-'+ou+'.png" x="'+(x2-w2/2*0.875)+'" y="22" width="'+(w2*0.875)+'" height="'+h+'"/>':'<g transform="translate('+(2*x2)+',0) scale(-1,1)"><image href="d18-'+ou+'.png" x="'+(x2-w2/2*0.875)+'" y="22" width="'+(w2*0.875)+'" height="'+h+'"/></g>';
+ var f2=costas?'<image href="'+IMG[ou]+'" x="'+(x2-w2/2*0.875)+'" y="22" width="'+(w2*0.875)+'" height="'+h+'"/>':'<g transform="translate('+(2*x2)+',0) scale(-1,1)"><image href="'+IMG[ou]+'" x="'+(x2-w2/2*0.875)+'" y="22" width="'+(w2*0.875)+'" height="'+h+'"/></g>';
  return '<div class="dysc d18sc'+(n>=3?' d18sol':'')+'"><svg viewBox="0 0 400 180" role="img" aria-label="'+(costas?'O outro se afastou e virou de costas':n>0?'O outro se aproximou, de frente':'Os dois estão a uma certa distância, de frente')+'">'
  +'<rect x="40" y="162" width="320" height="4" rx="2" fill="#CDBBA3"/>'
- +'<image href="d18-'+eu+'.png" x="'+(130-w1/2*0.875)+'" y="22" width="'+(w1*0.875)+'" height="'+h+'"/>'
+ +'<image href="'+IMG[eu]+'" x="'+(130-w1/2*0.875)+'" y="22" width="'+(w1*0.875)+'" height="'+h+'"/>'
  +'<g class="d18o" style="transform:translateX(0)">'+f2+'</g></svg></div>'}
 
 /* ---------- tela 1 ---------- */
