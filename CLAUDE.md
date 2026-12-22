@@ -1,6 +1,6 @@
 # Faça Valer a Pena · Guia de como trabalhamos
 
-> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 14/12/2026.
+> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 22/12/2026.
 
 ## 1. O que é o app
 - Jornada **"40 dias de jornada a dois"** (subtítulo "Comece por você."), para casais: **mentoria cristã com princípios bíblicos**. Não é psicologia, terapia nem terapia de casal.
@@ -60,11 +60,12 @@ Fundamento: "8 dimensões do amor de Jesus pela sua noiva". Ao fim de cada pilar
 Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parceria").
 
 ## 7. O que já existe (não repetir)
-- **No ar: Dias 1-10** (Pilares 1 e 2 completos).
+- **No ar: Dias 1-20** (Pilares 1 a 4 completos).
   - D1 Andar juntos (unidade) · D2 Deixar (4 caixas: o que eu trago) · D3 Unir (o que construímos) · D4 Caná "Quando Jesus está em casa" · D5 Uma só carne / videira.
   - D6 Mais que um contrato (contrato de papel, gesto da aliança, balança) · D7 Assumir (Gn 3.12-13; "A culpa procura um culpado") · D8 Fidelidade nas pequenas coisas (Lc 16.10; cofre da confiança; Agostinho) · D9 O jeito de Jesus (Ouvir Mc 4.10,34 · Paciência Jo 18.10-11 · Acolher Jo 21.9-13 · Dialogar Lc 10.38-42; Policarpo) · D10 A aliança permanece (Rute 1.16-17; Jo 14.18 na chave).
 - Citações já usadas: Agostinho, Billy Graham, Keller, Piper, Policarpo, C. S. Lewis. Frase do D6: "Não é o amor de vocês que sustenta o casamento. É a aliança de vocês que o mantém de pé." Não repetir.
-- **Pilar 3 (D11-15): em definição com o Marco.** A "mesa das contas" (decisões financeiras, Am 3.3) já está reservada para este pilar.
+- **Pilar 3 (D11-15, chave Entrega):** D11 Onde está o nosso tesouro? (Mt 6.21, Marta e Maria) · D12 O que vem antes (Dt 24.5, "Na hora H") · D13 Decidir e dividir juntos (mesa das contas, Am 3.3) · D14 O amor toma a iniciativa (Mc 10.45) · D15 Abrir mão juntos (Rm 16.3-4).
+- **Pilar 4 (D16-20, chave Crescimento, Ef 4.15):** D16 O que sai da minha boca? (Ef 4.29, parede tijolo/rachadura) · D17 O que eu não digo (Pv 20.5, Bartimeu, pedido x cobrança) · D18 Como eu digo o que penso (Ef 4.15, Covey Hábito 5) · D19 Como Jesus fez: verdade e graça (samaritana Jo 4, 3 movimentos) · D20 Como enfrentamos nossas diferenças? (conversa de celular, frase de pausa, Ef 4.26, Pv 15.1). Fecho do pilar: "Não basta dividir a mesma casa. É preciso aprender a compartilhar o coração." Guardado para a virada dos últimos 20 dias: "Metade da jornada" (Ne 4.6) e o Acordo de conversa do casal.
 - **Pilar 5 (D21-25) = linguagens do amor, TODAS ali e só ali** (decisão do Marco): D21 teste + Palavras de afirmação · D22 Tempo de qualidade · D23 Atos de serviço · D24 Presentes · D25 Toque físico. Jesus dentro de cada dia. Pode citar Gary Chapman como referência; não usar o nome do livro como título. Não espalhar linguagens em outros pilares.
 - Alertas: Pilar 7 "reconhecer o erro" deve virar **pedir perdão** (não repetir o D7) · D34 usa só Jo 21.15-17 (a fogueira já está no D9) · Ef 4.29 é do Pilar 4 · toque no P5 = carinho do dia a dia (sexualidade = P6) · Emaús (Lc 24) guardado para o Pilar 8 · lava-pés só no fim (Pilar 8).
 
