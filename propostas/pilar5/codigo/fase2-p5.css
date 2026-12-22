@@ -1,0 +1,42 @@
+/* Pilar 5 · Fase 2 (a partir do Dia 21): fundo verde-escuro da tela, casa da abertura (.f2casa), selo da fase (.f2fase), barra (.f2bar) e cartas das 5 linguagens (.p5c).
+   Copiado do <style> da prévia aprovada (versão 1797883855-867f), sem mudança. */
+#screen.fase2{background:radial-gradient(110% 45% at 50% -8%,#24504A 0%,rgba(36,80,74,0) 70%),linear-gradient(180deg,#132C28 0%,#0D1F1C 100%)!important;color:#F6EEDF;transition:background .8s}
+#screen.fase2 #view>.steplabel,#screen.fase2 #view .steplabel{color:#E8AE4C!important}
+#screen.fase2 #view>h3.t,#screen.fase2 #view>h3{color:#FAF0E2!important}
+#screen.fase2 #view>p,#screen.fase2 #view>p b,#screen.fase2 #view>.small,#screen.fase2 #view>p.small{color:#EFE6D6!important}
+#screen.fase2 #view .card,#screen.fase2 #view .opt,#screen.fase2 #view details.ctx{background:#FAF0E2!important;color:#1E2E2A!important;border-color:rgba(232,174,76,.45)!important;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#screen.fase2 #view .card p,#screen.fase2 #view .opt,#screen.fase2 #view details.ctx p,#screen.fase2 #view details.ctx summary{color:#1E2E2A}
+#screen.fase2 #view .card .steplabel{color:#A9573F!important}
+#screen.fase2 #view .opt[aria-pressed="true"]{background:#F3E2CB!important;border-color:#1F4E4A!important;box-shadow:0 0 0 2px #1F4E4A inset}
+#screen.fase2 #view .verse{color:#F6EEDF!important;border-left-color:#E8AE4C!important}
+#screen.fase2 #view .btn{background:#1F4E4A!important;color:#FAF0E2!important;border:1px solid rgba(250,240,226,.35)!important}
+#screen.fase2 #view .btn.ghost{background:transparent!important;color:#FAF0E2!important;border:1px solid rgba(250,240,226,.45)!important}
+#screen.fase2 .mb>svg.mbo{fill:#FAF0E2}
+#screen.fase2 #view .mbfonte{color:#C9D3CB!important}
+#screen.fase2 #topbar .brand,#screen.fase2 #topbar .brand *{color:#F6EEDF!important}
+#screen.fase2 #tabs{background:#0D1F1C!important;border-top-color:rgba(255,255,255,.08)!important}
+#screen.fase2 #tabs button{color:#AEB9B1!important}#screen.fase2 #tabs button[aria-current="true"]{color:#F6EEDF!important}
+.f2casa{position:relative;width:100%;aspect-ratio:900/720;margin:4px 0 0}
+.f2casa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.f2casa .on{opacity:0;transition:opacity 1.6s ease;filter:drop-shadow(0 0 18px rgba(255,190,100,.35))}
+.f2casa.lit .on{opacity:1}
+.f2fase{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(232,174,76,.6);color:#E8AE4C;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.f2bar{height:8px;border-radius:99px;background:rgba(250,240,226,.15);overflow:hidden;margin:8px 0 4px}.f2bar b{display:block;height:100%;width:52.5%;background:linear-gradient(90deg,#1F4E4A,#3E7F77);border-radius:99px}
+@media (prefers-reduced-motion:reduce){.f2casa .on{transition:none}}
+
+/* cartas das 5 linguagens (Pilar 5) */
+.p5c{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.p5c .cd{width:56px;height:78px;position:relative;opacity:0;animation:p5in .45s ease forwards}
+.p5c .cd .fc{position:absolute;inset:0;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .01s linear .4s}
+.p5c .cd .fr{background:#FAF0E2;border:2px solid #E8AE4C;color:#E8AE4C;font-family:var(--display);font-size:1.6rem;font-weight:700}
+.p5c .cd .vs{background:#1F4E4A;border:2px solid #E8AE4C;color:#FAF0E2;font-size:.6rem;line-height:1.15;font-weight:700;padding:4px;opacity:0}
+.p5c .cd.open .fr{opacity:0}.p5c .cd.open .vs{opacity:1}
+.p5c .cd.vira.open{animation:p5flip .8s ease forwards}
+.p5c .cd.open:not(.vira){opacity:1;animation:none}
+.p5c .cd.open:not(.vira) .fc{transition:none}
+.p5c .cd.hoje .fr{animation:p5glow 1.8s ease-in-out infinite}
+@keyframes p5in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes p5flip{0%{opacity:1;transform:scaleX(1)}50%{opacity:1;transform:scaleX(0)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes p5glow{0%,100%{box-shadow:0 0 0 0 rgba(232,174,76,0)}50%{box-shadow:0 0 18px 4px rgba(232,174,76,.55)}}
+@media (prefers-reduced-motion:reduce){.p5c .cd{animation:none!important;opacity:1}.p5c .cd .fc{transition:none}.p5c .cd.hoje .fr{animation:none}}
+#screen.fase2 #view .card.mb.mb, #screen.fase2 .view .card.mb.mb{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
