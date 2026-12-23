@@ -808,9 +808,9 @@ const WHY = {
   mentor:{n:'Extra · Sobre o Mentor',h:'Uma tela à parte, para quem tiver curiosidade',p:'Algumas pessoas querem saber quem está por trás do app antes de confiar.',c:'Foto, uma frase, a história do Marquinho em poucas linhas, o livro e por que o app existe. Acesso discreto em Boas-vindas e no Assistente. Traz o espaço para pedir um horário com o Mentor pelo WhatsApp.',i:'Fica fora dos estudos. O livro não entra na caminhada. Nada de títulos técnicos.',j:'Dá rosto e confiança, sem desviar o foco da pessoa.'},
   support:{n:'5 · Apoio humano',h:'Gente de verdade por perto',p:'IA não substitui pessoas nem atendimento de saúde.',c:'Urgência (192 / UPA), apoio emocional (CVV 188), seu líder ou grupo e onde buscar psicólogo.',i:'O botão "Ajuda" vermelho fica no topo de todas as telas.',j:'A jornada é com Deus e com comunidade, nunca sozinha.'}
 };
-WHY.etapa2=WHY.etapa;WHY.etapa3=WHY.etapa;WHY.etapa4=WHY.etapa;WHY.etapa5=WHY.etapa;WHY.dia21=WHY.etapa;WHY.etapa6=WHY.etapa;WHY.dia26=WHY.etapa;WHY.etapa7=WHY.etapa;WHY.dia31=WHY.etapa;
+WHY.etapa2=WHY.etapa;WHY.etapa3=WHY.etapa;WHY.etapa4=WHY.etapa;WHY.etapa5=WHY.etapa;WHY.dia21=WHY.etapa;WHY.etapa6=WHY.etapa;WHY.dia26=WHY.etapa;WHY.etapa7=WHY.etapa;WHY.dia31=WHY.etapa;WHY.etapa8=WHY.etapa;WHY.dia36=WHY.etapa;
 const ORDER=['welcome','season','checkin','chat','journey','support','mentor'];
-const LABEL={welcome:'Boas-vindas',season:'Estação',seasonmsg:'Mensagem da estação',checkin:'Hoje',chat:'Dúvidas',journey:'Minha jornada',etapa:'Etapa',etapa2:'Etapa',etapa3:'Etapa',etapa4:'Etapa',etapa5:'Etapa',dia21:'Dia',etapa6:'Etapa',dia26:'Dia',etapa7:'Etapa',dia31:'Dia',encounter:'Etapa 1 · Dia 1',day:'Dias 2 a 5',support:'Apoio humano',mentor:'Sobre o Mentor'};
+const LABEL={welcome:'Boas-vindas',season:'Estação',seasonmsg:'Mensagem da estação',checkin:'Hoje',chat:'Dúvidas',journey:'Minha jornada',etapa:'Etapa',etapa2:'Etapa',etapa3:'Etapa',etapa4:'Etapa',etapa5:'Etapa',dia21:'Dia',etapa6:'Etapa',dia26:'Dia',etapa7:'Etapa',dia31:'Dia',etapa8:'Etapa',dia36:'Dia',encounter:'Etapa 1 · Dia 1',day:'Dias 2 a 5',support:'Apoio humano',mentor:'Sobre o Mentor'};
 
 function renderWhy(k){
   const w=WHY[k];
@@ -862,8 +862,8 @@ function go(k){
   slot.innerHTML='';
   const full = k==='welcome'||k==='season'||k==='seasonmsg'||k==='portal';
   tabs.hidden = full; $('#topbar').style.visibility = full?'hidden':'visible';
-  [...tabs.children].forEach(b=>b.setAttribute('aria-current', b.dataset.go===k || ((k==='encounter'||k==='day'||k==='etapa'||k==='etapa2'||k==='etapa3'||k==='etapa4'||k==='etapa5'||k==='etapa6'||k==='etapa7'||k==='dia21'||k==='dia26'||k==='dia31'||k==='parte'||k==='favs'||k==='copia'||k==='diario'||k==='sabia'||k==='mapa')&&b.dataset.go==='journey')));
-  {const tab=[...tabs.children].some(b=>b.dataset.go===k);if(CURV&&CURV!==k)PREVV=CURV;CURV=k;const bt=document.getElementById('backTop');if(bt){bt.hidden=full||tab;bt.onclick=()=>go(['encounter','day','parte','etapa','etapa2','etapa3','etapa4','etapa5','etapa6','etapa7','dia21','dia26','dia31'].includes(k)||!PREVV||PREVV===k||['welcome','start'].includes(PREVV)?'journey':PREVV)}}
+  [...tabs.children].forEach(b=>b.setAttribute('aria-current', b.dataset.go===k || ((k==='encounter'||k==='day'||k==='etapa'||k==='etapa2'||k==='etapa3'||k==='etapa4'||k==='etapa5'||k==='etapa6'||k==='etapa7'||k==='etapa8'||k==='dia21'||k==='dia26'||k==='dia31'||k==='dia36'||k==='parte'||k==='favs'||k==='copia'||k==='diario'||k==='sabia'||k==='mapa')&&b.dataset.go==='journey')));
+  {const tab=[...tabs.children].some(b=>b.dataset.go===k);if(CURV&&CURV!==k)PREVV=CURV;CURV=k;const bt=document.getElementById('backTop');if(bt){bt.hidden=full||tab;bt.onclick=()=>go(['encounter','day','parte','etapa','etapa2','etapa3','etapa4','etapa5','etapa6','etapa7','etapa8','dia21','dia26','dia31','dia36'].includes(k)||!PREVV||PREVV===k||['welcome','start'].includes(PREVV)?'journey':PREVV)}}
   renderWhy(k);
   R[k]();
   view.scrollTop=0;
@@ -1571,7 +1571,7 @@ function P5X(a){var i=+a,d=DX(P5.d),s=d.S[i],c=CJ(),nx=vem(i+1),pv=i?vem(i-1):'j
   +'<div class="card" style="margin-top:12px">'+['Quando perceber que '+c.n+' está precisando de algo, não espere o pedido.','Ame primeiro no jeito '+c.de+', mesmo que não seja o seu.','Se não souber o que fazer, pergunte: “O que faria você se sentir amad'+(c.o==='a'||(c.o!=='o'&&c.euG==='ele')?'a':'o')+' hoje?”'].map(function(p,j){return '<p style="margin:'+(j?'12px':'0')+' 0 0;line-height:1.5;color:#1A1A1A!important">'+(j+1)+'. '+p+'</p>'}).join('')+'</div>'
   +bt('Continuar',nx)+vt(pv));
  if(tp==='ch')return tela('<div style="background:linear-gradient(160deg,#2F6A63,#1F4E4A);border:1px solid rgba(232,174,76,.75);box-shadow:0 0 14px rgba(232,174,76,.18);border-radius:20px;padding:40px 22px;margin-top:16px;text-align:center"><p style="margin:0;font-family:var(--display);font-size:1.4rem;line-height:1.35;color:#F6EEDF">Amar é aprender a falar uma linguagem que talvez não seja a sua,</p><p style="margin:10px 0 0;font-family:var(--display);font-size:1.4rem;line-height:1.35;color:#E8AE4C">mas que faz toda a diferença para quem está ao seu lado.</p></div>'
-  +'<div class="card" style="margin-top:16px;text-align:center"><p class="steplabel" style="margin:0">Chave do Pilar 5</p><p style="margin:6px 0 0;font-size:2rem" aria-hidden="true">🔑</p><p style="margin:2px 0 0;font-family:var(--display);font-size:1.5rem;color:#1F4E4A!important">Iniciativa</p>'
+  +'<div class="card" style="margin-top:16px;text-align:center"><p class="steplabel" style="margin:0">Chave do Pilar 5</p><img src="'+KCH(5)+'" alt="" style="display:block;height:150px;width:auto;margin:10px auto 6px"><p style="margin:2px 0 0;font-family:var(--display);font-size:1.5rem;color:#1F4E4A!important">Iniciativa</p>'
   +'<p style="text-align:left;font-size:1.05rem;margin-top:12px;font-style:italic;line-height:1.5;color:#1A1A1A!important;border-left:3px solid #E8AE4C;padding-left:12px">Mas Deus demonstra seu amor por nós: Cristo morreu em nosso favor quando ainda éramos pecadores.</p><p class="small" style="margin:4px 0 0 15px;text-align:left;color:#6B6257!important">Romanos 5.8 (NVI)</p>'
   +'<p style="margin:12px 0 0;line-height:1.55;text-align:left;color:#1A1A1A!important">Deus não esperou que estivéssemos prontos para nos amar. Ele tomou a iniciativa. No casamento, quem ama também não espera o outro começar: toma a iniciativa de compreender, aprender e demonstrar amor.</p></div>'
   +bt('Continuar',nx)+vt(pv));
@@ -1849,8 +1849,7 @@ const PIL=[
   ["Eu te conheço, e quero continuar te conhecendo.","Os 6.3"],["O que você ainda cobre?","Gn 3.10"],["O que você faz com o que recebeu?","Pv 11.13"],["Jesus também abriu o coração.","Mt 26.38"],["Sem medo e sem vergonha.","Gn 2.25"]]},
  {n:"Perdão e restauração",f:"Não permitimos que os erros definam nossa história.",g:"reconheço meus erros, ofereço e recebo perdão e ajudo a reconstruir a confiança.",q:"Como enfrentamos erros e reconstruímos?",d:[
   ["Eu também precisei de perdão.","Cl 3.13"],["Pedir perdão sem “mas”.","Lc 15.21"],["Perdoar não é fingir que não doeu.","Ef 4.31-32"],["Jesus restaurou Pedro sem humilhar.","Jo 21.15-17"],["A confiança volta com atitudes.","Lc 19.8"]]},
- {n:"Propósito e serviço",f:"Nosso casamento vai além de nós dois.",g:"vivo o casamento como serviço e legado, com Deus no centro.",q:"Para que estamos construindo tudo isso?",d:[
-  ["Servir um ao outro.","Gl 5.13; Ef 5.21"],["Amor que se entrega e sabedoria que constrói.","Ef 5.25; Pv 14.1"],["Nosso casamento como testemunho e legado.","Sl 127.1; Mt 5.16"],["Jesus lavou os pés dos discípulos.","Jo 13.4-15"],["Com Deus no centro, construímos uma história que vale a pena.","Ec 4.12; Js 24.15"]]}
+ {n:"Propósito e serviço",f:"Nosso casamento vai além de nós dois.",g:"vivo o casamento como serviço e legado, com Deus no centro.",q:"Para que estamos construindo tudo isso?",d:[["O que saiu da tela?","Mt 7.24"],["Quem vive perto de nós.","Dt 6.6"],["Uma casa de porta aberta.","2Co 1.4"],["Jesus pegou a toalha.","Jo 13.4-15"],["Escolham hoje.","Js 24.15"]]}
 ];
 const CASA_T=PIL.flatMap(p=>p.d.map(x=>x[0]));
 function casaCount(){return Math.max(0,Math.min(40,feitos().length))}
@@ -1981,7 +1980,7 @@ const cultMarcados=()=>{let v=window.CV;if(!v||!v.length){try{v=JSON.parse(local
 const gD1=(html)=>{const m=cultMarcados(),c=m.length?m[0]:3,t=CULT_G[c]();if(!html)return t;return `${m.length?`<p class="small" style="margin:4px 0 2px">Você marcou hoje: ${CULT_N[c]}. Comece cultivando isso.</p>`:''}<p style="margin:4px 0 0">${t}</p>`};
 const TEMPO_G=['Que tal deixar o celular em outro cômodo por uma hora hoje à noite? Sem tela entre vocês.','Que tal tentar chegar um pouco mais cedo em casa hoje? E chegar inteiro, de corpo e de cabeça.','Que tal preparar um café da tarde para você e quem você ama? Sem pauta. Só sentar e conversar.','Que tal juntar a casa hoje: uma refeição sem televisão, uma volta, um jogo na mesa?','Que tal perguntar hoje "como você está, de verdade?" e só ouvir, sem olhar o relógio?'];
 const tD1=()=>{let v=null;try{v=localStorage.getItem('fvp-tempo-d1')}catch(e){}return (v!==null&&TEMPO_G[+v])?TEMPO_G[+v]:gD1()};
-const PASSO_ESC=d=>{try{return localStorage.getItem('fvp-'+({1:'d1passo',2:'d2passo',3:'d3passo',4:'d4falta',5:'d5passo',6:'d6passo',7:'d7passo',8:'d8passo',9:'d9passo',10:'d10passo',11:'d11passo',12:'d12passo',13:'d13passo',14:'d14passo',15:'d15passo',16:'d16passo',17:'d17passo',18:'d18passo',19:'d19passo',20:'d20passo',21:'d21passo',22:'d22passo',23:'d23passo',24:'d24passo',25:'d25passo',26:'d26passo',27:'d27passo',28:'d28passo',29:'d29passo',30:'d30passo',31:'d31passo',32:'d32passo',33:'d33passo',34:'d34passo',35:'d35passo'})[d]+'-txt')||null}catch(e){return null}};
+const PASSO_ESC=d=>{try{return localStorage.getItem('fvp-'+({1:'d1passo',2:'d2passo',3:'d3passo',4:'d4falta',5:'d5passo',6:'d6passo',7:'d7passo',8:'d8passo',9:'d9passo',10:'d10passo',11:'d11passo',12:'d12passo',13:'d13passo',14:'d14passo',15:'d15passo',16:'d16passo',17:'d17passo',18:'d18passo',19:'d19passo',20:'d20passo',21:'d21passo',22:'d22passo',23:'d23passo',24:'d24passo',25:'d25passo',26:'d26passo',27:'d27passo',28:'d28passo',29:'d29passo',30:'d30passo',31:'d31passo',32:'d32passo',33:'d33passo',34:'d34passo',35:'d35passo',36:'d36passo',37:'d37passo',38:'d38passo',39:'d39passo',40:'d40passo'})[d]+'-txt')||null}catch(e){return null}};
 const PASSO={1:()=>PASSO_ESC(1)||'Um momento a dois: um jantar, um passeio, uma noite de cinema ou uma noite em casa. Escolham uma data e vivam esse momento sem pressa.',
  2:()=>PASSO_ESC(2)||`Que tal escolher uma decisão desta semana e conversar primeiro ${ref('com')}, antes de ouvir qualquer outra pessoa?`,
  3:()=>PASSO_ESC(3)||`Mostrar ao seu cônjuge, com as suas palavras, o que só existe porque vocês são dois.`,
@@ -2016,11 +2015,16 @@ const PASSO={1:()=>PASSO_ESC(1)||'Um momento a dois: um jantar, um passeio, uma 
  32:()=>PASSO_ESC(32)||'Se você feriu, pedir perdão sem explicar nem se defender. Se foi ferido(a), contar o que ajudaria você ouvir.',
  33:()=>PASSO_ESC(33)||'Quando uma lembrança antiga quiser entrar em outra conversa, dizer por dentro: “Isso eu não vou usar hoje.”',
  34:()=>PASSO_ESC(34)||'Não usar o erro para diminuir o outro. Falar com ele(a), e não dele(a).',
- 35:()=>PASSO_ESC(35)||'Trocar uma promessa por uma atitude que o seu cônjuge consiga ver.'};
+ 35:()=>PASSO_ESC(35)||'Trocar uma promessa por uma atitude que o seu cônjuge consiga ver.',
+ 36:()=>PASSO_ESC(36)||'Usar hoje a chave que ainda ficou no bolso.',
+ 37:()=>PASSO_ESC(37)||'Hoje, parar o que estiver fazendo quando o outro chegar.',
+ 38:()=>PASSO_ESC(38)||'Procurar hoje uma pessoa e cuidar dela com um gesto simples.',
+ 39:()=>PASSO_ESC(39)||'Fazer um serviço por alguém da casa. E não contar a ninguém.',
+ 40:()=>PASSO_ESC(40)||'Escolher um gesto para continuar. A missão não termina hoje.'};
 const SIM_G=[()=>`Que tal perguntar hoje ${ref('para')}: “Em que eu posso te ajudar hoje?” E depois fazer, sem reclamar e sem cobrar nada em troca.`,()=>`Que tal separar hoje 20 minutos só para ${ref('')}? Celular longe, TV desligada. Pode ser um café, uma caminhada, uma conversa na cozinha.`,()=>`Que tal escolher hoje uma decisão, pequena ou grande, e pedir a opinião de ${ref('')} antes de decidir? Pode ser o jantar, uma compra, um compromisso.`];
 const sD1=()=>{let v=null;try{v=localStorage.getItem('fvp-sim-d1')}catch(e){}return SIM_G[(v!==null&&SIM_G[+v])?+v:0]()};
 const casEnc=d=>d<=20;
-const abreDia=d=>d>30?`data-go="dia31" data-p7d="${d}"`:d>25?`data-go="dia26" data-p6d="${d}"`:d>20?`data-go="dia21" data-p5d="${d}"`:casEnc(d)?`data-go="encounter" data-track="cas" data-enc="${d-1}"`:`data-go="day" data-day="${d}"`;
+const abreDia=d=>d>35?`data-go="dia36" data-p8d="${d}"`:d>30?`data-go="dia31" data-p7d="${d}"`:d>25?`data-go="dia26" data-p6d="${d}"`:d>20?`data-go="dia21" data-p5d="${d}"`:casEnc(d)?`data-go="encounter" data-track="cas" data-enc="${d-1}"`:`data-go="day" data-day="${d}"`;
 const passoHoje=d=>PASSO[d]?PASSO[d]():null;
 const partesHTML=(L)=>`<ul class="partes">${L.map(([a,b])=>`<li>${a}<span>${b}</span></li>`).join('')}</ul>`;
 const somaMin=L=>L.reduce((a,[,b])=>a+parseInt(b),0);
@@ -2050,12 +2054,12 @@ const PDEF={2:[['Palavra do dia','1 min','pal'],['Desafio e escrita','4 min','de
 const pdef=d=>d>=5?PDEF[5]:PDEF[2];
 function partesFeitas(d){let o={};try{o=JSON.parse(lsg('fvp-partes','{}'))}catch(e){}return feitos().includes(d)?[0,1,2]:(o[d]||[])}
 function marcaParte(d,i){let o={};try{o=JSON.parse(lsg('fvp-partes','{}'))}catch(e){}const L=o[d]||[];if(!L.includes(i))L.push(i);o[d]=L;lss('fvp-partes',JSON.stringify(o));if(L.length>=pdef(d).length)markDone(d);else ritmoMark()}
-const HKIND={1:'Seu estudo de hoje',2:'Seu estudo de hoje',3:'Seu estudo de hoje',4:'Seu estudo de hoje',5:'Seu estudo de hoje',6:'Seu estudo de hoje',7:'Seu estudo de hoje',8:'Seu estudo de hoje',9:'Seu estudo de hoje',10:'Seu estudo de hoje',11:'Seu estudo de hoje',12:'Seu estudo de hoje',13:'Seu estudo de hoje',14:'Seu estudo de hoje',15:'Seu estudo de hoje',16:'Seu estudo de hoje',17:'Seu estudo de hoje',18:'Seu estudo de hoje',19:'Seu estudo de hoje',20:'Seu estudo de hoje',21:'Seu estudo de hoje',22:'Seu estudo de hoje',23:'Seu estudo de hoje',24:'Seu estudo de hoje',25:'Seu estudo de hoje',26:'Seu estudo de hoje',27:'Seu estudo de hoje',28:'Seu estudo de hoje',29:'Seu estudo de hoje',30:'Seu estudo de hoje',31:'Seu estudo de hoje',32:'Seu estudo de hoje',33:'Seu estudo de hoje',34:'Seu estudo de hoje',35:'Seu estudo de hoje'};
+const HKIND={1:'Seu estudo de hoje',2:'Seu estudo de hoje',3:'Seu estudo de hoje',4:'Seu estudo de hoje',5:'Seu estudo de hoje',6:'Seu estudo de hoje',7:'Seu estudo de hoje',8:'Seu estudo de hoje',9:'Seu estudo de hoje',10:'Seu estudo de hoje',11:'Seu estudo de hoje',12:'Seu estudo de hoje',13:'Seu estudo de hoje',14:'Seu estudo de hoje',15:'Seu estudo de hoje',16:'Seu estudo de hoje',17:'Seu estudo de hoje',18:'Seu estudo de hoje',19:'Seu estudo de hoje',20:'Seu estudo de hoje',21:'Seu estudo de hoje',22:'Seu estudo de hoje',23:'Seu estudo de hoje',24:'Seu estudo de hoje',25:'Seu estudo de hoje',26:'Seu estudo de hoje',27:'Seu estudo de hoje',28:'Seu estudo de hoje',29:'Seu estudo de hoje',30:'Seu estudo de hoje',31:'Seu estudo de hoje',32:'Seu estudo de hoje',33:'Seu estudo de hoje',34:'Seu estudo de hoje',35:'Seu estudo de hoje',36:'Seu estudo de hoje',37:'Seu estudo de hoje',38:'Seu estudo de hoje',39:'Seu estudo de hoje',40:'Seu estudo de hoje'};
 const TEMA={1:'O casamento nasceu de uma ideia de Deus.',2:'Deixar para unir.',3:'Unir: assumir juntos uma direção.',4:'Quando Jesus está em casa.',5:'Tornar-se uma só carne.'};
 function hojeGo(d,open){if(casEnc(d)||d>20)return open;const F=partesFeitas(d),n=pdef(d).length;let i=0;while(i<n&&F.includes(i))i++;if(i>=n)i=0;return `data-go="parte" data-day="${d}" data-parte="${i}"`}
 function prowsHTML(d){const F=partesFeitas(d);return `<div class="prows">${pdef(d).map(([n,m,ic],i)=>{const ok=F.includes(i);return `<button class="prow ${ok?'ok':''}" data-go="parte" data-day="${d}" data-parte="${i}"><span class="pi" aria-hidden="true">${PICON[ic]}</span><span class="pn">${n}</span><span class="pm">${m}</span>${ok?'<span class="ck" aria-label="feito"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':''}</button>`}).join('')}</div>`}
-function hoje(){const F=feitos();for(let d=1;d<=35;d++)if(!F.includes(d))return d;return 35}
-const DN=['','Estudo · A ideia foi de Deus','Estudo · Deixar para unir','Estudo · Unir','Estudo · Quando Jesus está em casa','Estudo · Uma só carne','Estudo · Mais que um contrato','Estudo · Meu sim foi diante de Deus','Estudo · A fidelidade mora nas pequenas coisas','Estudo · Jesus: o modelo de uma aliança fiel','Estudo · Quando fica difícil, a aliança permanece','Estudo · Onde está o nosso tesouro?','Estudo · O que vem antes','Estudo · Decidir e dividir juntos','Estudo · O amor toma a iniciativa','Estudo · Abrir mão juntos','Estudo · O que sai da minha boca?','Estudo · O que eu não digo','Estudo · Como eu digo o que penso','Estudo · Como Jesus fez: verdade e graça','Estudo · Como enfrentamos nossas diferenças?','Estudo · O lugar vazio','Estudo · Só termino aqui','Estudo · O presente que não veio','Estudo · Segunda, 7h','Estudo · O cartão','Estudo · Eu te conheço, e quero continuar te conhecendo','Estudo · O que você ainda cobre?','Estudo · O que você faz com o que recebeu?','Estudo · Jesus também abriu o coração','Estudo · Sem medo e sem vergonha','Estudo · Eu também precisei de perdão','Estudo · Pedir perdão sem “mas”','Estudo · Perdoar não é fingir que não doeu','Estudo · Jesus restaurou Pedro sem humilhar','Estudo · A confiança volta com atitudes'];
+function hoje(){const F=feitos();for(let d=1;d<=40;d++)if(!F.includes(d))return d;return 40}
+const DN=['','Estudo · A ideia foi de Deus','Estudo · Deixar para unir','Estudo · Unir','Estudo · Quando Jesus está em casa','Estudo · Uma só carne','Estudo · Mais que um contrato','Estudo · Meu sim foi diante de Deus','Estudo · A fidelidade mora nas pequenas coisas','Estudo · Jesus: o modelo de uma aliança fiel','Estudo · Quando fica difícil, a aliança permanece','Estudo · Onde está o nosso tesouro?','Estudo · O que vem antes','Estudo · Decidir e dividir juntos','Estudo · O amor toma a iniciativa','Estudo · Abrir mão juntos','Estudo · O que sai da minha boca?','Estudo · O que eu não digo','Estudo · Como eu digo o que penso','Estudo · Como Jesus fez: verdade e graça','Estudo · Como enfrentamos nossas diferenças?','Estudo · O lugar vazio','Estudo · Só termino aqui','Estudo · O presente que não veio','Estudo · Segunda, 7h','Estudo · O cartão','Estudo · Eu te conheço, e quero continuar te conhecendo','Estudo · O que você ainda cobre?','Estudo · O que você faz com o que recebeu?','Estudo · Jesus também abriu o coração','Estudo · Sem medo e sem vergonha','Estudo · Eu também precisei de perdão','Estudo · Pedir perdão sem “mas”','Estudo · Perdoar não é fingir que não doeu','Estudo · Jesus restaurou Pedro sem humilhar','Estudo · A confiança volta com atitudes','Estudo · O que saiu da tela?','Estudo · Quem vive perto de nós','Estudo · Uma casa de porta aberta','Estudo · Jesus pegou a toalha','Estudo · Escolham hoje'];
 const R={
  welcome(){
   view.innerHTML=`<div style="padding:30px 2px 16px">
@@ -2157,13 +2161,13 @@ const R={
   const open=abreDia(d);
   const ETS=[['Origem','Nosso casamento nasceu no coração de Deus.'],...CICLOS];
   const PT=PARTES[d]||[];
-  const P1OK=[1,2,3,4,5].every(x=>F.includes(x)),D6OK=F.includes(6),D7OK=F.includes(7),D8OK=F.includes(8),D9OK=F.includes(9),D10OK=F.includes(10),D11OK=F.includes(11),D12OK=F.includes(12),D13OK=F.includes(13),D14OK=F.includes(14),D15OK=F.includes(15),D16OK=F.includes(16),D17OK=F.includes(17),D18OK=F.includes(18),D19OK=F.includes(19),D20OK=F.includes(20),D21OK=F.includes(21),D22OK=F.includes(22),D23OK=F.includes(23),D24OK=F.includes(24),D25OK=F.includes(25),D26OK=F.includes(26),D27OK=F.includes(27),D28OK=F.includes(28),D29OK=F.includes(29),D30OK=F.includes(30),D31OK=F.includes(31),D32OK=F.includes(32),D33OK=F.includes(33),D34OK=F.includes(34),D35OK=F.includes(35),PA=P1OK?(D10OK?(D15OK?(D20OK?(D25OK?(D30OK?(D35OK?7:6):5):4):3):2):1):0;
-  const etp=([t,r],i)=>{const a=i*5+1,z=a+4,on=i<=6;return `<button class="etp ${on?'now':'locked'}" ${on?(i===6?'data-go="etapa7"':i===5?'data-go="etapa6"':i===4?'data-go="etapa5"':i===3?'data-go="etapa4"':i===2?'data-go="etapa3"':i===1?'data-go="etapa2"':'data-go="etapa"'):'aria-disabled="true"'}><span class="eb">Pilar<b>${i+1}</b></span><span><span class="tt">${t}</span><br><span class="rf">Dias ${a} a ${z}<br>${r}</span></span><span class="small">${on?(i===6?(D35OK?'✓ Pilar concluído ›':D34OK?'Dia 35 liberado ›':D33OK?'Dia 34 liberado ›':D32OK?'Dia 33 liberado ›':D31OK?'Dia 32 liberado ›':D30OK?'Dia 31 liberado ›':'Depois do Pilar 6 ›'):i===5?(D30OK?'✓ Pilar concluído ›':D29OK?'Dia 30 liberado ›':D28OK?'Dia 29 liberado ›':D27OK?'Dia 28 liberado ›':D26OK?'Dia 27 liberado ›':D25OK?'Dia 26 liberado ›':'Depois do Pilar 5 ›'):i===4?(D25OK?'✓ Pilar concluído ›':D24OK?'Dia 25 liberado ›':D23OK?'Dia 24 liberado ›':D22OK?'Dia 23 liberado ›':D21OK?'Dia 22 liberado ›':D20OK?'Dia 21 liberado ›':'Depois do Pilar 4 ›'):i===3?(D20OK?'✓ Pilar concluído ›':D19OK?'Dia 20 liberado ›':D18OK?'Dia 19 liberado ›':D17OK?'Dia 18 liberado ›':D16OK?'Dia 17 liberado ›':D15OK?'Dia 16 liberado ›':'Depois do Pilar 3 ›'):i===2?(D15OK?'✓ Pilar concluído ›':D14OK?'Dia 15 liberado ›':D13OK?'Dia 14 liberado ›':D12OK?'Dia 13 liberado ›':D11OK?'Dia 12 liberado ›':D10OK?'Dia 11 liberado ›':'Depois do Pilar 2 ›'):i===1?(D10OK?'✓ Pilar concluído ›':D9OK?'Dia 10 liberado ›':D8OK?'Dia 9 liberado ›':D7OK?'Dia 8 liberado ›':D6OK?'Dia 7 liberado ›':P1OK?'Dia 6 liberado ›':'Depois do Pilar 1 ›'):(P1OK?'✓ Concluído ›':'Em andamento ›')):'Em breve'}</span></button>`};
+  const P1OK=[1,2,3,4,5].every(x=>F.includes(x)),D6OK=F.includes(6),D7OK=F.includes(7),D8OK=F.includes(8),D9OK=F.includes(9),D10OK=F.includes(10),D11OK=F.includes(11),D12OK=F.includes(12),D13OK=F.includes(13),D14OK=F.includes(14),D15OK=F.includes(15),D16OK=F.includes(16),D17OK=F.includes(17),D18OK=F.includes(18),D19OK=F.includes(19),D20OK=F.includes(20),D21OK=F.includes(21),D22OK=F.includes(22),D23OK=F.includes(23),D24OK=F.includes(24),D25OK=F.includes(25),D26OK=F.includes(26),D27OK=F.includes(27),D28OK=F.includes(28),D29OK=F.includes(29),D30OK=F.includes(30),D31OK=F.includes(31),D32OK=F.includes(32),D33OK=F.includes(33),D34OK=F.includes(34),D35OK=F.includes(35),D36OK=F.includes(36),D37OK=F.includes(37),D38OK=F.includes(38),D39OK=F.includes(39),D40OK=F.includes(40),PA=P1OK?(D10OK?(D15OK?(D20OK?(D25OK?(D30OK?(D35OK?(D40OK?8:7):6):5):4):3):2):1):0;
+  const etp=([t,r],i)=>{const a=i*5+1,z=a+4,on=i<=7;return `<button class="etp ${on?'now':'locked'}" ${on?(i===7?'data-go="etapa8"':i===6?'data-go="etapa7"':i===5?'data-go="etapa6"':i===4?'data-go="etapa5"':i===3?'data-go="etapa4"':i===2?'data-go="etapa3"':i===1?'data-go="etapa2"':'data-go="etapa"'):'aria-disabled="true"'}><span class="eb">Pilar<b>${i+1}</b></span><span><span class="tt">${t}</span><br><span class="rf">Dias ${a} a ${z}<br>${r}</span></span><span class="small">${on?(i===7?(D40OK?'✓ Pilar concluído ›':D39OK?'Dia 40 liberado ›':D38OK?'Dia 39 liberado ›':D37OK?'Dia 38 liberado ›':D36OK?'Dia 37 liberado ›':D35OK?'Dia 36 liberado ›':'Depois do Pilar 7 ›'):i===6?(D35OK?'✓ Pilar concluído ›':D34OK?'Dia 35 liberado ›':D33OK?'Dia 34 liberado ›':D32OK?'Dia 33 liberado ›':D31OK?'Dia 32 liberado ›':D30OK?'Dia 31 liberado ›':'Depois do Pilar 6 ›'):i===5?(D30OK?'✓ Pilar concluído ›':D29OK?'Dia 30 liberado ›':D28OK?'Dia 29 liberado ›':D27OK?'Dia 28 liberado ›':D26OK?'Dia 27 liberado ›':D25OK?'Dia 26 liberado ›':'Depois do Pilar 5 ›'):i===4?(D25OK?'✓ Pilar concluído ›':D24OK?'Dia 25 liberado ›':D23OK?'Dia 24 liberado ›':D22OK?'Dia 23 liberado ›':D21OK?'Dia 22 liberado ›':D20OK?'Dia 21 liberado ›':'Depois do Pilar 4 ›'):i===3?(D20OK?'✓ Pilar concluído ›':D19OK?'Dia 20 liberado ›':D18OK?'Dia 19 liberado ›':D17OK?'Dia 18 liberado ›':D16OK?'Dia 17 liberado ›':D15OK?'Dia 16 liberado ›':'Depois do Pilar 3 ›'):i===2?(D15OK?'✓ Pilar concluído ›':D14OK?'Dia 15 liberado ›':D13OK?'Dia 14 liberado ›':D12OK?'Dia 13 liberado ›':D11OK?'Dia 12 liberado ›':D10OK?'Dia 11 liberado ›':'Depois do Pilar 2 ›'):i===1?(D10OK?'✓ Pilar concluído ›':D9OK?'Dia 10 liberado ›':D8OK?'Dia 9 liberado ›':D7OK?'Dia 8 liberado ›':D6OK?'Dia 7 liberado ›':P1OK?'Dia 6 liberado ›':'Depois do Pilar 1 ›'):(P1OK?'✓ Concluído ›':'Em andamento ›')):'Em breve'}</span></button>`};
   view.innerHTML=`${ritmoTopo().replace('class="ritmo topo ',hojeGo(d,open)+' role="button" aria-label="Abrir o dia de hoje" class="ritmo topo semana ')}${saudHTML(1)}${atalhosHTML()}
   <h3 class="t jt">Minha jornada</h3>
-  <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK&&D35OK?'35 de 40 dias · Pilar 8 em breve':`Dia ${d} de 40 · Pilar ${Math.ceil(d/5)} de 8`}</div></button>${P1OK&&D35OK?`<button class="hojego" ${abreDia(35)}><span class="hk">Pilar 7 concluído · Perdão e restauração</span><span class="ht">O Pilar 8 chega em breve</span><span class="hc">Abrir o Dia 35 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${casaMiniHTML()}
-  <div class="stack" style="margin-top:12px">${PA>0?`<details class="maisetp"><summary><span class="ab">Pilares concluídos (${PA})</span><span class="fe">Recolher os concluídos</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(0,PA).map((e,i)=>etp(e,i)).join('')}</div></details>`:''}${etp(ETS[PA],PA)}
-   <details class="maisetp" ${etAberto()}><summary><span class="ab">Mais ${7-PA} pilares em breve</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(PA+1).map((e,i)=>etp(e,i+PA+1)).join('')}</div></details></div>${MAPA.card()}
+  <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK&&D40OK?'40 de 40 dias · Jornada concluída':`Dia ${d} de 40 · Pilar ${Math.ceil(d/5)} de 8`}</div></button>${P1OK&&D40OK?`<button class="hojego" ${abreDia(40)}><span class="hk">Os 40 dias terminam. A missão continua.</span><span class="ht">Uma missão lhe foi confiada</span><span class="hc">Rever o Dia 40 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${casaMiniHTML()}
+  <div class="stack" style="margin-top:12px">${PA>0?`<details class="maisetp"><summary><span class="ab">Pilares concluídos (${PA})</span><span class="fe">Recolher os concluídos</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(0,PA).map((e,i)=>etp(e,i)).join('')}</div></details>`:''}${PA<8?etp(ETS[PA],PA):''}
+   ${PA<7?`<details class="maisetp" ${etAberto()}><summary><span class="ab">${PA<6?'Mais '+(7-PA)+' pilares pela frente':'Mais 1 pilar pela frente'}</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(PA+1).map((e,i)=>etp(e,i+PA+1)).join('')}</div></details>`:''}</div>${MAPA.card()}
   <div class="prox hojec2">${passoHTML(passoHoje(d))}</div>
   <div class="jlinks">
    <button data-lemb="1">${lembLinha()}</button>
@@ -2234,13 +2238,17 @@ const R={
    const nv=$('#dvNovo');try{nv.value=localStorage.getItem(K+'-rascunho')||''}catch(e){};nv.addEventListener('input',()=>{try{localStorage.setItem(K+'-rascunho',nv.value)}catch(e){};$('#dvMsg').textContent=''});
    lista()}
  },
+ dia36(){
+  var n=window.__P8D||36;window.__P8D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar8/index.html?v=07fab29c&d='+n+'&sab='+sab+'"></iframe>';
+ },
  dia31(){
   var n=window.__P7D||31;window.__P7D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=83eb98c1&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=024f53c4&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia26(){
   var n=window.__P6D||26;window.__P6D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar6/index.html?v=6fdcba6f&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar6/index.html?v=4db0e32b&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia21(){
   var n=window.__P5D||21;window.__P5D=0;D21.abre();if(n>21)P5GO(n);
@@ -2301,7 +2309,7 @@ const R={
   view.innerHTML=`<button class="btn ghost" data-go="journey" style="border:0;padding:6px 0;width:auto;font-weight:600">‹ Voltar aos 8 pilares</button>
   <div class="steplabel" style="margin-top:6px">Pilar 4 de 8 · Dias 16 a 20</div>
   <h3 class="t" style="margin-top:4px">Comunicação</h3><p class="small" style="margin-top:-4px">Aprendemos a falar e ouvir.</p><p class="small" style="margin:4px 0 0"><b>Ao final, eu</b> dialogo com respeito, ouço com atenção e resolvo conflitos sem ferir a relação.</p>
-  <p style="margin:8px 0 4px">Um degrau por dia. ${P3OK?(F.includes(20)?'Pilar 4 concluído. A chave do Crescimento está guardada no coração.':F.includes(19)?'O Dia 19 está feito. O degrau 20 está aceso.':F.includes(18)?'O Dia 18 está feito. O degrau 19 está aceso.':F.includes(17)?'O Dia 17 está feito. O degrau 18 está aceso.':F.includes(16)?'O Dia 16 está feito. O degrau 17 está aceso.':'O degrau de hoje está aceso.'):'Este pilar abre depois do Pilar 3.'}</p>
+  <p style="margin:8px 0 4px">Um degrau por dia. ${P3OK?(F.includes(20)?'Pilar 4 concluído. A chave do Diálogo está guardada no coração.':F.includes(19)?'O Dia 19 está feito. O degrau 20 está aceso.':F.includes(18)?'O Dia 18 está feito. O degrau 19 está aceso.':F.includes(17)?'O Dia 17 está feito. O degrau 18 está aceso.':F.includes(16)?'O Dia 16 está feito. O degrau 17 está aceso.':'O degrau de hoje está aceso.'):'Este pilar abre depois do Pilar 3.'}</p>
   <div class="escada esc2" role="list">${DIAS.map(([x,t],k)=>{const lib=P3OK&&(x===16||F.includes(x-1)),done=F.includes(x),now=lib&&!done;const st=done?'feito':now?'hoje':'futuro',ok=lib;
    return `<button role="listitem" class="degrau ${st}" style="--i:${k}" ${ok?abreDia(x):'aria-disabled="true"'} aria-label="Dia ${x}, ${t}${done?', feito':now?', hoje':', em breve'}"><span class="dn">Dia ${x}</span><span class="dt">${t}</span><span class="ds">${done?'✓ Feito':now?'Hoje':''}</span></button>`}).join('')}</div>
   `;
@@ -2336,6 +2344,17 @@ const R={
   <h3 class="t" style="margin-top:4px">Perdão e restauração</h3><p class="small" style="margin-top:-4px">Não permitimos que os erros definam nossa história.</p><p class="small" style="margin:4px 0 0"><b>Ao final, eu</b> reconheço meus erros, ofereço e recebo perdão e ajudo a reconstruir a confiança.</p>
   <p style="margin:8px 0 4px">Um degrau por dia. ${P6OK?(F.includes(35)?'Pilar 7 concluído. A chave do Perdão está guardada no coração.':F.includes(34)?'O Dia 34 está feito. O degrau 35 está aceso.':F.includes(33)?'O Dia 33 está feito. O degrau 34 está aceso.':F.includes(32)?'O Dia 32 está feito. O degrau 33 está aceso.':F.includes(31)?'O Dia 31 está feito. O degrau 32 está aceso.':'O degrau de hoje está aceso.'):'Este pilar abre depois do Pilar 6.'}</p>
   <div class="escada esc2" role="list">${DIAS.map(([x,t],k)=>{const lib=P6OK&&(x===31||F.includes(x-1)),done=F.includes(x),now=lib&&!done;const st=done?'feito':now?'hoje':'futuro',ok=lib;
+   return `<button role="listitem" class="degrau ${st}" style="--i:${k}" ${ok?abreDia(x):'aria-disabled="true"'} aria-label="Dia ${x}, ${t}${done?', feito':now?', hoje':', em breve'}"><span class="dn">Dia ${x}</span><span class="dt">${t}</span><span class="ds">${done?'✓ Feito':now?'Hoje':''}</span></button>`}).join('')}</div>
+  `;
+ },
+ etapa8(){
+  const F=feitos(),P7OK=Array.from({length:35},(_,q)=>q+1).every(x=>F.includes(x));
+  const DIAS=[[36,'O que saiu da tela?'],[37,'Quem vive perto de nós'],[38,'Uma casa de porta aberta'],[39,'Jesus pegou a toalha'],[40,'Escolham hoje']];
+  view.innerHTML=`<button class="btn ghost" data-go="journey" style="border:0;padding:6px 0;width:auto;font-weight:600">‹ Voltar aos 8 pilares</button>
+  <div class="steplabel" style="margin-top:6px">Pilar 8 de 8 · Dias 36 a 40</div>
+  <h3 class="t" style="margin-top:4px">Propósito e serviço</h3><p class="small" style="margin-top:-4px">Nosso casamento vai além de nós dois.</p><p class="small" style="margin:4px 0 0"><b>Ao final, eu</b> vivo o casamento como serviço e legado, com Deus no centro.</p>
+  <p style="margin:8px 0 4px">Um degrau por dia. ${P7OK?(F.includes(40)?'Pilar 8 concluído. A chave do Propósito está guardada no coração.':F.includes(39)?'O Dia 39 está feito. O degrau 40 está aceso.':F.includes(38)?'O Dia 38 está feito. O degrau 39 está aceso.':F.includes(37)?'O Dia 37 está feito. O degrau 38 está aceso.':F.includes(36)?'O Dia 36 está feito. O degrau 37 está aceso.':'O degrau de hoje está aceso.'):'Este pilar abre depois do Pilar 7.'}</p>
+  <div class="escada esc2" role="list">${DIAS.map(([x,t],k)=>{const lib=P7OK&&(x===36||F.includes(x-1)),done=F.includes(x),now=lib&&!done;const st=done?'feito':now?'hoje':'futuro',ok=lib;
    return `<button role="listitem" class="degrau ${st}" style="--i:${k}" ${ok?abreDia(x):'aria-disabled="true"'} aria-label="Dia ${x}, ${t}${done?', feito':now?', hoje':', em breve'}"><span class="dn">Dia ${x}</span><span class="dt">${t}</span><span class="ds">${done?'✓ Feito':now?'Hoje':''}</span></button>`}).join('')}</div>
   `;
  },
@@ -3737,13 +3756,14 @@ function passo(){var t=T(passoTxt());try{localStorage.setItem('fvp-d10passo-txt'
 return {abre:abre,fa:fa,screen:screen,pick:pick,nx:nx,redo:redo,fim:fim,passo:passo}})();
 
 /* ================= CHAVE DO PILAR 2 + "O Mentor está te chamando" ================= */
+function KCH(n,mini){return 'chaves/k'+n+(mini?'-mini':'')+'.png'}
 var CH2=(function(){
 var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
-var NOMES=['Unidade','Fidelidade','Entrega','Crescimento','Iniciativa','Cuidado','Perdão','Esperança'];
+var NOMES=['Unidade','Fidelidade','Entrega','Diálogo','Iniciativa','Cuidado','Perdão','Propósito'];
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function lab(t){return '<div class="steplabel" style="color:var(--c2l);margin-top:6px">'+t+'</div>'}
 function coracao(){return '<svg class="c2heart" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 104C20 76 4 52 4 34C4 16 18 4 34 4C46 4 55 11 60 20C65 11 74 4 86 4C102 4 116 16 116 34C116 52 100 76 60 104Z" fill="var(--c2hf)" stroke="var(--c2hs)" stroke-width="4"/><g class="c2hole"><circle cx="60" cy="44" r="7" fill="var(--c2hs)"/><path d="M56 48h8l3 18h-14z" fill="var(--c2hs)"/></g></svg>'}
-function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=1;return '<div class="c2ri'+(on?' on':'')+(i===1?' nova':'')+'"><img src="chave-mini.png" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
+function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=1;return '<div class="c2ri'+(on?' on':'')+(i===1?' nova':'')+'"><img src="'+KCH(i+1,1)+'" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
 function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}vib([90,50,160]);setTimeout(function(){vib([60,40,60,40,120])},3600);
  var c=document.createElement('canvas');c.className='chfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
@@ -3768,17 +3788,7 @@ function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: redu
    x.globalAlpha=Math.max(0,p.l)*(p.tw?(.4+.6*Math.random()):1);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
   x.globalAlpha=1;if(dt<9000&&(P.length||F.length||k<plano.length))requestAnimationFrame(f);else c.remove()})(t0)}
 
-function chaveSVG(){var H='M100 172C42 128 14 98 14 64C14 34 36 14 62 14C80 14 93 25 100 40C107 25 120 14 138 14C164 14 186 34 186 64C186 98 158 128 100 172Z';
- return '<svg viewBox="0 0 200 380" role="img" aria-label="Chave dourada em pé, com o cabo em forma de coração e duas alianças dentro"><defs>'
- +'<linearGradient id="c2gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6E22"/><stop offset=".3" stop-color="#F3DC9A"/><stop offset=".55" stop-color="#C9973F"/><stop offset=".8" stop-color="#F0D58C"/><stop offset="1" stop-color="#8A6420"/></linearGradient>'
- +'<linearGradient id="c2gV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5418"/><stop offset=".35" stop-color="#F3DC9A"/><stop offset=".6" stop-color="#C9973F"/><stop offset="1" stop-color="#6E4A14"/></linearGradient></defs>'
- +'<path d="M92 198h16v158a8 8 0 0 1-16 0z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2"/>'
- +'<path d="M92 292H56v16h18v9H56v14h18v9H56v14h36z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2" stroke-linejoin="round"/>'
- +'<rect x="84" y="168" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="88" y="179" width="24" height="7" rx="3" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="84" y="187" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/>'
- +'<path d="'+H+'" fill="none" stroke="#6E4A14" stroke-width="17" stroke-linejoin="round"/>'
- +'<path d="'+H+'" fill="none" stroke="url(#c2gH)" stroke-width="13" stroke-linejoin="round"/>'
- +'<path d="'+H+'" fill="none" stroke="#FFF3D0" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>'
- +'<image href="aliancas-entrelacadas.png" x="46" y="64" width="108" height="70" preserveAspectRatio="xMidYMid meet"/></svg>'}
+function chaveSVG(){return '<img src="'+KCH(2)+'" alt="Chave dourada em pé, com o cabo em forma de coração e duas alianças e folhas">'}
 var caiu=false,ov=null,st=0,tocando=null;
 function guardar(){var u=ov&&ov.querySelector('.c2un');if(!u||caiu)return;caiu=true;u.classList.add('c2fall');setTimeout(render,RM?50:2300)}
 var TELAS=[
@@ -3801,7 +3811,7 @@ var TELAS=[
   +'<p style="margin:16px 0 0;line-height:1.6;color:var(--c2t)">A gente aprende a permanecer com quem permaneceu primeiro.</p>'},
  function(){return lab('Como usar a chave')
   +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">Use esta chave quando a vontade for ir embora.</h3>'
-  +'<div class="c2use"><img src="chave-mini.png" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">O que eu escolho hoje?</p></div></div>'
+  +'<div class="c2use"><img src="'+KCH(2,1)+'" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">O que eu escolho hoje?</p></div></div>'
   +'<p style="margin:16px 0 8px;font-weight:700;color:var(--c2t)">Por exemplo:</p><ul style="margin:0;padding-left:20px;line-height:1.7;color:var(--c2t)"><li>quando der vontade de sair no meio da conversa</li><li>quando o sentimento esfriar</li><li>numa fase de cansaço, antes de se fechar</li></ul>'
   +'<p class="small" style="margin:14px 0 0;color:var(--c2t);opacity:.8">A chave fica guardada no coração, na Minha jornada.</p>'},
  function(){return '<div class="c2call" role="group" aria-label="O Mentor está te chamando">'
@@ -3838,18 +3848,18 @@ function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.
 function vista(){try{return localStorage.getItem('fvp-chave2-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 2 · Aliança</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 2.</h3>'
- +'<button type="button" class="c2fimb" onclick="CH2.abrir(0)" style="margin-top:22px"><img src="chave-mini.png" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave da Fidelidade</span></span></button></div>'}
+ +'<button type="button" class="c2fimb" onclick="CH2.abrir(0)" style="margin-top:22px"><img src="'+KCH(2,1)+'" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave da Fidelidade</span></span></button></div>'}
 function bloco(){setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},2600);
- return '<button type="button" class="c2fimb" onclick="CH2.abrir(0)"><img src="chave-mini.png" alt="" width="46"><span><b>Pilar concluído</b><span>Chave da Fidelidade · abrir</span></span></button>'}
+ return '<button type="button" class="c2fimb" onclick="CH2.abrir(0)"><img src="'+KCH(2,1)+'" alt="" width="46"><span><b>Pilar concluído</b><span>Chave da Fidelidade · abrir</span></span></button>'}
 return {tema:tema,abrir:abrir,bloco:bloco,tela:tela,guardar:guardar,atende:atende,recusa:recusa,semAudio:semAudio,fechar:fechar}})();
 
 var CH3=(function(){
 var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
-var NOMES=['Unidade','Fidelidade','Entrega','Crescimento','Iniciativa','Cuidado','Perdão','Esperança'];
+var NOMES=['Unidade','Fidelidade','Entrega','Diálogo','Iniciativa','Cuidado','Perdão','Propósito'];
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function lab(t){return '<div class="steplabel" style="color:var(--c2l);margin-top:6px">'+t+'</div>'}
 function coracao(){return '<svg class="c2heart" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 104C20 76 4 52 4 34C4 16 18 4 34 4C46 4 55 11 60 20C65 11 74 4 86 4C102 4 116 16 116 34C116 52 100 76 60 104Z" fill="var(--c2hf)" stroke="var(--c2hs)" stroke-width="4"/><g class="c2hole"><circle cx="60" cy="44" r="7" fill="var(--c2hs)"/><path d="M56 48h8l3 18h-14z" fill="var(--c2hs)"/></g></svg>'}
-function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=2;return '<div class="c2ri'+(on?' on':'')+(i===2?' nova':'')+'"><img src="chave-mini.png" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
+function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=2;return '<div class="c2ri'+(on?' on':'')+(i===2?' nova':'')+'"><img src="'+KCH(i+1,1)+'" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
 function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}vib([90,50,160]);setTimeout(function(){vib([60,40,60,40,120])},3600);
  var c=document.createElement('canvas');c.className='chfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
@@ -3874,17 +3884,7 @@ function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: redu
    x.globalAlpha=Math.max(0,p.l)*(p.tw?(.4+.6*Math.random()):1);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
   x.globalAlpha=1;if(dt<9000&&(P.length||F.length||k<plano.length))requestAnimationFrame(f);else c.remove()})(t0)}
 
-function chaveSVG(){var H='M100 172C42 128 14 98 14 64C14 34 36 14 62 14C80 14 93 25 100 40C107 25 120 14 138 14C164 14 186 34 186 64C186 98 158 128 100 172Z';
- return '<svg viewBox="0 0 200 380" role="img" aria-label="Chave dourada em pé, com o cabo em forma de coração e duas alianças dentro"><defs>'
- +'<linearGradient id="c2gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6E22"/><stop offset=".3" stop-color="#F3DC9A"/><stop offset=".55" stop-color="#C9973F"/><stop offset=".8" stop-color="#F0D58C"/><stop offset="1" stop-color="#8A6420"/></linearGradient>'
- +'<linearGradient id="c2gV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5418"/><stop offset=".35" stop-color="#F3DC9A"/><stop offset=".6" stop-color="#C9973F"/><stop offset="1" stop-color="#6E4A14"/></linearGradient></defs>'
- +'<path d="M92 198h16v158a8 8 0 0 1-16 0z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2"/>'
- +'<path d="M92 292H56v16h18v9H56v14h18v9H56v14h36z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2" stroke-linejoin="round"/>'
- +'<rect x="84" y="168" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="88" y="179" width="24" height="7" rx="3" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="84" y="187" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/>'
- +'<path d="'+H+'" fill="none" stroke="#6E4A14" stroke-width="17" stroke-linejoin="round"/>'
- +'<path d="'+H+'" fill="none" stroke="url(#c2gH)" stroke-width="13" stroke-linejoin="round"/>'
- +'<path d="'+H+'" fill="none" stroke="#FFF3D0" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>'
- +'<image href="aliancas-entrelacadas.png" x="46" y="64" width="108" height="70" preserveAspectRatio="xMidYMid meet"/></svg>'}
+function chaveSVG(){return '<img src="'+KCH(3)+'" alt="Chave dourada em pé, com o cabo em forma de coração e duas mãos abertas">'}
 var caiu=false,ov=null,st=0,tocando=null;
 function guardar(){var u=ov&&ov.querySelector('.c2un');if(!u||caiu)return;caiu=true;u.classList.add('c2fall');setTimeout(render,RM?50:2300)}
 var TELAS=[
@@ -3907,7 +3907,7 @@ var TELAS=[
   +'<p style="margin:16px 0 0;line-height:1.6;color:var(--c2t)">A gente aprende a se entregar com quem se entregou primeiro.</p>'},
  function(){return lab('Como usar a chave')
   +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">Use esta chave quando o eu quiser o primeiro lugar.</h3>'
-  +'<div class="c2use"><img src="chave-mini.png" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">Do que eu abro mão hoje?</p></div></div>'
+  +'<div class="c2use"><img src="'+KCH(3,1)+'" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">Do que eu abro mão hoje?</p></div></div>'
   +'<p style="margin:16px 0 8px;font-weight:700;color:var(--c2t)">Por exemplo:</p><ul style="margin:0;padding-left:20px;line-height:1.7;color:var(--c2t)"><li>quando eu perceber que meu cônjuge está sobrecarregado</li><li>quando eu esperar ser servido primeiro</li><li>quando a ajuda começar a virar cobrança</li></ul>'
   +'<p class="small" style="margin:14px 0 0;color:var(--c2t);opacity:.8">A chave fica guardada no coração, na Minha jornada.</p>'},
  function(){return '<div class="c2call" role="group" aria-label="O Mentor está te chamando">'
@@ -3944,9 +3944,9 @@ function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.
 function vista(){try{return localStorage.getItem('fvp-chave3-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 3 · Prioridade e parceria</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 3.</h3>'
- +'<button type="button" class="c2fimb" onclick="CH3.abrir(0)" style="margin-top:22px"><img src="chave-mini.png" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave da Entrega</span></span></button></div>'}
+ +'<button type="button" class="c2fimb" onclick="CH3.abrir(0)" style="margin-top:22px"><img src="'+KCH(3,1)+'" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave da Entrega</span></span></button></div>'}
 function bloco(){setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},2600);
- return '<button type="button" class="c2fimb" onclick="CH3.abrir(0)"><img src="chave-mini.png" alt="" width="46"><span><b>Pilar concluído</b><span>Chave da Entrega · abrir</span></span></button>'}
+ return '<button type="button" class="c2fimb" onclick="CH3.abrir(0)"><img src="'+KCH(3,1)+'" alt="" width="46"><span><b>Pilar concluído</b><span>Chave da Entrega · abrir</span></span></button>'}
 return {tema:tema,abrir:abrir,bloco:bloco,tela:tela,guardar:guardar,atende:atende,recusa:recusa,semAudio:semAudio,fechar:fechar}})();
 /* Dia 11 · Pilar 3 · Prioridade e parceria · "Onde está o nosso tesouro?" (v2 15/12/2026: TEXTO DO MARCO em 6 telas)
    Identidade: ENXERGAR para onde vai o tempo do casal, sem culpa. Dias juntos = SÓ a pergunta 1 (pedido dele).
@@ -4991,11 +4991,11 @@ return {abre:abre,conversa:conversa,pick:pick,fim:fim,verso:verso,fala:fala,pass
 
 var CH4=(function(){
 var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
-var NOMES=['Unidade','Fidelidade','Entrega','Crescimento','Iniciativa','Cuidado','Perdão','Esperança'];
+var NOMES=['Unidade','Fidelidade','Entrega','Diálogo','Iniciativa','Cuidado','Perdão','Propósito'];
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function lab(t){return '<div class="steplabel" style="color:var(--c2l);margin-top:6px">'+t+'</div>'}
 function coracao(){return '<svg class="c2heart" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 104C20 76 4 52 4 34C4 16 18 4 34 4C46 4 55 11 60 20C65 11 74 4 86 4C102 4 116 16 116 34C116 52 100 76 60 104Z" fill="var(--c2hf)" stroke="var(--c2hs)" stroke-width="4"/><g class="c2hole"><circle cx="60" cy="44" r="7" fill="var(--c2hs)"/><path d="M56 48h8l3 18h-14z" fill="var(--c2hs)"/></g></svg>'}
-function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=3;return '<div class="c2ri'+(on?' on':'')+(i===3?' nova':'')+'"><img src="chave-mini.png" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
+function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=3;return '<div class="c2ri'+(on?' on':'')+(i===3?' nova':'')+'"><img src="'+KCH(i+1,1)+'" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
 function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}vib([90,50,160]);setTimeout(function(){vib([60,40,60,40,120])},3600);
  var c=document.createElement('canvas');c.className='chfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
@@ -5020,31 +5020,21 @@ function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: redu
    x.globalAlpha=Math.max(0,p.l)*(p.tw?(.4+.6*Math.random()):1);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
   x.globalAlpha=1;if(dt<9000&&(P.length||F.length||k<plano.length))requestAnimationFrame(f);else c.remove()})(t0)}
 
-function chaveSVG(){var H='M100 172C42 128 14 98 14 64C14 34 36 14 62 14C80 14 93 25 100 40C107 25 120 14 138 14C164 14 186 34 186 64C186 98 158 128 100 172Z';
- return '<svg viewBox="0 0 200 380" role="img" aria-label="Chave dourada em pé, com o cabo em forma de coração e duas alianças dentro"><defs>'
- +'<linearGradient id="c2gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6E22"/><stop offset=".3" stop-color="#F3DC9A"/><stop offset=".55" stop-color="#C9973F"/><stop offset=".8" stop-color="#F0D58C"/><stop offset="1" stop-color="#8A6420"/></linearGradient>'
- +'<linearGradient id="c2gV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5418"/><stop offset=".35" stop-color="#F3DC9A"/><stop offset=".6" stop-color="#C9973F"/><stop offset="1" stop-color="#6E4A14"/></linearGradient></defs>'
- +'<path d="M92 198h16v158a8 8 0 0 1-16 0z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2"/>'
- +'<path d="M92 292H56v16h18v9H56v14h18v9H56v14h36z" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1.2" stroke-linejoin="round"/>'
- +'<rect x="84" y="168" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="88" y="179" width="24" height="7" rx="3" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/><rect x="84" y="187" width="32" height="10" rx="4" fill="url(#c2gV)" stroke="#6E4A14" stroke-width="1"/>'
- +'<path d="'+H+'" fill="none" stroke="#6E4A14" stroke-width="17" stroke-linejoin="round"/>'
- +'<path d="'+H+'" fill="none" stroke="url(#c2gH)" stroke-width="13" stroke-linejoin="round"/>'
- +'<path d="'+H+'" fill="none" stroke="#FFF3D0" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>'
- +'<image href="aliancas-entrelacadas.png" x="46" y="64" width="108" height="70" preserveAspectRatio="xMidYMid meet"/></svg>'}
+function chaveSVG(){return '<img src="'+KCH(4)+'" alt="Chave dourada em pé, com o cabo em forma de coração e dois balões de conversa">'}
 var caiu=false,ov=null,st=0,tocando=null;
 function guardar(){var u=ov&&ov.querySelector('.c2un');if(!u||caiu)return;caiu=true;u.classList.add('c2fall');setTimeout(render,RM?50:2300)}
 var TELAS=[
  function(){if(!caiu)return '<div class="c2un">'
    +'<div class="c2stamp"><span style="'+GOLD+'">Pilar concluído</span></div>'
    +'<div class="c2stage"><div class="c2keyw">'+chaveSVG()+'</div>'+coracao()+'</div>'
-   +'<div class="c2name"><div class="c2card"><div class="steplabel" style="color:var(--c2l)">Chave 4 de 8</div><h3 style="font-family:Libre Baskerville,Baskerville,Georgia,serif;font-weight:700;font-size:2.4rem;line-height:1.1;margin:6px 0 0;'+GOLD+'">Crescimento</h3>'
+   +'<div class="c2name"><div class="c2card"><div class="steplabel" style="color:var(--c2l)">Chave 4 de 8</div><h3 style="font-family:Libre Baskerville,Baskerville,Georgia,serif;font-weight:700;font-size:2.4rem;line-height:1.1;margin:6px 0 0;'+GOLD+'">Diálogo</h3>'
    +'<p style="margin:12px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t)">Cinco dias sobre comunicação. Agora você tem nas mãos uma ferramenta para quando uma conversa difícil começar.</p></div>'
    +'<button class="c2go" type="button" onclick="CH4.guardar()">Guardar no meu coração</button></div></div>';
   return '<div class="c2un c2done">'+lab('Pilar 4 · Comunicação')
    +'<div class="c2stage c2small">'+coracao()+'</div>'
    +'<div class="steplabel" style="color:var(--c2l);text-align:center">Guarde no seu coração</div>'
    +'<p style="font-family:var(--display);font-size:1.4rem;line-height:1.35;text-align:center;margin:8px auto 0;max-width:24ch;color:var(--c2t)">Não basta dividir a mesma casa. É preciso aprender a compartilhar o coração.</p>'
-   +'<p style="text-align:center;margin:10px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t);opacity:.9">Sempre que uma conversa difícil começar, abra o coração e use a chave do Crescimento.</p>'+'<div class="steplabel" style="color:var(--c2l);text-align:center;margin-top:22px">Guardado no coração · 4 de 8</div>'+fileira()+'</div>'},
+   +'<p style="text-align:center;margin:10px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t);opacity:.9">Sempre que uma conversa difícil começar, abra o coração e use a chave do Diálogo.</p>'+'<div class="steplabel" style="color:var(--c2l);text-align:center;margin-top:22px">Guardado no coração · 4 de 8</div>'+fileira()+'</div>'},
  function(){return lab('De onde vem o nosso crescimento')
   +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">A gente não cresce sozinho. Cresce em Cristo.</h3>'
   +'<p style="margin:12px 0 0;line-height:1.6;color:var(--c2t)">Paulo mostrou para onde a conversa de um casal aponta:</p>'
@@ -5052,7 +5042,7 @@ var TELAS=[
   +'<p style="margin:16px 0 0;line-height:1.6;color:var(--c2t)">Verdade dita com amor faz os dois crescerem na direção de Cristo.</p>'},
  function(){return lab('Como usar a chave')
   +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">Use esta chave quando uma conversa difícil começar.</h3>'
-  +'<div class="c2use"><img src="chave-mini.png" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">Isso nos faz crescer ou só vencer?</p></div></div>'
+  +'<div class="c2use"><img src="'+KCH(4,1)+'" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">Isso nos faz crescer ou só vencer?</p></div></div>'
   +'<p style="margin:16px 0 8px;font-weight:700;color:var(--c2t)">Por exemplo:</p><ul style="margin:0;padding-left:20px;line-height:1.7;color:var(--c2t)"><li>antes de uma palavra que pode rachar a parede</li><li>quando eu quiser cobrar em vez de pedir</li><li>quando a conversa começar a esquentar</li></ul>'
   +'<p class="small" style="margin:14px 0 0;color:var(--c2t);opacity:.8">A chave fica guardada no coração, na Minha jornada.</p>'},
  function(){return '<div class="c2call" role="group" aria-label="O Mentor está te chamando">'
@@ -5089,9 +5079,9 @@ function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.
 function vista(){try{return localStorage.getItem('fvp-chave4-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 4 · Comunicação</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 4.</h3>'
- +'<button type="button" class="c2fimb" onclick="CH4.abrir(0)" style="margin-top:22px"><img src="chave-mini.png" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave do Crescimento</span></span></button></div>'}
+ +'<button type="button" class="c2fimb" onclick="CH4.abrir(0)" style="margin-top:22px"><img src="'+KCH(4,1)+'" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave do Diálogo</span></span></button></div>'}
 function bloco(){setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},2600);
- return '<button type="button" class="c2fimb" onclick="CH4.abrir(0)"><img src="chave-mini.png" alt="" width="46"><span><b>Pilar concluído</b><span>Chave do Crescimento · abrir</span></span></button>'}
+ return '<button type="button" class="c2fimb" onclick="CH4.abrir(0)"><img src="'+KCH(4,1)+'" alt="" width="46"><span><b>Pilar concluído</b><span>Chave do Diálogo · abrir</span></span></button>'}
 return {tema:tema,abrir:abrir,bloco:bloco,tela:tela,guardar:guardar,atende:atende,recusa:recusa,semAudio:semAudio,fechar:fechar}})();
 const CAS=[
  {title:'A ideia foi de Deus',noEnd:true,ask:'',duo:'',screens:[
@@ -5294,7 +5284,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!
    if(state.track==='cas')state.day=(state.enc||0)+1;
   }
   if(g.dataset.done)markDone(+g.dataset.done);
-  if(k==='day')state.day=+(g.dataset.day||state.day);   if(k==='dia21')window.__P5D=+(g.dataset.p5d||21);if(k==='dia26')window.__P6D=+(g.dataset.p6d||26);if(k==='dia31')window.__P7D=+(g.dataset.p7d||31);
+  if(k==='day')state.day=+(g.dataset.day||state.day);   if(k==='dia21')window.__P5D=+(g.dataset.p5d||21);if(k==='dia26')window.__P6D=+(g.dataset.p6d||26);if(k==='dia31')window.__P7D=+(g.dataset.p7d||31);if(k==='dia36')window.__P8D=+(g.dataset.p8d||36);
   if(k==='parte'){state.day=+g.dataset.day;state.parte=+g.dataset.parte}
   go(k)});
 $('#helpTop').onclick=sheet;
@@ -5583,6 +5573,10 @@ window.P6API={feito:function(d){if(d>25&&d<31&&typeof markDone==='function')mark
 /* Pilar 7: ponte com a página dos dias e tela cheia (mesma classe .p6) enquanto o dia está aberto */
 window.P7API={feito:function(d){if(d>30&&d<36&&typeof markDone==='function')markDone(d)},jaFeito:function(d){try{return feitos().includes(d)}catch(e){return false}},sair:function(){go('journey')}};
 (function(){var g=window.go;window.go=function(k){var e=document.getElementById('screen'),on=k==='dia31';if(e&&on)e.classList.add('p6');var r=g.apply(this,arguments);if(e&&on)e.classList.add('p6','fase2');return r}})();
+</script><script>
+/* Pilar 8: ponte com a página dos dias e tela cheia (mesma classe .p6) enquanto o dia está aberto */
+window.P8API={feito:function(d){if(d>35&&d<41&&typeof markDone==='function')markDone(d)},jaFeito:function(d){try{return feitos().includes(d)}catch(e){return false}},sair:function(){go('journey')}};
+(function(){var g=window.go;window.go=function(k){var e=document.getElementById('screen'),on=k==='dia36';if(e&&on)e.classList.add('p6');var r=g.apply(this,arguments);if(e&&on)e.classList.add('p6','fase2');return r}})();
 </script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}

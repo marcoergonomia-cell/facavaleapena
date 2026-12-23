@@ -1,6 +1,6 @@
 # Faça Valer a Pena · Guia de como trabalhamos
 
-> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 22/12/2026.
+> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 23/12/2026.
 
 ## 1. O que é o app
 - Jornada **"40 dias de jornada a dois"** (subtítulo "Comece por você."), para casais: **mentoria cristã com princípios bíblicos**. Não é psicologia, terapia nem terapia de casal.
@@ -51,27 +51,29 @@ Fundamento: "8 dimensões do amor de Jesus pela sua noiva". Ao fim de cada pilar
 | 1 Origem | 1-5 | Projeto e Unidade (Mt 19.4-6; Ef 5.31-32) | Unidade |
 | 2 Aliança | 6-10 | Fidelidade e Permanência (Jo 13.1) | Fidelidade |
 | 3 Prioridade e parceria | 11-15 | Entrega e Sacrifício (Ef 5.25; Fp 2.5-8) | **Entrega** |
-| 4 Comunicação | 16-20 | Crescimento e Santificação (Ef 4.15) | — |
+| 4 Comunicação | 16-20 | Crescimento e Santificação (Ef 4.15) | **Diálogo** |
 | 5 Escolha e amor | 21-25 | Iniciativa e Busca (Lc 19.10; Rm 5.8) | Iniciativa |
 | 6 Intimidade | 26-30 | Cuidado e Nutrição (Ef 5.28-29); 4 colunas | Cuidado |
-| 7 Perdão e restauração | 31-35 | Perdão e Reconciliação (2Co 5.18-19) | — |
-| 8 Propósito e serviço | 36-40 | Esperança e Futuro (Jo 14.1-3) | — |
+| 7 Perdão e restauração | 31-35 | Perdão e Reconciliação (2Co 5.18-19) | Perdão |
+| 8 Propósito e serviço | 36-40 | Esperança e Futuro (Jo 14.1-3) | **Propósito** |
 
 Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parceria").
 
 ## 7. O que já existe (não repetir)
-- **No ar: Dias 1-35** (Pilares 1 a 7 completos).
+- **No ar: Dias 1-40** (os 8 pilares).
   - D1 Andar juntos (unidade) · D2 Deixar (4 caixas: o que eu trago) · D3 Unir (o que construímos) · D4 Caná "Quando Jesus está em casa" · D5 Uma só carne / videira.
   - D6 Mais que um contrato (contrato de papel, gesto da aliança, balança) · D7 Assumir (Gn 3.12-13; "A culpa procura um culpado") · D8 Fidelidade nas pequenas coisas (Lc 16.10; cofre da confiança; Agostinho) · D9 O jeito de Jesus (Ouvir Mc 4.10,34 · Paciência Jo 18.10-11 · Acolher Jo 21.9-13 · Dialogar Lc 10.38-42; Policarpo) · D10 A aliança permanece (Rute 1.16-17; Jo 14.18 na chave).
 - Citações já usadas: Agostinho, Billy Graham, Keller, Piper, Policarpo, C. S. Lewis. Frase do D6: "Não é o amor de vocês que sustenta o casamento. É a aliança de vocês que o mantém de pé." Não repetir.
 - **Pilar 3 (D11-15, chave Entrega):** D11 Onde está o nosso tesouro? (Mt 6.21, Marta e Maria) · D12 O que vem antes (Dt 24.5, "Na hora H") · D13 Decidir e dividir juntos (mesa das contas, Am 3.3) · D14 O amor toma a iniciativa (Mc 10.45) · D15 Abrir mão juntos (Rm 16.3-4).
-- **Pilar 4 (D16-20, chave Crescimento, Ef 4.15):** D16 O que sai da minha boca? (Ef 4.29, parede tijolo/rachadura) · D17 O que eu não digo (Pv 20.5, Bartimeu, pedido x cobrança) · D18 Como eu digo o que penso (Ef 4.15, Covey Hábito 5) · D19 Como Jesus fez: verdade e graça (samaritana Jo 4, 3 movimentos) · D20 Como enfrentamos nossas diferenças? (conversa de celular, frase de pausa, Ef 4.26, Pv 15.1). Fecho do pilar: "Não basta dividir a mesma casa. É preciso aprender a compartilhar o coração." Guardado para a virada dos últimos 20 dias: "Metade da jornada" (Ne 4.6) e o Acordo de conversa do casal.
+- **Pilar 4 (D16-20, chave Diálogo, antes "Crescimento", Ef 4.15):** D16 O que sai da minha boca? (Ef 4.29, parede tijolo/rachadura) · D17 O que eu não digo (Pv 20.5, Bartimeu, pedido x cobrança) · D18 Como eu digo o que penso (Ef 4.15, Covey Hábito 5) · D19 Como Jesus fez: verdade e graça (samaritana Jo 4, 3 movimentos) · D20 Como enfrentamos nossas diferenças? (conversa de celular, frase de pausa, Ef 4.26, Pv 15.1). Fecho do pilar: "Não basta dividir a mesma casa. É preciso aprender a compartilhar o coração." Guardado para a virada dos últimos 20 dias: "Metade da jornada" (Ne 4.6) e o Acordo de conversa do casal.
 - **Pilar 5 (D21-25, chave Iniciativa, Rm 5.8) = linguagens do amor, TODAS ali e só ali** (decisão do Marco). Abre a Fase 2 (fundo verde-noite, casa à noite). Eixo: o DESENCONTRO, cada um ama na própria linguagem e o outro não recebe; cena sem discussão, o app traz a necessidade à tona. D21 O lugar vazio (Toque físico) · D22 Só termino aqui (Tempo de qualidade) · D23 O presente que não veio (Presentes) · D24 Segunda, 7h (Atos de serviço) · D25 O cartão (Palavras de afirmação) + teste + chave. Fecho: "Amar é aprender a falar uma linguagem que talvez não seja a sua, mas que faz toda a diferença para quem está ao seu lado." Pode citar Gary Chapman como referência; não usar o nome do livro como título. Não espalhar linguagens em outros pilares. Código: build do projeto, prototipo/previa-pilar5/ (gen.py sobre o pacote propostas/pilar5 da branch pilar5-dias-21-25).
 - **Pilar 6 (D26-30, chave Cuidado, Ef 5.29), no ar em 23/12/2026.** Definição do Marco: "Intimidade é conhecer o outro e não precisar se esconder dele." Abre com a ideia do Timothy Keller, sem aspas (a edição brasileira não foi conferida). D26 Eu te conheço, e quero continuar te conhecendo (Os 6.3, celular entre os dois) · D27 O que você ainda cobre? (Gn 3.10, folhas de figueira) · D28 O que você faz com o que recebeu? (Pv 11.13, caixa = confiança) · D29 Jesus também abriu o coração (Mt 26.38, tudo em cinza) · D30 Sem medo e sem vergonha (Gn 2.25, envelope às 20h) + chave. Ainda faltam: áudio do D29 e ligação do Mentor.
   - Visual próprio do Pilar 6 (escolha do Marco, vale sobre as seções 8 e 9 só aqui): foto realista de ponta a ponta, sem moldura; cartão pequeno de vidro em degradê verde, letra branca, sem borda, botão claro; D29 inteiro cinza.
   - Código: `pilar6/index.html` (página dos cinco dias, aberta dentro do app na tela `dia26`), gerada no build do projeto por prototipo/previa-pilar6-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar6-caminhos/fonte.html. Nunca editar aqui à mão.
 - **Pilar 7 (D31-35, chave Perdão, 2Co 5.18), no ar em 23/12/2026.** Uma rachadura na parede da sala, consertada um passo por dia. D31 Eu também precisei de perdão (Cl 3.13, os dois mares) · D32 Pedir perdão sem "mas" (Lc 15.21, a tinta cai) · D33 Perdoar não é fingir que não doeu (Ef 4.31-32, a conta em aberto) · D34 Jesus restaurou Pedro sem humilhar (Jo 21, três brasas, grampos) · D35 A confiança volta com atitudes (Lc 19.8, uma camada por dia). Do D32 em diante a pessoa diz de que lado está (feriu, foi ferida, os dois, nada grande) e o dia muda. Pergunta da chave: "Isso conserta ou só cobre?" Mesmo visual do Pilar 6. A ressalva de segurança aparece uma vez, no D33.
   - Código: `pilar7/index.html` (tela `dia31`), gerada por prototipo/previa-pilar7-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar7/. Nunca editar aqui à mão.
+- **Pilar 8 (D36-40, chave Propósito, Jo 14.3), no ar em 23/12/2026.** "Uma missão lhe foi confiada": consolida os 7 pilares sem reensinar. D36 O que saiu da tela? (Mt 7.24, as sete chaves) · D37 Quem vive perto de nós (Dt 6.6) · D38 Uma casa de porta aberta (2Co 1.4) · D39 Jesus pegou a toalha (Jo 13) · D40 Escolham hoje (Js 24.15, pedra com as frases da pessoa, oitava chave com luz dourada, jardim, "Faça valer a pena"). Mesmo visual do Pilar 6; no D36 e no D40, verde com luz dourada.
+  - Código: `pilar8/index.html` (tela `dia36`), gerada por prototipo/previa-pilar8-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar8/. Desenhos próprios das chaves em `chaves/`. Nunca editar aqui à mão.
 - Alertas: Ef 4.29 é do Pilar 4 · toque no P5 = carinho do dia a dia (sexualidade = P6) · Emaús (Lc 24) guardado para o Pilar 8 · lava-pés só no fim (Pilar 8).
 
 ## 8. Já recusado (não propor de novo)
