@@ -27,7 +27,7 @@
 .casafim{background:#24453A;color:#F7F1E3;border-radius:18px;padding:18px 16px 16px;margin-top:8px;text-align:center}
 .casafim svg,.casaov svg{width:100%;height:auto;display:block}
 .cfk{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.cfh{font-family:Literata,Georgia,serif;font-size:1.25rem;margin:10px 0 6px;color:#F7F1E3}
+.cfh{font-family:var(--display);font-size:1.25rem;margin:10px 0 6px;color:#F7F1E3}
 .cft{margin:0 auto;max-width:32ch;font-size:.95rem;line-height:1.45}
 .cfs{margin:8px 0 0;font-size:.8rem;opacity:.8}
 .cnovo{animation:casaSobe 1s cubic-bezier(.2,.8,.2,1) .4s both}.cteto{animation:casaSobe 1.3s cubic-bezier(.2,.8,.2,1) .8s both}
@@ -180,7 +180,7 @@ input[type=range]{width:100%;accent-color:var(--deep)}
 .escada{display:flex;flex-direction:column-reverse;gap:6px;margin:14px 0 4px}
 .degrau{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:8px 14px;margin-left:calc(var(--i)*8%);border:1px solid var(--line);border-bottom-width:4px;border-radius:12px 12px 6px 6px;background:var(--paper);color:var(--soft);text-align:left;font:inherit;width:auto}
 .degrau .dn{font-weight:700;font-size:.85rem;color:inherit}
-.degrau .dt{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.degrau .dt{font-size:.8rem}
 .degrau .ds{font-size:.75rem;font-weight:700}
 .degrau.feito{background:var(--deep);border-color:var(--deep);color:#fff}
 .degrau.hoje{background:var(--dawn-soft);border-color:var(--dawn);color:var(--ink,#1f2a24);box-shadow:0 4px 14px rgba(0,0,0,.08)}
@@ -685,7 +685,7 @@ body.cor-tsuave .mvid{color:#F3EEE5}
 @keyframes mbpulsa{0%,100%{opacity:.35}50%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.mb.mbwait>.mbseta{animation:none;opacity:.8}}
 .mbfonte{opacity:0;transition:opacity .8s ease}.mbfonte.on{opacity:1}
-.dq{border-left:3px solid #A9573F;padding:4px 0 4px 14px;margin:14px 0 4px}.dq .q{font-family:var(--display);font-size:1.12rem;line-height:1.4;color:#A9573F;margin:0;text-wrap:balance}.dq .q span{color:#A9573F!important;background:none!important;-webkit-text-fill-color:#A9573F!important}.dq p:not(.q){color:var(--ink);opacity:.85;font-size:.98rem}#view h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){color:#A9573F!important}#view:has(.steps) h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){font-size:1.3rem!important;line-height:1.3!important}section.word{background:transparent!important;color:var(--ink)!important;border-left:3px solid #A9573F;border-radius:0!important;padding:4px 0 4px 16px!important}section.word .k{color:#A9573F!important;opacity:1!important}section.word .q{font-size:1.1rem!important;color:var(--ink)!important}section.word .hi,section.word .who,section.word summary,section.word p{color:var(--ink)!important}section.word button,section.word .btn{background:transparent!important;color:#1F4E4A!important;border:1.5px solid #1F4E4A!important}@media(max-height:700px){.c2ov{zoom:.92}}@media(max-height:645px){.c2ov{zoom:.86}}</style>
+.dq{border-left:3px solid #A9573F;padding:4px 0 4px 14px;margin:14px 0 4px}.dq .q{font-family:var(--display);font-size:1.12rem;line-height:1.4;color:#A9573F;margin:0;text-wrap:balance}.dq .q span{color:#A9573F!important;background:none!important;-webkit-text-fill-color:#A9573F!important}.dq p:not(.q){color:var(--ink);opacity:.85;font-size:.98rem}#view h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){color:#A9573F!important}#view:has(.steps) h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){font-size:1.3rem!important;line-height:1.3!important}section.word{background:transparent!important;color:var(--ink)!important;border-left:3px solid #A9573F;border-radius:0!important;padding:4px 0 4px 16px!important}section.word .k{color:#A9573F!important;opacity:1!important}section.word .q{font-size:1.1rem!important;color:var(--ink)!important}section.word .hi,section.word .who,section.word summary,section.word p{color:var(--ink)!important}section.word button,section.word .btn{background:transparent!important;color:#1F4E4A!important;border:1.5px solid #1F4E4A!important}@media(max-height:700px){.c2ov{zoom:.92}}@media(max-height:645px){.c2ov{zoom:.86}}[hidden]{display:none!important}</style>
 <style id="modo-app">
 .notes{display:none!important}
 .stage{display:flex!important;justify-content:center;max-width:none}
@@ -881,7 +881,7 @@ const tset=v=>{try{localStorage.setItem('fvp-trilha',v)}catch(e){}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-trilha]');if(t)tset(t.dataset.trilha);const o=e.target.closest('[data-portal-ok]');if(o){try{localStorage.setItem('fvp-portal-'+tget(),'1')}catch(x){}}},true);
 const sget=()=>{try{return localStorage.getItem('fvp-estacao')||''}catch(e){return ''}};
 const sset=v=>{try{localStorage.setItem('fvp-estacao',v)}catch(e){}};
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>dloc();
 function smsg(){const k=sget(),S=SEASONS[k];if(!S)return null;let r={};try{r=JSON.parse(localStorage.getItem('fvp-estacao-msg')||'{}')}catch(e){}
   if(r.s!==k){r={s:k,d:today(),i:0}}else if(r.d!==today()){r.i=(r.i+1)%S.m.length;r.d=today()}
   try{localStorage.setItem('fvp-estacao-msg',JSON.stringify(r))}catch(e){}return S.m[r.i%S.m.length]}
@@ -1148,7 +1148,7 @@ function perg(){var i=S.i,q=Q[i];
 function calc(){var p={};K.forEach(function(k){p[k]=0});S.resp.forEach(function(k){if(k)p[k]++});
  var o=K.slice().sort(function(a,b){return p[b]-p[a]});
  if(!p[o[0]])return {a:null};
- return {a:o[0],b:p[o[1]]?o[1]:null,e:p[o[0]]===p[o[1]],d:new Date().toISOString().slice(0,10)}}
+ return {a:o[0],b:p[o[1]]?o[1]:null,e:p[o[0]]===p[o[1]],d:dloc()}}
 function res(r){
  if(!r.a)return tela(lb('Seu jeito de amar')+tt('Ainda não deu para ver')+'<div class="card" style="margin-top:10px"><p style="margin:0;line-height:1.55">Tudo bem. Muita gente nunca parou para pensar nisso.</p><p style="margin:12px 0 0;line-height:1.55">Nos próximos dias, repare: em que momento você sentiu amor? Foi uma palavra, um tempo junto, uma ajuda, um gesto lembrado ou um abraço? Depois volte e faça o teste de novo.</p></div>'+bt('Fazer de novo','re')+bt('Voltar para Minha jornada','j',1));
  var A=J[r.a],B=r.b&&J[r.b];
@@ -1487,7 +1487,7 @@ function D(n){var c=CJ(),eu=c.euG==='ela',o=eu?'a':'o',art=(c.o==='a'?'a ':'o ')
     ['Jesus não só curou aquela mulher: no meio da multidão, parou, ouviu e a chamou de filha.','Nossas palavras também podem fazer alguém se sentir visto e amado.']],
    ['pa',['Hoje, diga ao seu cônjuge algo que você admira '+(fe?'nela':'nele')+'.','Não faça um elogio genérico.','Diga algo específico, verdadeiro e que talvez você ainda não tenha expressado em palavras.'],2],
    /* 21/12 (Marco: "aplicar tudo"): tela das 5 linguagens juntas antes do teste; no fechamento, o áudio do Mentor (espaço reservado), a chave e "Como usar a chave"; no fim, a ponte para o Pilar 6 */
-   ['cl'],['te'],['vz'],['au'],['ch'],['uc'],
+   ['cl'],['te'],['vz'],...(MENTOR_AUDIO[5]?[['au']]:[]),['ch'],['uc'],
    ['fim','Pilar 5 concluído!','Você conheceu as cinco linguagens do amor.','Amanhã: Pilar 6 · Intimidade. Quando um conhece o jeito de amar do outro, a intimidade fica mais profunda a cada dia.']]};
 }
 function DX(n){var d=D(n),e=null;d.S=d.S.filter(function(x){if(x[0]==='en'){e=x;return false}return true});d.en=e;
@@ -1811,7 +1811,7 @@ concluido=function(){P5X(String(idx('fim')))};
 /* D25: o resultado do teste segue para "a vez do cônjuge"; o resultado do cônjuge vai para "Vocês dois" e depois para a chave */
 var _res=res;res=function(r){_res(r);if(P5.d!==25)return;var b=document.querySelector('#view [data-jt="v"]');if(!b)return;
  if(S.modo==='c'){b.dataset.jt='xj'}else b.dataset.jt=vem(idx('vz'))};
-var _jun=juntos;juntos=function(){_jun();if(P5.d!==25)return;var b=document.querySelector('#view [data-jt="fim"]');if(b){b.textContent='Continuar';b.dataset.jt=vem(idx('au'))/* 21/12: depois de "Vocês dois", o áudio do Mentor e então a chave */}[].forEach.call(document.querySelectorAll('#view p.small'),function(p){if(/Amanhã/.test(p.textContent))p.remove()})};
+var _jun=juntos;juntos=function(){_jun();if(P5.d!==25)return;var b=document.querySelector('#view [data-jt="fim"]');if(b){b.textContent='Continuar';b.dataset.jt=vem(idx(MENTOR_AUDIO[5]?'au':'ch'))/* 21/12: depois de "Vocês dois", o áudio do Mentor e então a chave */}[].forEach.call(document.querySelectorAll('#view p.small'),function(p){if(/Amanhã/.test(p.textContent))p.remove()})};
 function P5A(a){if(a==='xn'){P5.d++;p5Prev(P5.d);return P5X('0')}if(a==='xj')return juntos();P5X(a.slice(1))}
 
 function acao(a){
@@ -1828,10 +1828,10 @@ return {card:card,abre:abre};
 })();
 
 
-function curioMsg(){const L=CURIO,d=new Date().toISOString().slice(0,10);let r={};try{r=JSON.parse(localStorage.getItem('fvp-curio')||'{}')}catch(e){}
+function curioMsg(){const L=CURIO,d=dloc();let r={};try{r=JSON.parse(localStorage.getItem('fvp-curio')||'{}')}catch(e){}
  if(r.d!==d){r={d,i:r.d==null?0:((r.i??-1)+1)%L.length}}
  try{localStorage.setItem('fvp-curio',JSON.stringify(r))}catch(e){}return L[r.i%L.length]}
-function sentMsg(m){const L=SENT[m];if(!L)return null;const d=new Date().toISOString().slice(0,10);let r={};try{r=JSON.parse(localStorage.getItem('fvp-sent-'+m)||'{}')}catch(e){}
+function sentMsg(m){const L=SENT[m];if(!L)return null;const d=dloc();let r={};try{r=JSON.parse(localStorage.getItem('fvp-sent-'+m)||'{}')}catch(e){}
   if(r.d!==d){r={d,i:r.d==null?0:((r.i??-1)+1)%L.length}}
   try{localStorage.setItem('fvp-sent-'+m,JSON.stringify(r))}catch(e){}return L[r.i%L.length]}
 const PIL=[
@@ -1939,7 +1939,7 @@ function markDone(d){ritmoMark();const F=feitos();if(F.includes(d))return;F.push
 /* Novidades 21/11: nome, ritmo, favoritos */
 const lsg=(k,d='')=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
 const lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-const dloc=(x=new Date())=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+function dloc(x=new Date()){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
 function ritmoMark(){let L=[];try{L=JSON.parse(lsg('fvp-ritmo','[]'))}catch(e){}const d=dloc();if(!L.includes(d)){L.push(d);L=L.slice(-60);lss('fvp-ritmo',JSON.stringify(L))}}
 function saudacao(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite'}
 let EDITDADOS=false;
@@ -2021,7 +2021,7 @@ const PASSO={1:()=>PASSO_ESC(1)||'Um momento a dois: um jantar, um passeio, uma 
  38:()=>PASSO_ESC(38)||'Procurar hoje uma pessoa e cuidar dela com um gesto simples.',
  39:()=>PASSO_ESC(39)||'Fazer um serviço por alguém da casa. E não contar a ninguém.',
  40:()=>PASSO_ESC(40)||'Escolher um gesto para continuar. A missão não termina hoje.'};
-const SIM_G=[()=>`Que tal perguntar hoje ${ref('para')}: “Em que eu posso te ajudar hoje?” E depois fazer, sem reclamar e sem cobrar nada em troca.`,()=>`Que tal separar hoje 20 minutos só para ${ref('')}? Celular longe, TV desligada. Pode ser um café, uma caminhada, uma conversa na cozinha.`,()=>`Que tal escolher hoje uma decisão, pequena ou grande, e pedir a opinião de ${ref('')} antes de decidir? Pode ser o jantar, uma compra, um compromisso.`];
+const SIM_G=[()=>`Que tal perguntar hoje ${ref('para')}: “Em que eu posso te ajudar hoje?” E depois fazer, sem reclamar e sem cobrar nada em troca.`,()=>`Que tal separar hoje 20 minutos só para ${ref('')}? Celular longe, TV desligada. Pode ser um café, uma caminhada, uma conversa na cozinha.`,()=>`Que tal escolher hoje uma decisão, pequena ou grande, e pedir a opinião ${ref('de')} antes de decidir? Pode ser o jantar, uma compra, um compromisso.`];
 const sD1=()=>{let v=null;try{v=localStorage.getItem('fvp-sim-d1')}catch(e){}return SIM_G[(v!==null&&SIM_G[+v])?+v:0]()};
 const casEnc=d=>d<=20;
 const abreDia=d=>d>35?`data-go="dia36" data-p8d="${d}"`:d>30?`data-go="dia31" data-p7d="${d}"`:d>25?`data-go="dia26" data-p6d="${d}"`:d>20?`data-go="dia21" data-p5d="${d}"`:casEnc(d)?`data-go="encounter" data-track="cas" data-enc="${d-1}"`:`data-go="day" data-day="${d}"`;
@@ -2240,15 +2240,15 @@ const R={
  },
  dia36(){
   var n=window.__P8D||36;window.__P8D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar8/index.html?v=07fab29c&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar8/index.html?v=151de7cc&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia31(){
   var n=window.__P7D||31;window.__P7D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=024f53c4&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=d52b9e8c&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia26(){
   var n=window.__P6D||26;window.__P6D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar6/index.html?v=4db0e32b&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar6/index.html?v=6d1f6de6&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia21(){
   var n=window.__P5D||21;window.__P5D=0;D21.abre();if(n>21)P5GO(n);
@@ -2257,7 +2257,7 @@ const R={
   view.innerHTML=`<h3 class="t" style="margin-top:6px">Retrato do casamento no Brasil</h3>`+MAPA.html();MAPA.ini();var c=view.querySelector('#mpsvg');if(c&&c.closest('.card')){c.closest('.card').style.marginTop='10px';var l=c.closest('.card').querySelector('.steplabel');if(l)l.remove()}
  },
  sabia(){
-  const CU=curioMsg();try{localStorage.setItem('fvp-sabia-visto',new Date().toISOString().slice(0,10))}catch(e){}
+  const CU=curioMsg();try{localStorage.setItem('fvp-sabia-visto',dloc())}catch(e){}
   view.innerHTML=`<h3 class="t" style="margin-top:6px">Você sabia?</h3><p class="sub">Uma curiosidade sobre o casamento a cada dia.</p>
   <div class="card curio" style="margin-top:10px"><p class="cq" style="font-family:var(--display);font-size:1.2rem;line-height:1.35;margin:0">${CU.q}</p><details style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">Ver a resposta</summary><p>${CU.a}</p><p>${CU.b}</p></details></div>`+'<button type="button" class="card" data-go="mapa" style="display:block;width:100%;text-align:left;margin-top:16px;cursor:pointer;font:inherit;color:inherit"><p style="margin:0;font-weight:700">Retrato do casamento no Brasil</p><p style="margin:6px 0 0;font-weight:700;color:#1F4E4A">Ver o mapa ›</p></button>';
  },
@@ -3825,14 +3825,14 @@ function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
   +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">'+(st===2?'Concluir':'Continuar')+'</button></div>')+'</div>';
  ov.querySelector('.c2x').onclick=function(){fechar();segue()};
  var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
- var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2){fechar();segue();return}st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2){fechar();segue();return}document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});st++;render();ov.scrollTop=0;if(st===3)vibra()};
  if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
 function atende(){para();st=4;render();var au=document.getElementById('c2au');if(au){au.play().catch(function(){})}}
 function semAudio(){}
 function recusa(){para();fechar();segue()}
 function segue(){var no=!!document.getElementById('ch1t');try{localStorage.setItem('fvp-chave1-vista','1')}catch(z){}try{if(no){state.step++;renderStep();var v=document.getElementById('view');if(v)v.scrollTop=0}else go(CURV||'journey')}catch(z){}}
-function fechar(){para();var au=document.getElementById('c2au');if(au)au.pause();if(ov){ov.remove();ov=null}}
-function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 1');document.body.appendChild(ov);render();if(!st)setTimeout(fogos,1750);if(st===3)vibra()}
+function fechar(){document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});para();var au=document.getElementById('c2au');if(au)au.pause();if(ov){ov.remove();ov=null}}
+function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 1');document.body.appendChild(ov);render();if(!st)setTimeout(function(){if(ov&&!st)fogos()},1750);if(st===3)vibra()}
 function vista(){try{return localStorage.getItem('fvp-chave1-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" id="ch1t" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 1 · Origem</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 1.</h3>'
@@ -3844,6 +3844,7 @@ function espera(){var f=feitos();if(vista()||![1,2,3,4,5].every(function(d){retu
  return '<button type="button" class="c2fimb" onclick="CH1.abrir(0)" style="margin:12px 0 0"><img src="'+KCH(1,1)+'" alt="" width="46"><span><b>Uma chave espera por você</b><span>Chave da Unidade · Pilar 1</span></span></button>'}
 return {espera:espera,vista:vista,tema:tema,abrir:abrir,bloco:bloco,tela:tela,guardar:guardar,atende:atende,recusa:recusa,semAudio:semAudio,fechar:fechar}})();
 
+var MENTOR_AUDIO={2:0,3:0,4:0,5:0};
 var CH2=(function(){
 var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
 var NOMES=['Unidade','Fidelidade','Entrega','Diálogo','Iniciativa','Cuidado','Perdão','Propósito'];
@@ -3921,17 +3922,17 @@ function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
  ov.className='c2ov t-'+(call?'preto':TEMA)+(VIDRO&&!call?' c2vid':'');
  var dots='<div class="c2dots">'+[0,1,2].map(function(k){return '<i class="'+(k<=st?'on':'')+'"></i>'}).join('')+'</div>';
  ov.innerHTML='<div class="c2in"><button class="c2x" type="button" aria-label="Fechar">✕</button>'+(limpa||call?'<div style="height:28px"></div>':dots)+'<div>'+TELAS[st]()+'</div>'
-  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">Continuar</button></div>')+'</div>';
+  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">'+(st===2&&!MENTOR_AUDIO[2]?'Concluir':'Continuar')+'</button></div>')+'</div>';
  ov.querySelector('.c2x').onclick=function(){fechar();segue()};
  var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
- var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2&&!MENTOR_AUDIO[2]){fechar();segue();return}document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});st++;render();ov.scrollTop=0;if(st===3)vibra()};
  if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
 function atende(){para();st=4;render();var au=document.getElementById('c2au');if(au){au.play().catch(function(){})}}
 function semAudio(){}
 function recusa(){para();fechar();segue()}
 function segue(){try{localStorage.setItem('fvp-chave2-vista','1')}catch(z){}try{if(state.track==='cas'&&state.enc===9){state.step++;renderStep();var v=document.getElementById('view');if(v)v.scrollTop=0}}catch(z){}}
-function fechar(){para();var au=document.getElementById('c2au');if(au)au.pause();if(ov){ov.remove();ov=null}}
-function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 2');document.body.appendChild(ov);render();if(!st)setTimeout(fogos,1750);if(st===3)vibra()}
+function fechar(){document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});para();var au=document.getElementById('c2au');if(au)au.pause();if(ov){ov.remove();ov=null}}
+function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 2');document.body.appendChild(ov);render();if(!st)setTimeout(function(){if(ov&&!st)fogos()},1750);if(st===3)vibra()}
 function vista(){try{return localStorage.getItem('fvp-chave2-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 2 · Aliança</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 2.</h3>'
@@ -4017,17 +4018,17 @@ function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
  ov.className='c2ov t-'+(call?'preto':TEMA)+(VIDRO&&!call?' c2vid':'');
  var dots='<div class="c2dots">'+[0,1,2].map(function(k){return '<i class="'+(k<=st?'on':'')+'"></i>'}).join('')+'</div>';
  ov.innerHTML='<div class="c2in"><button class="c2x" type="button" aria-label="Fechar">✕</button>'+(limpa||call?'<div style="height:28px"></div>':dots)+'<div>'+TELAS[st]()+'</div>'
-  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">Continuar</button></div>')+'</div>';
+  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">'+(st===2&&!MENTOR_AUDIO[3]?'Concluir':'Continuar')+'</button></div>')+'</div>';
  ov.querySelector('.c2x').onclick=function(){fechar();segue()};
  var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
- var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2&&!MENTOR_AUDIO[3]){fechar();segue();return}document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});st++;render();ov.scrollTop=0;if(st===3)vibra()};
  if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
 function atende(){para();st=4;render();var au=document.getElementById('c3au');if(au){au.play().catch(function(){})}}
 function semAudio(){}
 function recusa(){para();fechar();segue()}
 function segue(){try{localStorage.setItem('fvp-chave3-vista','1')}catch(z){}try{if(state.track==='cas'&&state.enc===14){state.step++;renderStep();var v=document.getElementById('view');if(v)v.scrollTop=0}}catch(z){}}
-function fechar(){para();var au=document.getElementById('c3au');if(au)au.pause();if(ov){ov.remove();ov=null}}
-function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 3');document.body.appendChild(ov);render();if(!st)setTimeout(fogos,1750);if(st===3)vibra()}
+function fechar(){document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});para();var au=document.getElementById('c3au');if(au)au.pause();if(ov){ov.remove();ov=null}}
+function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 3');document.body.appendChild(ov);render();if(!st)setTimeout(function(){if(ov&&!st)fogos()},1750);if(st===3)vibra()}
 function vista(){try{return localStorage.getItem('fvp-chave3-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 3 · Prioridade e parceria</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 3.</h3>'
@@ -4132,15 +4133,15 @@ function semana(){S=ld();PREVN=null;ORD=Q.map(function(c){return c.o.map(functio
  +'<div id="d11b">'+(S.done?doneHTML():qHTML())+'</div>'+(S.done?'':'<i data-r="d11" hidden></i>')+'</div>'}
 function qHTML(){var k=S.i,c=Q[k];
  return '<div class="steplabel" style="color:var(--soft)">Pergunta '+VIS[k]+' de 4 · '+e(c.lb)+'</div>'+dots(VIS[k]-1)+cena(dias(),ladrao(),false,ocup())
- +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(T(c.q))+'</h3><div class="stack" style="gap:8px;margin-top:10px'+(c.num?';display:grid;grid-template-columns:repeat(4,1fr)':'')+'">'
- +(c.num?[0,1,2,3,4,5,6,7]:ORD[k]).map(function(j){return '<button class="opt dyo'+(S.c[k]===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pick(this)" style="text-align:left"><b>'+e(T(c.o[j][0]))+'</b></button>'}).join('')
+ +'<h3 class="t" style="font-size:1.26rem;line-height:1.32;margin-top:8px">'+e(T(c.q))+'</h3><div class="stack" style="gap:8px;margin-top:10px'+(c.num?';display:grid;grid-template-columns:repeat(4,minmax(0,1fr))':'')+'">'
+ +(c.num?[0,1,2,3,4,5,6,7]:ORD[k]).map(function(j){return '<button class="opt dyo'+(S.c[k]===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pick(this)" style="'+(c.num?'text-align:center;padding:12px 2px;font-size:.88rem':'text-align:left')+'"><b>'+e(T(c.o[j][0]))+'</b></button>'}).join('')
  +'</div><div class="d11r"></div>'}
 function fala(k,j){var c=Q[k],o=c.o[j];if(!c.num)return o[2];var v=o[1];if(k===1)return v===0?'Tudo bem. Hoje é dia de enxergar, não de se culpar.':v<=2?'Esses momentos contam. Vamos colocá-los na semana.':v<=4?'Isso já é boa parte da semana com vocês dois. Que bom.':'Quase a semana inteira. Isso é guardar tesouro.';return v===0?'Então ele ocupa pouco espaço. Que bom.':v<=2?'Pouco, mas vale ficar de olho.':v<=4?'Já é boa parte da semana. Vale olhar com carinho.':'Quase a semana inteira. Sem culpa: hoje é dia de enxergar.'}
 var VIS={0:1,2:2,4:3,5:4};
 function precisaNum(k){return (k===0&&ef(0)!=='nenhum'&&ef(0)!=='nl')||k===2}
 function nxBtn(k){return '<button class="btn" type="button" onclick="D11.nx()" style="width:100%;margin-top:14px">'+(k<5?'Próxima pergunta':'Ver a nossa semana')+'</button>'}
-function numHTML(k){var c=Q[k+1],v=S.c[k+1];return '<div class="d11q"><h3 class="t" style="font-size:1.12rem;line-height:1.32;margin-top:16px">'+e(c.q)+'</h3><div style="gap:8px;margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr)">'
- +[0,1,2,3,4,5,6,7].map(function(j){return '<button class="opt dyo'+(v===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pn(this)"><b>'+e(c.o[j][0])+'</b></button>'}).join('')+'</div></div><div class="d11n">'+(v!=null?nxBtn(k):'')+'</div>'}
+function numHTML(k){var c=Q[k+1],v=S.c[k+1];return '<div class="d11q"><h3 class="t" style="font-size:1.12rem;line-height:1.32;margin-top:16px">'+e(c.q)+'</h3><div style="gap:8px;margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">'
+ +[0,1,2,3,4,5,6,7].map(function(j){return '<button class="opt dyo'+(v===j?' dysel':'')+'" type="button" data-j="'+j+'" onclick="D11.pn(this)" style="text-align:center;padding:12px 2px;font-size:.88rem"><b>'+e(c.o[j][0])+'</b></button>'}).join('')+'</div></div><div class="d11n">'+(v!=null?nxBtn(k):'')+'</div>'}
 function pick(b){var k=S.i,j=+b.dataset.j;sel(b);if(S.c[k]!==j&&Q[k+1]&&Q[k+1].num)S.c[k+1]=null;S.c[k]=j;sv();var w=W();
  var sc=w.querySelector('.d11sc');if(sc)sc.outerHTML=cena(dias(),ladrao(),false,ocup());
  w.querySelector('.d11r').innerHTML=mentor(fala(k,j))+(precisaNum(k)?numHTML(k):nxBtn(k));
@@ -4424,7 +4425,7 @@ function e15(b){var i=+b.dataset.i;sel(b);s('fvp-p3r-15',String(i));var r=docume
 function x15(t){s('fvp-p3r-15x',t.value.trim())}
 function sente15(){var c=g('fvp-p3r-15s'),ord=[0,1,2,3];
  return '<div style="margin-top:22px">'+L('Como eu me sinto')+'<h3 class="t" style="font-size:1.25rem;line-height:1.3;margin-top:8px">Pensar em abrir mão junto com '+cjn()+' me deixa…</h3>'
- +'<div class="stack" style="gap:8px;margin-top:12px">'+ord.map(function(i){return '<button class="opt dyo'+(c===String(i)?' dysel':'')+'" type="button" data-i="'+i+'" onclick="P3R.ef(this)" style="text-align:left">'+e(U(F15[i][0]))+'</button>'}).join('')+'</div><div id="p3rf"></div></div>'}
+ +'<div class="stack" style="gap:8px;margin-top:12px">'+ord.map(function(i){return '<button class="opt dyo'+(c===String(i)?' dysel':'')+'" type="button" data-i="'+i+'" onclick="P3R.ef(this)" style="text-align:left">'+e(U(F15[i][0]).replace(/\bseu (marido|cônjuge)/,'meu $1').replace(/\bsua esposa/,'minha esposa'))+'</button>'}).join('')+'</div><div id="p3rf"></div></div>'}
 function ef(b){var i=+b.dataset.i;sel(b);s('fvp-p3r-15s',String(i));var r=document.getElementById('p3rf');r.innerHTML=M([F15[i][1]]);ver(r)}
 function mentor15(){return L('Uma palavra do Mentor')+M(['Áquila e Priscila fabricavam tendas. Tenda se costura a dois: um segura o pano, o outro passa a linha. Se um solta, o ponto não fecha.','Ontem você tomou a iniciativa sozinh'+o()+'. Hoje vocês dois seguram o mesmo pano.','É isso que deixa uma casa de pé: não a renúncia de um, mas a entrega dos dois.'])}
 function passo15(){var c=g('fvp-p3r-15'),t=c==='9'?g('fvp-p3r-15x'):(c!==''&&c!=='2'?R15[+c][0]:'');
@@ -4890,7 +4891,7 @@ function mHTML(){var k=S.i;
  +mentorP(m[4].split('|').map(e))
  +'<div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:12px 16px"><div class="steplabel" style="color:#A9573F">Para levar</div><p style="margin:6px 0 0;line-height:1.5;font-weight:600">'+e(T(m[5]))+'</p></div>'
  +(k===2?'<p style="margin:14px 0 0;line-height:1.5;font-size:1.05rem">João resume assim: Jesus veio <b>“cheio de graça e de verdade”</b> (João 1.14).</p><div class="card" style="margin-top:12px;border-left:4px solid #A9573F;border-radius:0 14px 14px 0;padding:14px 16px"><div class="steplabel" style="color:#A9573F">Para refletir</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.15rem;line-height:1.42">Ser plenamente conhecido e verdadeiramente amado.</p><p class="small" style="margin:6px 0 0">Uma ideia de Timothy Keller, <i>O significado do casamento</i></p></div>':'')+'<button class="btn" type="button" onclick="D19.nx()" style="width:100%;margin-top:14px">'+(k<2?'Próximo movimento':'E você?')+'</button>'}
-function resp(j){return mentor(e(RQ[j]))+'<button class="btn" type="button" onclick="D19.nx()" style="width:100%;margin-top:14px">Continuar</button>'}
+function resp(j){return mentor(e(RQ[j]))+'<button class="btn" type="button" onclick="D19.nx()" style="width:100%;margin-top:14px">Seguir</button>'}
 function conversa(){S=ld();if(S.done){S={i:0,q:null,done:false};sv()}
  return '<div class="dyn">'+lab('A conversa no poço')
  +'<h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">A conversa no poço.</h3>'
@@ -5152,17 +5153,17 @@ function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
  ov.className='c2ov t-'+(call?'preto':TEMA)+(VIDRO&&!call?' c2vid':'');
  var dots='<div class="c2dots">'+[0,1,2].map(function(k){return '<i class="'+(k<=st?'on':'')+'"></i>'}).join('')+'</div>';
  ov.innerHTML='<div class="c2in"><button class="c2x" type="button" aria-label="Fechar">✕</button>'+(limpa||call?'<div style="height:28px"></div>':dots)+'<div>'+TELAS[st]()+'</div>'
-  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">Continuar</button></div>')+'</div>';
+  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">'+(st===2&&!MENTOR_AUDIO[4]?'Concluir':'Continuar')+'</button></div>')+'</div>';
  ov.querySelector('.c2x').onclick=function(){fechar();segue()};
  var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
- var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2&&!MENTOR_AUDIO[4]){fechar();segue();return}document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});st++;render();ov.scrollTop=0;if(st===3)vibra()};
  if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
 function atende(){para();st=4;render();var au=document.getElementById('c4au');if(au){au.play().catch(function(){})}}
 function semAudio(){}
 function recusa(){para();fechar();segue()}
 function segue(){try{localStorage.setItem('fvp-chave4-vista','1')}catch(z){}try{if(state.track==='cas'&&state.enc===19){state.step++;renderStep();var v=document.getElementById('view');if(v)v.scrollTop=0}}catch(z){}}
-function fechar(){para();var au=document.getElementById('c4au');if(au)au.pause();if(ov){ov.remove();ov=null}}
-function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 4');document.body.appendChild(ov);render();if(!st)setTimeout(fogos,1750);if(st===3)vibra()}
+function fechar(){document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});para();var au=document.getElementById('c4au');if(au)au.pause();if(ov){ov.remove();ov=null}}
+function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 4');document.body.appendChild(ov);render();if(!st)setTimeout(function(){if(ov&&!st)fogos()},1750);if(st===3)vibra()}
 function vista(){try{return localStorage.getItem('fvp-chave4-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 4 · Comunicação</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 4.</h3>'
@@ -5357,7 +5358,7 @@ function diarioDias(){const F=feitos(),N=Object.fromEntries(casNotesAll());const
  for(let d=Math.max(5,...feitos().filter(x=>typeof x==='number'));d>=1;d--){const v=lsg('fvp-volta-d'+d),dt=lsg('fvp-feito-data-'+d);const o={d,t:(CAS[d-1]||{}).title||'',data:dt?dt.slice(8,10)+'/'+dt.slice(5,7):'',passo:F.includes(d)&&PASSO[d]?PASSO[d]():'',foi:v!==''&&VOLTA_O[+v]?VOLTA_O[+v][0]:'',foiTxt:dget('c1v'+d),nota:N[d]||''};
   if(o.passo||o.foi||o.nota)out.push(o)}return out}
 const casNotesAll=()=>[1,2,3,4,5].map(x=>[x,x===1?[dget('c1d1'),dget('c1d1ideia'),dget('c1d1acaso'),dget('c1d1sim1'),dget('c1d1sim2'),dget('c1d1sim3')].filter(y=>y&&y.trim()).join(' · '):x===2?(()=>{try{const o=JSON.parse(localStorage.getItem('fvp-bd-d2')||'{}');return o.hk!=null?'Começar por: '+(['Carinho e demonstração de amor','Diálogo','Tempo de qualidade','Reconhecimento','Divisão das responsabilidades','Respeito nas discussões','Atenção e interesse','Confiança e transparência','Iniciativa e romantismo','Perdão e reconciliação'][o.hk]||''):''}catch(e){return ''}})():dget('c1d'+x)]).filter(x=>x[1].trim());
-const sabiaVisto=()=>{let v='';try{v=localStorage.getItem('fvp-sabia-visto')||''}catch(e){}return v===new Date().toISOString().slice(0,10)};
+const sabiaVisto=()=>{let v='';try{v=localStorage.getItem('fvp-sabia-visto')||''}catch(e){}return v===dloc()};
 function atalhosHTML(){const n=diarioDias().length,g=favs().length;
  return `<div class="atalhos"><button data-go="diario"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M10 8h5M10 12h5"/></svg><span>Meu diário</span><span class="ct">${n?n+(n>1?' dias':' dia'):'Abrir'}</span></button><button data-go="sabia">${sabiaVisto()?'':'<i class="novo" aria-label="novo"></i>'}<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Você sabia?</span><span class="ct">1 por dia</span></button><button data-go="favs"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Guardados</span><span class="ct">${g?g:'Nenhum ainda'}</span></button></div>`}
 function closeOverlays(){['#crisis','#sb'].forEach(s=>{const e=$(s);if(e)e.remove()})}

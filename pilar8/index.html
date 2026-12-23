@@ -305,14 +305,14 @@ function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
   +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">'+(st===2?'Concluir':'Continuar')+'</button></div>')+'</div>';
  ov.querySelector('.c2x').onclick=function(){fechar();segue()};
  var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
- var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2){fechar();segue();return}st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2){fechar();segue();return}document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});st++;render();ov.scrollTop=0;if(st===3)vibra()};
  if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
 function atende(){para();st=4;render();var au=document.getElementById('c4au');if(au){au.play().catch(function(){})}}
 function semAudio(){}
 function recusa(){para();fechar();segue()}
 function segue(){if(CH8.fim)CH8.fim()}
-function fechar(){para();var au=document.getElementById('c4au');if(au)au.pause();if(ov){ov.remove();ov=null}}
-function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 8');document.body.appendChild(ov);render();if(!st)setTimeout(fogos,1750);if(st===3)vibra()}
+function fechar(){document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});para();var au=document.getElementById('c4au');if(au)au.pause();if(ov){ov.remove();ov=null}}
+function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 8');document.body.appendChild(ov);render();if(!st)setTimeout(function(){if(ov&&!st)fogos()},1750);if(st===3)vibra()}
 function vista(){try{return localStorage.getItem('fvp-chave8-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
  return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 8 · Propósito e serviço</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 4.</h3>'

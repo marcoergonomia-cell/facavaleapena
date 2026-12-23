@@ -248,7 +248,7 @@ function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
   +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">'+(st===2?'Concluir':'Continuar')+'</button></div>')+'</div>';
  ov.querySelector('.c2x').onclick=function(){fechar();segue()};
  var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
- var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2){fechar();segue();return}st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2){fechar();segue();return}document.querySelectorAll('.chfx,.chflash').forEach(function(x){x.remove()});st++;render();ov.scrollTop=0;if(st===3)vibra()};
  if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
 function atende(){para();st=4;render();var au=document.getElementById('c4au');if(au){au.play().catch(function(){})}}
 function semAudio(){}
