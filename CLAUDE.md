@@ -61,7 +61,7 @@ Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parc
 
 ## 7. O que já existe (não repetir)
 - **No ar: Dias 1-40** (os 8 pilares).
-  - D1 Andar juntos (unidade) · D2 Deixar (4 caixas: o que eu trago) · D3 Unir (o que construímos) · D4 Caná "Quando Jesus está em casa" · D5 Uma só carne / videira.
+  - D1 Andar juntos (unidade) · D2 Deixar (4 caixas: o que eu trago) · D3 Unir (o que construímos) · D4 Caná "Quando Jesus está em casa" · D5 Uma só carne / videira + Chave da Unidade (Mt 19.6, só a primeira frase; "Isso é bom para nós?"; código em prototipo/previa-chave-unidade/gen.py).
   - D6 Mais que um contrato (contrato de papel, gesto da aliança, balança) · D7 Assumir (Gn 3.12-13; "A culpa procura um culpado") · D8 Fidelidade nas pequenas coisas (Lc 16.10; cofre da confiança; Agostinho) · D9 O jeito de Jesus (Ouvir Mc 4.10,34 · Paciência Jo 18.10-11 · Acolher Jo 21.9-13 · Dialogar Lc 10.38-42; Policarpo) · D10 A aliança permanece (Rute 1.16-17; Jo 14.18 na chave).
 - Citações já usadas: Agostinho, Billy Graham, Keller, Piper, Policarpo, C. S. Lewis. Frase do D6: "Não é o amor de vocês que sustenta o casamento. É a aliança de vocês que o mantém de pé." Não repetir.
 - **Pilar 3 (D11-15, chave Entrega):** D11 Onde está o nosso tesouro? (Mt 6.21, Marta e Maria) · D12 O que vem antes (Dt 24.5, "Na hora H") · D13 Decidir e dividir juntos (mesa das contas, Am 3.3) · D14 O amor toma a iniciativa (Mc 10.45) · D15 Abrir mão juntos (Rm 16.3-4).

@@ -685,7 +685,7 @@ body.cor-tsuave .mvid{color:#F3EEE5}
 @keyframes mbpulsa{0%,100%{opacity:.35}50%{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.mb.mbwait>.mbseta{animation:none;opacity:.8}}
 .mbfonte{opacity:0;transition:opacity .8s ease}.mbfonte.on{opacity:1}
-.dq{border-left:3px solid #A9573F;padding:4px 0 4px 14px;margin:14px 0 4px}.dq .q{font-family:var(--display);font-size:1.12rem;line-height:1.4;color:#A9573F;margin:0;text-wrap:balance}.dq .q span{color:#A9573F!important;background:none!important;-webkit-text-fill-color:#A9573F!important}.dq p:not(.q){color:var(--ink);opacity:.85;font-size:.98rem}#view h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){color:#A9573F!important}#view:has(.steps) h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){font-size:1.3rem!important;line-height:1.3!important}section.word{background:transparent!important;color:var(--ink)!important;border-left:3px solid #A9573F;border-radius:0!important;padding:4px 0 4px 16px!important}section.word .k{color:#A9573F!important;opacity:1!important}section.word .q{font-size:1.1rem!important;color:var(--ink)!important}section.word .hi,section.word .who,section.word summary,section.word p{color:var(--ink)!important}section.word button,section.word .btn{background:transparent!important;color:#1F4E4A!important;border:1.5px solid #1F4E4A!important}</style>
+.dq{border-left:3px solid #A9573F;padding:4px 0 4px 14px;margin:14px 0 4px}.dq .q{font-family:var(--display);font-size:1.12rem;line-height:1.4;color:#A9573F;margin:0;text-wrap:balance}.dq .q span{color:#A9573F!important;background:none!important;-webkit-text-fill-color:#A9573F!important}.dq p:not(.q){color:var(--ink);opacity:.85;font-size:.98rem}#view h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){color:#A9573F!important}#view:has(.steps) h3.t:not(:has(+ .stack)):not(:has(+ div .opt)){font-size:1.3rem!important;line-height:1.3!important}section.word{background:transparent!important;color:var(--ink)!important;border-left:3px solid #A9573F;border-radius:0!important;padding:4px 0 4px 16px!important}section.word .k{color:#A9573F!important;opacity:1!important}section.word .q{font-size:1.1rem!important;color:var(--ink)!important}section.word .hi,section.word .who,section.word summary,section.word p{color:var(--ink)!important}section.word button,section.word .btn{background:transparent!important;color:#1F4E4A!important;border:1.5px solid #1F4E4A!important}@media(max-height:700px){.c2ov{zoom:.92}}@media(max-height:645px){.c2ov{zoom:.86}}</style>
 <style id="modo-app">
 .notes{display:none!important}
 .stage{display:flex!important;justify-content:center;max-width:none}
@@ -1908,7 +1908,7 @@ function casaSVG2D(n,anim,mini){
 function casaFimHTML(){
  const n=casaCount();if(!n)return '';const p=Math.floor((n-1)/5),b=(n-1)%5;let h,t,sub;
  if(n>=40){h='Minha casa está construída.';t='40 dias. 8 pilares. 8 aprendizados. Uma construção para a vida inteira.';sub='A chuva vem para todas as casas. A diferença está no alicerce. Mt 7.24-27'}
- else if(b===4){h=`Pilar ${p+1} completo: ${CASA_PARTE[p].toLowerCase()}`;t=p===1?'Hoje aprendemos que a aliança permanece: fidelidade é escolher o outro todos os dias, também quando fica difícil.':`Ao final, eu ${PIL[p].g}`;sub=`Próximo: Pilar ${p+2}, ${PIL[p+1].n}. Chega em breve.`}
+ else if(b===4){h=`Pilar ${p+1} completo: ${CASA_PARTE[p].toLowerCase()}`;t=p===0?'Hoje aprendemos que o nosso casamento nasceu no projeto de Deus. E é sobre esse fundamento que vamos construir.':p===1?'Hoje aprendemos que a aliança permanece: fidelidade é escolher o outro todos os dias, também quando fica difícil.':`Ao final, eu ${PIL[p].g}`;sub=`Próximo: Pilar ${p+2}, ${PIL[p+1].n}.`}
  else{h=CASA_T[n-1];t=`Pilar ${p+1} · ${PIL[p].n}: ${CASA_PARTE[p].toLowerCase()}`;sub=`Dia ${b+1} de 5 do pilar${b===3?' · Como Jesus fez':''}`}
  return `<div class="casafim"><div class="cfk">Dia ${n} concluído · ${n} de 40</div>${casaSVG(n,true,false)}<h3 class="cfh">${h}</h3><p class="cft">${t}</p><p class="cfs">${sub}</p></div>`;
 }
@@ -2165,7 +2165,7 @@ const R={
   const etp=([t,r],i)=>{const a=i*5+1,z=a+4,on=i<=7;return `<button class="etp ${on?'now':'locked'}" ${on?(i===7?'data-go="etapa8"':i===6?'data-go="etapa7"':i===5?'data-go="etapa6"':i===4?'data-go="etapa5"':i===3?'data-go="etapa4"':i===2?'data-go="etapa3"':i===1?'data-go="etapa2"':'data-go="etapa"'):'aria-disabled="true"'}><span class="eb">Pilar<b>${i+1}</b></span><span><span class="tt">${t}</span><br><span class="rf">Dias ${a} a ${z}<br>${r}</span></span><span class="small">${on?(i===7?(D40OK?'✓ Pilar concluído ›':D39OK?'Dia 40 liberado ›':D38OK?'Dia 39 liberado ›':D37OK?'Dia 38 liberado ›':D36OK?'Dia 37 liberado ›':D35OK?'Dia 36 liberado ›':'Depois do Pilar 7 ›'):i===6?(D35OK?'✓ Pilar concluído ›':D34OK?'Dia 35 liberado ›':D33OK?'Dia 34 liberado ›':D32OK?'Dia 33 liberado ›':D31OK?'Dia 32 liberado ›':D30OK?'Dia 31 liberado ›':'Depois do Pilar 6 ›'):i===5?(D30OK?'✓ Pilar concluído ›':D29OK?'Dia 30 liberado ›':D28OK?'Dia 29 liberado ›':D27OK?'Dia 28 liberado ›':D26OK?'Dia 27 liberado ›':D25OK?'Dia 26 liberado ›':'Depois do Pilar 5 ›'):i===4?(D25OK?'✓ Pilar concluído ›':D24OK?'Dia 25 liberado ›':D23OK?'Dia 24 liberado ›':D22OK?'Dia 23 liberado ›':D21OK?'Dia 22 liberado ›':D20OK?'Dia 21 liberado ›':'Depois do Pilar 4 ›'):i===3?(D20OK?'✓ Pilar concluído ›':D19OK?'Dia 20 liberado ›':D18OK?'Dia 19 liberado ›':D17OK?'Dia 18 liberado ›':D16OK?'Dia 17 liberado ›':D15OK?'Dia 16 liberado ›':'Depois do Pilar 3 ›'):i===2?(D15OK?'✓ Pilar concluído ›':D14OK?'Dia 15 liberado ›':D13OK?'Dia 14 liberado ›':D12OK?'Dia 13 liberado ›':D11OK?'Dia 12 liberado ›':D10OK?'Dia 11 liberado ›':'Depois do Pilar 2 ›'):i===1?(D10OK?'✓ Pilar concluído ›':D9OK?'Dia 10 liberado ›':D8OK?'Dia 9 liberado ›':D7OK?'Dia 8 liberado ›':D6OK?'Dia 7 liberado ›':P1OK?'Dia 6 liberado ›':'Depois do Pilar 1 ›'):(P1OK?'✓ Concluído ›':'Em andamento ›')):'Em breve'}</span></button>`};
   view.innerHTML=`${ritmoTopo().replace('class="ritmo topo ',hojeGo(d,open)+' role="button" aria-label="Abrir o dia de hoje" class="ritmo topo semana ')}${saudHTML(1)}${atalhosHTML()}
   <h3 class="t jt">Minha jornada</h3>
-  <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK&&D40OK?'40 de 40 dias · Jornada concluída':`Dia ${d} de 40 · Pilar ${Math.ceil(d/5)} de 8`}</div></button>${P1OK&&D40OK?`<button class="hojego" ${abreDia(40)}><span class="hk">Os 40 dias terminam. A missão continua.</span><span class="ht">Uma missão lhe foi confiada</span><span class="hc">Rever o Dia 40 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${casaMiniHTML()}
+  <div class="mod"><button class="modgo" ${hojeGo(d,open)}><div class="k">Trilha do casamento</div><h4>40 dias de jornada a dois</h4><div class="small" style="color:inherit;opacity:.85;margin:-4px 0 8px">Comece por você.</div><div class="prog"><b style="width:${d/40*100}%"></b></div><div class="small" style="color:inherit;opacity:.85;margin-top:6px">${P1OK&&D40OK?'40 de 40 dias · Jornada concluída':`Dia ${d} de 40 · Pilar ${Math.ceil(d/5)} de 8`}</div></button>${P1OK&&D40OK?`<button class="hojego" ${abreDia(40)}><span class="hk">Os 40 dias terminam. A missão continua.</span><span class="ht">Uma missão lhe foi confiada</span><span class="hc">Rever o Dia 40 ›</span></button>`:`<button class="hojego" ${hojeGo(d,open)}><span class="hk">${HKIND[d]||'Hoje'} · Dia ${d}</span><span class="ht">${DN[d].split(' · ')[1]||DN[d]}</span><span class="hc">Começar ›</span></button>`}${vidCard('cas-e1','Pilar 1 · Origem','Pilar 1 · Origem',3)}</div>${CH1.espera()}${casaMiniHTML()}
   <div class="stack" style="margin-top:12px">${PA>0?`<details class="maisetp"><summary><span class="ab">Pilares concluídos (${PA})</span><span class="fe">Recolher os concluídos</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(0,PA).map((e,i)=>etp(e,i)).join('')}</div></details>`:''}${PA<8?etp(ETS[PA],PA):''}
    ${PA<7?`<details class="maisetp" ${etAberto()}><summary><span class="ab">${PA<6?'Mais '+(7-PA)+' pilares pela frente':'Mais 1 pilar pela frente'}</span><span class="fe">Recolher os pilares</span></summary><div class="stack" style="margin-top:8px">${ETS.slice(PA+1).map((e,i)=>etp(e,i+PA+1)).join('')}</div></details>`:''}</div>${MAPA.card()}
   <div class="prox hojec2">${passoHTML(passoHoje(d))}</div>
@@ -2274,7 +2274,7 @@ const R={
   view.innerHTML=`<button class="btn ghost" data-go="journey" style="border:0;padding:6px 0;width:auto;font-weight:600">‹ Voltar aos 8 pilares</button>
   <div class="steplabel" style="margin-top:6px">Pilar 1 de 8 · Dias 1 a 5</div>
   <h3 class="t" style="margin-top:4px">Origem</h3><p class="small" style="margin-top:-4px">Nosso casamento nasceu no coração de Deus.</p><p class="small" style="margin:4px 0 0"><b>Ao final, eu</b> compreendo que meu casamento nasceu no projeto de Deus e escolho construí-lo sobre esse fundamento.</p>
-  <p style="margin:8px 0 4px">Um degrau por dia. ${all?'Você subiu os 5 degraus deste pilar.':'O degrau de hoje está aceso.'}</p>
+  <p style="margin:8px 0 4px">Um degrau por dia. ${all&&CH1.vista()?'Pilar 1 concluído. A chave da Unidade está guardada no coração.':all?'Você subiu os 5 degraus deste pilar.':'O degrau de hoje está aceso.'}</p>
   <div class="escada" role="list">${[1,2,3,4,5].map(x=>{const done=F.includes(x),now=!all&&x===d;const st=done?'feito':now?'hoje':'futuro';
    return `<button role="listitem" class="degrau ${st} ${x===lit?'acende':''}" style="--i:${x-1}" ${abreDia(x)} aria-label="Dia ${x}${done?', feito':now?', hoje':''}"><span class="dn">Dia ${x}</span><span class="dt">${DN[x].split(' · ')[1]}</span><span class="ds">${done?'✓ Feito':now?'Hoje':''}</span></button>`}).join('')}</div>
   <p class="small" style="margin-top:10px">Se um dia ficar para trás, o degrau espera por você.</p>
@@ -3757,6 +3757,93 @@ return {abre:abre,fa:fa,screen:screen,pick:pick,nx:nx,redo:redo,fim:fim,passo:pa
 
 /* ================= CHAVE DO PILAR 2 + "O Mentor está te chamando" ================= */
 function KCH(n,mini){return 'chaves/k'+n+(mini?'-mini':'')+'.png'}
+var CH1=(function(){
+var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
+var NOMES=['Unidade','Fidelidade','Entrega','Diálogo','Iniciativa','Cuidado','Perdão','Propósito'];
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function lab(t){return '<div class="steplabel" style="color:var(--c2l);margin-top:6px">'+t+'</div>'}
+function coracao(){return '<svg class="c2heart" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 104C20 76 4 52 4 34C4 16 18 4 34 4C46 4 55 11 60 20C65 11 74 4 86 4C102 4 116 16 116 34C116 52 100 76 60 104Z" fill="var(--c2hf)" stroke="var(--c2hs)" stroke-width="4"/><g class="c2hole"><circle cx="60" cy="44" r="7" fill="var(--c2hs)"/><path d="M56 48h8l3 18h-14z" fill="var(--c2hs)"/></g></svg>'}
+function fileira(){return '<div class="c2row">'+NOMES.map(function(n,i){var on=i<=0;return '<div class="c2ri'+(on?' on':'')+(i===0?' nova':'')+'"><img src="'+KCH(i+1,1)+'" alt="" width="30" class="'+(on?'':'off')+'"><span>'+(on?n:(i+1))+'</span></div>'}).join('')+'</div>'}
+function fogos(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}vib([90,50,160]);setTimeout(function(){vib([60,40,60,40,120])},3600);
+ var c=document.createElement('canvas');c.className='chfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+ var fl=document.createElement('div');fl.className='chflash';document.body.appendChild(fl);setTimeout(function(){fl.remove()},1400);
+ var x=c.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1),P=[],F=[],t0=performance.now();
+ W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+ var PAL=[['#F3DC9A','#E8AE4C'],['#FBF9F5','#F0D58C'],['#E8AE4C','#C9973F'],['#F6E7C1','#FBF9F5'],['#F0B76A','#F3DC9A']];
+ function boom(fx,fy,big){var pal=PAL[Math.floor(Math.random()*PAL.length)],n=big?160:110,sp=big?5.2:4;
+  for(var i=0;i<n;i++){var a=Math.random()*6.283,v=(Math.random()*.6+.4)*sp*dpr*(big?1.15:1);
+   P.push({x:fx,y:fy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.006+Math.random()*.007,c:pal[i%2],r:(1.3+Math.random()*1.8)*dpr,tw:Math.random()<.3})}
+  for(var k=0;k<24;k++){var a2=Math.random()*6.283;P.push({x:fx,y:fy,vx:Math.cos(a2)*1.2*dpr,vy:Math.sin(a2)*1.2*dpr,l:1,d:.004,c:'#FBF9F5',r:1*dpr,tw:true})}}
+ function foguete(tx,ty,big){F.push({x:tx*W+(Math.random()-.5)*40*dpr,y:H+10,tx:tx*W,ty:ty*H,big:big})}
+ var plano=[[0,.5,.28,1],[120,.2,.22],[260,.8,.2],[600,.35,.14],[750,.68,.34],[1100,.12,.4],[1250,.9,.38],[1600,.5,.12,1],[1900,.28,.3],[2100,.74,.16],[2500,.45,.42],[2800,.15,.18],[3000,.85,.24],
+  [3600,.3,.2,1],[3650,.7,.22,1],[3750,.5,.12,1],[3850,.15,.35],[3900,.85,.32],[4100,.5,.32,1]],k=0;
+ (function f(now){var dt=now-t0;while(k<plano.length&&dt>=plano[k][0]){foguete(plano[k][1],plano[k][2],plano[k][3]);k++}
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  for(var i=F.length-1;i>=0;i--){var r=F[i];var vy=(r.ty-r.y)*.075-2*dpr;r.y+=vy;r.x+=(r.tx-r.x)*.06;
+   x.globalAlpha=.9;x.fillStyle='#F6E7C1';x.beginPath();x.arc(r.x,r.y,1.8*dpr,0,6.283);x.fill();
+   x.globalAlpha=.35;x.fillRect(r.x-.8*dpr,r.y,1.6*dpr,14*dpr);
+   if(r.y<=r.ty+6*dpr){boom(r.x,r.y,r.big);F.splice(i,1)}}
+  for(var i2=P.length-1;i2>=0;i2--){var p=P[i2];p.vx*=.982;p.vy=p.vy*.982+.05*dpr;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0){P.splice(i2,1);continue}
+   x.globalAlpha=Math.max(0,p.l)*(p.tw?(.4+.6*Math.random()):1);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+  x.globalAlpha=1;if(dt<9000&&(P.length||F.length||k<plano.length))requestAnimationFrame(f);else c.remove()})(t0)}
+
+function chaveSVG(){return '<img src="'+KCH(1)+'" alt="Chave dourada em pé, com o cabo em forma de coração e duas alianças">'}
+var caiu=false,ov=null,st=0,tocando=null;
+function guardar(){var u=ov&&ov.querySelector('.c2un');if(!u||caiu)return;caiu=true;u.classList.add('c2fall');setTimeout(render,RM?50:2300)}
+var TELAS=[
+ function(){if(!caiu)return '<div class="c2un">'
+   +'<div class="c2stamp"><span style="'+GOLD+'">Pilar concluído</span></div>'
+   +'<div class="c2stage"><div class="c2keyw">'+chaveSVG()+'</div>'+coracao()+'</div>'
+   +'<div class="c2name"><div class="c2card"><div class="steplabel" style="color:var(--c2l)">Chave 1 de 8</div><h3 style="font-family:Libre Baskerville,Baskerville,Georgia,serif;font-weight:700;font-size:2.4rem;line-height:1.1;margin:6px 0 0;'+GOLD+'">Unidade</h3>'
+   +'<p style="margin:12px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t)">Cinco dias sobre a origem do casamento. Agora você tem nas mãos uma ferramenta para decidir a dois.</p></div>'
+   +'<button class="c2go" type="button" onclick="CH1.guardar()">Guardar no meu coração</button></div></div>';
+  return '<div class="c2un c2done">'+lab('Pilar 1 · Origem')
+   +'<div class="c2stage c2small">'+coracao()+'</div>'
+   +'<div class="steplabel" style="color:var(--c2l);text-align:center">Guarde no seu coração</div>'
+   +'<p style="font-family:var(--display);font-size:1.4rem;line-height:1.35;text-align:center;margin:8px auto 0;max-width:24ch;color:var(--c2t)">Hoje você sabe: juntos, somos mais do que cada um sozinho.</p>'
+   +'<p style="text-align:center;margin:10px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t);opacity:.9">Sempre que surgir a vontade de decidir sozinho, abra o coração e use a chave da Unidade.</p>'
+   +'<div class="steplabel" style="color:var(--c2l);text-align:center;margin-top:22px">Guardado no coração · 1 de 8</div>'+fileira()+'</div>'},
+ function(){return lab('De onde vem a nossa unidade')
+  +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">Quando perguntaram sobre separação, Jesus voltou ao começo.</h3>'
+  +'<p style="margin:12px 0 0;line-height:1.6;color:var(--c2t)">Alguns fariseus quiseram colocar Jesus à prova e perguntaram quando um homem podia deixar a sua mulher. Ele respondeu com o projeto de Deus para o casal:</p>'
+  +'<div class="c2q"><p style="margin:0;font-family:var(--display);font-size:1.3rem;line-height:1.4;'+GOLD+'">“Assim, eles já não são dois, mas sim uma só carne.”</p><p class="small" style="margin:8px 0 0;color:var(--c2t);opacity:.8">Mateus 19.6 (NVI)</p></div>'
+  +'<p style="margin:16px 0 0;line-height:1.6;color:var(--c2t)">Ser um não apaga quem você é. É deixar de viver apenas o meu e construir o nosso.</p>'},
+ function(){return lab('Como usar a chave')
+  +'<h3 style="font-family:var(--display);font-size:1.5rem;line-height:1.25;margin:8px 0 0;color:var(--c2t)">Use esta chave quando surgir a vontade de decidir sozinho.</h3>'
+  +'<div class="c2use"><img src="'+KCH(1,1)+'" alt="" width="64"><div><div class="steplabel" style="color:var(--c2l)">Antes, pergunte</div><p style="margin:2px 0 0;font-family:var(--display);font-size:1.35rem;line-height:1.3;'+GOLD+'">Isso é bom para nós?</p></div></div>'
+  +'<p style="margin:16px 0 8px;font-weight:700;color:var(--c2t)">Por exemplo, antes de:</p><ul style="margin:0;padding-left:20px;line-height:1.7;color:var(--c2t)"><li>fazer uma compra maior</li><li>assumir um compromisso no fim de semana</li><li>dar uma resposta à família sobre os dois</li></ul>'
+  +'<p class="small" style="margin:14px 0 0;color:var(--c2t);opacity:.8">A chave fica guardada no coração.</p>'}
+];
+function vibra(){if(RM)return;try{if(navigator.vibrate){navigator.vibrate([400,250,400,900,400,250,400]);tocando=setTimeout(function(){tocando=null},3000)}}catch(z){}}
+function para(){try{if(navigator.vibrate)navigator.vibrate(0)}catch(z){}if(tocando){clearTimeout(tocando);tocando=null}}
+var TEMA='preto',VIDRO=false;function tema(t,v){TEMA=t;if(v!=null)VIDRO=!!v;if(ov)render()}
+function render(){var n=TELAS.length,limpa=st===0&&!caiu,call=st>=3;
+ ov.className='c2ov t-'+(call?'preto':TEMA)+(VIDRO&&!call?' c2vid':'');
+ var dots='<div class="c2dots">'+[0,1,2].map(function(k){return '<i class="'+(k<=st?'on':'')+'"></i>'}).join('')+'</div>';
+ ov.innerHTML='<div class="c2in"><button class="c2x" type="button" aria-label="Fechar">✕</button>'+(limpa||call?'<div style="height:28px"></div>':dots)+'<div>'+TELAS[st]()+'</div>'
+  +(limpa||call?'':'<div class="navrow" style="margin-top:22px">'+(st>0?'<button class="btn ghost" id="c2b">Voltar</button>':'<span></span>')+'<button class="btn" id="c2n">'+(st===2?'Concluir':'Continuar')+'</button></div>')+'</div>';
+ ov.querySelector('.c2x').onclick=function(){fechar();segue()};
+ var b=ov.querySelector('#c2b');if(b)b.onclick=function(){st--;render();ov.scrollTop=0};
+ var nx=ov.querySelector('#c2n');if(nx)nx.onclick=function(){if(st===2){fechar();segue();return}st++;render();ov.scrollTop=0;if(st===3)vibra()};
+ if(st===3)ov.querySelector('.c2call').addEventListener('pointerdown',para,{once:true})}
+function atende(){para();st=4;render();var au=document.getElementById('c2au');if(au){au.play().catch(function(){})}}
+function semAudio(){}
+function recusa(){para();fechar();segue()}
+function segue(){var no=!!document.getElementById('ch1t');try{localStorage.setItem('fvp-chave1-vista','1')}catch(z){}try{if(no){state.step++;renderStep();var v=document.getElementById('view');if(v)v.scrollTop=0}else go(CURV||'journey')}catch(z){}}
+function fechar(){para();var au=document.getElementById('c2au');if(au)au.pause();if(ov){ov.remove();ov=null}}
+function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 1');document.body.appendChild(ov);render();if(!st)setTimeout(fogos,1750);if(st===3)vibra()}
+function vista(){try{return localStorage.getItem('fvp-chave1-vista')==='1'}catch(z){return false}}
+function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
+ return '<div class="dyn" id="ch1t" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 1 · Origem</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 1.</h3>'
+ +'<button type="button" class="c2fimb" onclick="CH1.abrir(0)" style="margin-top:22px"><img src="'+KCH(1,1)+'" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave da Unidade</span></span></button></div>'}
+function bloco(){setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},2600);
+ return '<button type="button" class="c2fimb" onclick="CH1.abrir(0)"><img src="'+KCH(1,1)+'" alt="" width="46"><span><b>Pilar concluído</b><span>Chave da Unidade · abrir</span></span></button>'}
+/* cartão para quem terminou o Dia 5 antes de a chave existir */
+function espera(){var f=feitos();if(vista()||![1,2,3,4,5].every(function(d){return f.indexOf(d)>=0}))return '';
+ return '<button type="button" class="c2fimb" onclick="CH1.abrir(0)" style="margin:12px 0 0"><img src="'+KCH(1,1)+'" alt="" width="46"><span><b>Uma chave espera por você</b><span>Chave da Unidade · Pilar 1</span></span></button>'}
+return {espera:espera,vista:vista,tema:tema,abrir:abrir,bloco:bloco,tela:tela,guardar:guardar,atende:atende,recusa:recusa,semAudio:semAudio,fechar:fechar}})();
+
 var CH2=(function(){
 var GOLD='color:var(--g2);background:linear-gradient(100deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 70%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone';
 var NOMES=['Unidade','Fidelidade','Entrega','Diálogo','Iniciativa','Cuidado','Perdão','Propósito'];
@@ -5130,8 +5217,8 @@ const CAS=[
   ()=>P1X.d5(),
 
   ()=>`${lab('Para guardar')}${pausa(['Não deixamos pai e mãe para simplesmente construir uma casa.','Deixamos para formar uma nova família, viver uma aliança, frutificar e deixar um legado que ultrapasse a nossa própria história.','<span style="color:var(--dawn,#d9a441)">Nosso casamento nasceu no coração de Deus.</span>'])}`,
-
-   ]},
+  ()=>CH1.tela(),
+ ]},
  {title:'Mais que um contrato',noEnd:true,ask:'',duo:'',screens:[
   ()=>D6.abre(),
   ()=>D6.screen(),
