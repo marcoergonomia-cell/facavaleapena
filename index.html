@@ -5666,6 +5666,79 @@ window.P7API={feito:function(d){if(d>30&&d<36&&typeof markDone==='function')mark
 window.P8API={feito:function(d){if(d>35&&d<41&&typeof markDone==='function')markDone(d)},jaFeito:function(d){try{return feitos().includes(d)}catch(e){return false}},sair:function(){go('journey')}};
 (function(){var g=window.go;window.go=function(k){var e=document.getElementById('screen'),on=k==='dia36';if(e&&on)e.classList.add('p6');var r=g.apply(this,arguments);if(e&&on)e.classList.add('p6','fase2');return r}})();
 </script>
+<link rel="prefetch" href="d1-jardim.jpg" as="image"><style>
+/* Visual novo do Dia 1: só vale com .novo no #screen. Textos, dinâmica e silhuetas não mudam. */
+#screen.novo{--gv:linear-gradient(155deg,#ffffff1f,#ffffff00 42%),linear-gradient(#44655f,#2b5a53 40%,#1b4a44 78%,#143f39)}
+/* botões */
+#screen.novo #view .btn:not(.ghost){background:var(--gv)!important;color:#fff!important;border:0!important;border-radius:24px;min-height:48px;box-shadow:0 8px 18px #0e221c40,inset 0 1px 0 #ffffff4d}
+#screen.novo #view .btn.ghost{border-radius:24px;min-height:48px;border-color:#1f4e4a66}
+/* cartões */
+#screen.novo #view .stack>.card,#screen.novo #view .pausa{background:var(--gv);color:#fff;border:0;border-radius:20px;box-shadow:0 12px 24px #0e221c40}
+#screen.novo #view .ajmo .dyo{background:var(--gv);border:0;border-radius:20px;box-shadow:0 10px 20px #0e221c40}
+#screen.novo #view .ajmo .dyo b{color:#fff}#screen.novo #view .ajmo .dyo span{color:#ffffffe0}
+#screen.novo #view .ajmo .dyo.dysel{box-shadow:0 0 0 3px #E8AE4C,0 10px 20px #0e221c40}
+/* pergunta e respostas dentro de um cartão só */
+#screen.novo .vq{background:var(--gv);border-radius:22px;padding:14px 14px 16px;margin-top:10px;box-shadow:0 14px 28px #0e221c4d;color:#fff}
+#screen.novo #view .vq .steplabel,#screen.novo #view .vq h3.t,#screen.novo #view .vq p.small{color:#fff!important}
+#screen.novo .vq .dydots i{background:#ffffff47}#screen.novo .vq .dydots i.on{background:#fff}
+#screen.novo .vq .dyo{background:linear-gradient(#ffffff2b,#ffffff17);color:#fff;border:1px solid #ffffff80;min-height:46px}
+#screen.novo .vq .dyo.dysel{background:#f3f7f1;color:#12352f;border-color:#f3f7f1;box-shadow:none}
+/* abertura: a foto ocupa a tela, o cartão fica embaixo */
+#screen.ab1{background:#1b2a1e url(d1-jardim.jpg) 50% 0/cover no-repeat}
+#screen.ab1::before{content:"";position:absolute;inset:0;background:linear-gradient(#0c1a14b8,#0c1a1400 24%);pointer-events:none}
+#screen.ab1>*{position:relative;z-index:1}#screen.ab1>.sheet-bg{position:absolute;z-index:9}
+#screen.ab1 #topbar{background:none}#screen.ab1 .brandbtn,#screen.ab1 .brandbtn *{color:#fff!important}
+#screen.ab1 #view{display:flex;flex-direction:column;padding-bottom:14px}
+#screen.ab1 #view>*{flex:none}
+#screen.ab1 #view>.small,#screen.ab1 #view>.steplabel{color:#fff!important;text-shadow:0 1px 6px #0009}
+#screen.ab1 .steps i{background:#ffffff66}#screen.ab1 .steps i.on{background:#fff}
+#screen.ab1 .va{margin-top:auto;border-radius:22px;padding:16px 16px 14px;color:#fff;background:linear-gradient(155deg,#ffffff1f,#ffffff00 42%),linear-gradient(#44655fcc,#2b5a53d9 40%,#1b4a44eb 75%,#143f39f2);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);box-shadow:0 14px 28px #0e221c59}
+#screen.ab1 #view .va .pausa{background:none;box-shadow:none;border-radius:0;min-height:0;margin:0;padding:0!important;gap:8px!important}
+#screen.ab1 .va .pausa p{line-height:1.35}
+#screen.ab1 #view .va .pausa p:last-child span{color:#fff!important}
+#screen.ab1 #view .va .ctx{background:none!important;border:0;padding:0;margin-top:8px!important;color:#fff}
+#screen.ab1 #view .va .ctx :is(p,summary){color:#fff!important}#screen.ab1 .va .ctx summary{font-size:.95rem;padding:10px 0}
+#screen.ab1 .va .ctx .verse{border-left-color:#fff}
+#screen.ab1 .va .ctx[open]{max-height:44vh;overflow:auto}
+#screen.ab1 .va .navrow{margin-top:6px}
+#screen.ab1 #view .va .btn:not(.ghost){background:#f3f7f1!important;color:#12352f!important;box-shadow:0 6px 14px #0003}
+#screen.ab1 #view .va .btn.ghost{color:#fff!important;border-color:#ffffff99!important;background:transparent!important}
+/* abertura em 2 partes (uma por toque), sem a barra de baixo: a foto é a protagonista */
+#screen.ab1 .tabs{display:none}
+#screen.ab1 .va [hidden]{display:none!important}
+#screen.ab1 .va .pausa p{animation-duration:1.2s}
+#screen.ab1 .va .navrow{display:flex;justify-content:space-between}#screen.ab1 .va .navrow .btn{width:auto;padding:10px 26px}
+#screen.ab1 .va .ctx[open]{max-height:36vh}#screen.ab1 .va .pausa p span{opacity:.9!important}
+</style><script>
+/* Visual novo do Dia 1 (24/12, aprovado pelo Marco): foto da casa na abertura, cartões e botões de vidro verde.
+   Textos, dinâmica, silhuetas e balão do Mentor não mudam. O visual está em visual.css, só com .novo no #screen. */
+(function(){
+ var S=document.getElementById('screen'),V=document.getElementById('view');
+ function dia1(){return CURV==='encounter'&&state.track==='cas'&&!state.enc&&state.step<CAS[0].screens.length}
+ function pinta(){
+  var on=dia1();S.classList.toggle('novo',on);S.classList.toggle('ab1',on&&!state.step);
+  if(!on)return;
+  if(!state.step)abertura();
+  var a=document.getElementById('ajb');if(a)cartao(a)}
+ /* abertura em 2 toques: o versículo; depois o que Deus fez, com o Saiba mais */
+ function abertura(){
+  var p=V.querySelector('.pausa'),c=V.querySelector('details.ctx');if(!p||!c||p.closest('.va'))return;
+  var d=document.createElement('div'),l=p.querySelectorAll('p'),n=V.querySelector('#next'),b=V.querySelector('#back'),vai=n.onclick;
+  d.className='va';p.before(d);d.append(p,c,V.querySelector('.navrow'));
+  l[1].style.animationDelay='1.4s';l[2].style.animationDelay='0s';l[3].style.animationDelay='1.4s';c.style.animationDelay='2.6s';
+  l[2].hidden=l[3].hidden=c.hidden=true;
+  n.onclick=function(){l[0].hidden=l[1].hidden=true;l[2].hidden=l[3].hidden=c.hidden=false;n.onclick=vai;b.textContent='Voltar';b.onclick=function(){renderStep()}}}
+ /* junta a pergunta e as respostas em um cartão; a fala do Mentor (.ajr) fica fora */
+ function cartao(a){
+  var r=a.querySelector(':scope>.ajr');if(!r||a.querySelector(':scope>.vq'))return;
+  var d=document.createElement('div');d.className='vq';while(a.firstChild!==r)d.append(a.firstChild);a.prepend(d)}
+ new MutationObserver(function(){var a=dia1()&&document.getElementById('ajb');if(a)cartao(a)}).observe(V,{childList:true,subtree:true});
+ var r=window.renderStep,g=window.go;
+ window.renderStep=function(){var x=r.apply(this,arguments);pinta();return x};
+ window.go=function(){var x=g.apply(this,arguments);pinta();return x};
+})();
+</script>
+
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>

@@ -1,6 +1,6 @@
 # Faça Valer a Pena · Guia de como trabalhamos
 
-> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 23/12/2026.
+> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 24/12/2026.
 
 ## 1. O que é o app
 - Jornada **"40 dias de jornada a dois"** (subtítulo "Comece por você."), para casais: **mentoria cristã com princípios bíblicos**. Não é psicologia, terapia nem terapia de casal.
@@ -61,6 +61,7 @@ Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parc
 
 ## 7. O que já existe (não repetir)
 - **No ar: Dias 1-40** (os 8 pilares).
+  - Visual do Dia 1 (24/12/2026, aprovado pelo Marco; vale sobre as seções 8 e 9 só no Dia 1): abertura com a foto da casa (d1-jardim.jpg) em dois toques, cartões e botões de vidro verde; texto, dinâmica, silhuetas e balão do Mentor iguais. O filme de abertura continua. Código em prototipo/previa-visual-dia1/ (app.py, app.js, visual.css).
   - D1 Andar juntos (unidade) · D2 Deixar (4 caixas: o que eu trago) · D3 Unir (o que construímos) · D4 Caná "Quando Jesus está em casa" · D5 Uma só carne / videira + Chave da Unidade (Mt 19.6, só a primeira frase; "Isso é bom para nós?"; código em prototipo/previa-chave-unidade/gen.py).
   - D6 Mais que um contrato (contrato de papel, gesto da aliança, balança) · D7 Assumir (Gn 3.12-13; "A culpa procura um culpado") · D8 Fidelidade nas pequenas coisas (Lc 16.10; cofre da confiança; Agostinho) · D9 O jeito de Jesus (Ouvir Mc 4.10,34 · Paciência Jo 18.10-11 · Acolher Jo 21.9-13 · Dialogar Lc 10.38-42; Policarpo) · D10 A aliança permanece (Rute 1.16-17; Jo 14.18 na chave).
 - Citações já usadas: Agostinho, Billy Graham, Keller, Piper, Policarpo, C. S. Lewis. Frase do D6: "Não é o amor de vocês que sustenta o casamento. É a aliança de vocês que o mantém de pé." Não repetir.
