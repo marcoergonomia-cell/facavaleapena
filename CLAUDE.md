@@ -1,6 +1,6 @@
 # Faça Valer a Pena · Guia de como trabalhamos
 
-> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 24/12/2026.
+> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 25/12/2026.
 
 ## 1. O que é o app
 - Jornada **"40 dias de jornada a dois"** (subtítulo "Comece por você."), para casais: **mentoria cristã com princípios bíblicos**. Não é psicologia, terapia nem terapia de casal.
@@ -86,6 +86,7 @@ Caligrafia/letra cursiva e assinatura · balão do Mentor verde-escuro, quadrado
 - Títulos e destaques em **terracota #A9573F**, com filete lateral. Dourado metálico só em frase grande; rótulos pequenos #E8AE4C.
 - **Fala do Mentor**: balão no desenho do ícone de mensagem, só contorno terracota grosso, fundo creme, letra preta, "Mentor" no topo; escreve e apaga por partes; toque acelera; Continuar nunca bloqueado. Versículo em tela própria.
 - Tela preta para frase forte de fecho (sem tela extra repetindo depois). Design sóbrio.
+- **Visual escuro opcional** (25/12/2026, aprovado pelo Marco): o app abre sempre no creme; o botão de lua e sol na tela inicial troca. No escuro, fundo marrom quente e **amarelo #E8AE4C no lugar da terracota** (títulos, destaques, balão do Mentor). Toda tela nova usa as variáveis de cor do app, sem cor fixa, e é conferida nos dois visuais. Código em prototipo/previa-escuro/escuro.py, sempre o último passo do build.sh.
 - Seta de voltar sempre leva a Minha jornada; o dia recomeça da 1ª tela.
 
 ## 10. Como trabalhamos (fluxo)
