@@ -6064,27 +6064,6 @@ window.P8API={feito:function(d){if(d>35&&d<41&&typeof markDone==='function')mark
 /* nome do dia legível sobre o jardim */
 #screen.ab1>.jd::after{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#0c1a14d9,#0c1a1499 45%,#0c1a1400);opacity:0;transition:opacity 1.6s .6s}#screen.ab1>.jd.j2::after{opacity:1}
 @media(max-width:345px){.novo .ajmo .vd{padding:7px 7px 8px}.novo .ajmo .vd b{font-size:.86rem;letter-spacing:-.03em;white-space:nowrap}}
-
-/* pendencias-24-12: letras pequenas */
-#screen .ritmo .dias div{font-size:.75rem!important;letter-spacing:.02em}
-.atalhos .ct,.tabs button{font-size:.75rem}
-.etp .eb{font-size:.7rem;letter-spacing:.03em}
-.mod .mvid:not(.ok) .th em{font-size:.72rem!important}
-.p5c .cd .vs{font-size:.72rem;letter-spacing:-.02em;padding:3px 1px}
-@media(max-width:345px){.tabs button,.atalhos .ct{font-size:.72rem}.p5c .cd .vs{font-size:.62rem;letter-spacing:-.04em}}
-
-.saud.lin .temabtn{margin-left:auto}.saud.lin .temabtn+.meusdados{margin-left:0}
-:root[data-tema="escuro"] #screen.fase2{--ground:#EFDDC6;--paper:#FAF0E2;--ink:#1E2E2A;--soft:#5E625A;--line:#E6D0B2;--deep:#1F4E4A;--deep-ink:#FBF9F5;--deep-tx:#1F4E4A;--cmv:#2F6B4F;--oc:#8a6d3b;--tc:#A9573F;--dawn:#B07D24;--dawn-soft:#F3D9B8;--help:#B4412F;--help-soft:#F7E3DC;--chip:#F3E2CB;--gold-btn:#946519;--gold-text:#7E5512;--mbtx:#1A1A1A;color-scheme:light}
-:root[data-tema="escuro"] #screen:not(.fase2) .mb .steplabel::before,:root[data-tema="escuro"] #screen:not(.fase2) .mbi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8AE4C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-7.5L7 19.5V16H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/%3E%3Cpath d='M7.5 8.5h9M7.5 11.8h5.5'/%3E%3C/svg%3E")}
-:root[data-tema="escuro"] .mb .ctx{border-color:rgba(232,174,76,.4)!important}
-:root[data-tema="escuro"] #screen #d3t,:root[data-tema="escuro"] #screen #d3m,:root[data-tema="escuro"] #screen input[type=date]{background:var(--chip)!important;color:var(--ink)!important}
-:root[data-tema="escuro"] #screen.novo .dyo.dysel,:root[data-tema="escuro"] #screen.novo .opt[aria-pressed="true"]{--deep:#1F4E4A;--deep-tx:#1F4E4A}
-:root[data-tema="escuro"] .cxvs p+p{color:var(--ink)}
-:root[data-tema="escuro"] .dysc{--ground:#EFDDC6;--paper:#FAF0E2;--ink:#1E2E2A;--soft:#5E625A;--line:#E6D0B2;--deep:#1F4E4A;--deep-ink:#FBF9F5;--deep-tx:#1F4E4A;--cmv:#2F6B4F;--oc:#8a6d3b;--tc:#A9573F;--dawn:#B07D24;--dawn-soft:#F3D9B8;--help:#B4412F;--help-soft:#F7E3DC;--chip:#F3E2CB;--gold-btn:#946519;--gold-text:#7E5512;--mbtx:#1A1A1A;color-scheme:light;background-color:#F7EAD7}
-:root[data-tema="escuro"] .mesaQ .st{background:#F3E9D8;border-radius:14px}
-:root[data-tema="escuro"] .passo .ic{border-color:var(--deep-tx);color:var(--deep-tx)}
-:root[data-tema="escuro"] [style*="background:#FBF6EE"],:root[data-tema="escuro"] [style*="background:#F5EDE0"],:root[data-tema="escuro"] [style*="background:#FBF9F5"],:root[data-tema="escuro"] #d20p,:root[data-tema="escuro"] .d17meu,:root[data-tema="escuro"] .ajmp,:root[data-tema="escuro"] .d6doc{--ground:#EFDDC6;--paper:#FAF0E2;--ink:#1E2E2A;--soft:#5E625A;--line:#E6D0B2;--deep:#1F4E4A;--deep-ink:#FBF9F5;--deep-tx:#1F4E4A;--cmv:#2F6B4F;--oc:#8a6d3b;--tc:#A9573F;--dawn:#B07D24;--dawn-soft:#F3D9B8;--help:#B4412F;--help-soft:#F7E3DC;--chip:#F3E2CB;--gold-btn:#946519;--gold-text:#7E5512;--mbtx:#1A1A1A;color-scheme:light;color:#1E2E2A}
-:root[data-tema="escuro"] [style*="background:#fff;color:inherit"]{background:var(--chip)!important;color:var(--ink)!important}
 </style><script>/* quatro momentos a dois: fotos do Marco (Gemini, 24/12) */
 (function(){var N=['jantar','passeio','cinema','viagem'];
  new MutationObserver(function(){document.querySelectorAll('.novo .ajmi img:not([data-r])').forEach(function(i,k){i.dataset.r=1;i.src='realista/'+N[k%4]+'.jpg';var c=i.closest('.dyo'),v=document.createElement('div');v.className='vd';v.append(c.querySelector('b'),c.querySelector('b~span'));c.append(v);c.style.setProperty('--f','url('+i.src+')')})}).observe(document.getElementById('view'),{childList:true,subtree:true})})();
@@ -6110,6 +6089,79 @@ function jardimNasce(){
 document.getElementById('view').addEventListener('click',function(e){if(window._abT&&(e.target.closest('.toque')||!e.target.closest('button,a,summary,input')))window._abT()});
 (function(){var r=window.renderStep;window.renderStep=function(){var x=r.apply(this,arguments);if(!state.step){window._ajV=0;jardimNasce()}return x};
  var g=window.go;window.go=function(){var x=g.apply(this,arguments);var v=document.querySelector('.va');if(!v)imerso(false);if(v&&!document.querySelector('.jd'))jardimNasce();return x}})();
+</script>
+<style>
+/* Visual novo dos Dias 3 a 20 (fim do Pilar 1 e Pilares 2, 3 e 4): só vale com .p24 no #screen. Mesmo vidro verde do Dia 1.
+   Textos, dinâmicas, cenas e balão do Mentor não mudam. */
+#screen.p24{--gv:linear-gradient(155deg,#ffffff1f,#ffffff00 42%),linear-gradient(#44655f,#2b5a53 40%,#1b4a44 78%,#143f39);--sv:0 12px 24px #0e221c40,inset 0 1px 0 #ffffff40}
+/* botões */
+#screen.p24 #view .btn:not(.ghost){background:var(--gv)!important;color:#fff!important;border:0!important;border-radius:24px;min-height:48px;box-shadow:0 8px 18px #0e221c40,inset 0 1px 0 #ffffff4d}
+#screen.p24 #view .btn.ghost{border-radius:24px;min-height:48px;border-color:#1f4e4a66;border-color:color-mix(in srgb,var(--ink) 32%,transparent)}
+/* cartões verdes (Para hoje, Modelo, Em vez de) e fecho */
+#screen.p24 #view .card:is([style*="background:#1F4E4A"],[style*="background:var(--deep)"]),#screen.p24 #view .pausa{background:var(--gv)!important;color:#fff!important;border:0!important;border-radius:22px!important;box-shadow:var(--sv)}
+/* cartões claros (versículo, respostas) e quadro das cenas: canto e relevo da mesma família */
+#screen.p24 #view .card:not([style*="background:#1F4E4A"],[style*="background:var(--deep)"]){border-radius:20px;box-shadow:0 8px 20px #0e221c17}
+#screen.p24 #view .dysc{border-radius:22px;box-shadow:0 12px 24px #0e221c26,inset 0 1px 0 #ffffff66}
+/* pergunta e respostas dentro de um cartão só */
+#screen.p24 .vq{background:var(--gv);border-radius:22px;padding:14px 14px 16px;margin-top:12px;box-shadow:var(--sv);color:#fff}
+#screen.p24 #view .vq :is(.steplabel,h3.t,p){color:#fff!important}
+#screen.p24 #view .vq>:first-child{margin-top:0!important}
+#screen.p24 #view .opt{background:var(--gv);color:#fff;border:0;border-radius:18px;min-height:46px;box-shadow:0 8px 18px #0e221c33}
+#screen.p24 #view .vq .opt{background:linear-gradient(#ffffff2b,#ffffff17);border:1px solid #ffffff80;box-shadow:none}
+#screen.p24 #view .opt :is(b,span,small){color:inherit!important}
+#screen.p24 #view .opt:is(.dysel,.sel,.on,[aria-pressed=true]){background:#f3f7f1!important;color:#12352f!important;border-color:#f3f7f1!important}
+/* grupo de respostas curtas (Dia 11, quantas vezes) */
+#screen.p24 #view .vq .opt{min-width:0}
+/* cartão grande do Modelo (Dia 6), topo da conversa (Dia 20) */
+#screen.p24 #view div:not(.card)[style*="background:#1F4E4A"]{background:var(--gv)!important}
+/* mesa das contas (Dia 13) */
+#screen.p24 #view .mqr{border:1px solid #1f4e4a26;border-radius:18px;box-shadow:0 8px 20px #0e221c17}
+#screen.p24 #view .mqseg{background:var(--gv);color:#fff;border:0;border-radius:24px;min-height:46px;padding:9px 22px;font-weight:700;box-shadow:0 8px 18px #0e221c40,inset 0 1px 0 #ffffff4d}
+#screen.p24 #view .dysc+p{margin-top:14px}
+/* o título do dia continua terracota, mesmo com o cartão da pergunta logo abaixo */
+#screen.p24 #view h3.t:is(:has(+ .vq),:has(+ div .vq)){color:var(--tc)!important}
+/* respostas curtas lado a lado: sem o ✓, que ficava por cima do texto */
+#screen.p24 #view .vq .curta .opt{padding-left:6px!important;padding-right:6px!important;text-align:center}#screen.p24 #view .vq .curta .opt::after{display:none!important}
+
+/* pendencias-24-12: letras pequenas */
+#screen .ritmo .dias div{font-size:.75rem!important;letter-spacing:.02em}
+.atalhos .ct,.tabs button{font-size:.75rem}
+.etp .eb{font-size:.7rem;letter-spacing:.03em}
+.mod .mvid:not(.ok) .th em{font-size:.72rem!important}
+.p5c .cd .vs{font-size:.72rem;letter-spacing:-.02em;padding:3px 1px}
+@media(max-width:345px){.tabs button,.atalhos .ct{font-size:.72rem}.p5c .cd .vs{font-size:.62rem;letter-spacing:-.04em}}
+
+.saud.lin .temabtn{margin-left:auto}.saud.lin .temabtn+.meusdados{margin-left:0}
+:root[data-tema="escuro"] #screen.fase2{--ground:#EFDDC6;--paper:#FAF0E2;--ink:#1E2E2A;--soft:#5E625A;--line:#E6D0B2;--deep:#1F4E4A;--deep-ink:#FBF9F5;--deep-tx:#1F4E4A;--cmv:#2F6B4F;--oc:#8a6d3b;--tc:#A9573F;--dawn:#B07D24;--dawn-soft:#F3D9B8;--help:#B4412F;--help-soft:#F7E3DC;--chip:#F3E2CB;--gold-btn:#946519;--gold-text:#7E5512;--mbtx:#1A1A1A;color-scheme:light}
+:root[data-tema="escuro"] #screen:not(.fase2) .mb .steplabel::before,:root[data-tema="escuro"] #screen:not(.fase2) .mbi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8AE4C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-7.5L7 19.5V16H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/%3E%3Cpath d='M7.5 8.5h9M7.5 11.8h5.5'/%3E%3C/svg%3E")}
+:root[data-tema="escuro"] .mb .ctx{border-color:rgba(232,174,76,.4)!important}
+:root[data-tema="escuro"] #screen #d3t,:root[data-tema="escuro"] #screen #d3m,:root[data-tema="escuro"] #screen input[type=date]{background:var(--chip)!important;color:var(--ink)!important}
+:root[data-tema="escuro"] #screen.novo .dyo.dysel,:root[data-tema="escuro"] #screen.novo .opt[aria-pressed="true"]{--deep:#1F4E4A;--deep-tx:#1F4E4A}
+:root[data-tema="escuro"] .cxvs p+p{color:var(--ink)}
+:root[data-tema="escuro"] .dysc{--ground:#EFDDC6;--paper:#FAF0E2;--ink:#1E2E2A;--soft:#5E625A;--line:#E6D0B2;--deep:#1F4E4A;--deep-ink:#FBF9F5;--deep-tx:#1F4E4A;--cmv:#2F6B4F;--oc:#8a6d3b;--tc:#A9573F;--dawn:#B07D24;--dawn-soft:#F3D9B8;--help:#B4412F;--help-soft:#F7E3DC;--chip:#F3E2CB;--gold-btn:#946519;--gold-text:#7E5512;--mbtx:#1A1A1A;color-scheme:light;background-color:#F7EAD7}
+:root[data-tema="escuro"] .mesaQ .st{background:#F3E9D8;border-radius:14px}
+:root[data-tema="escuro"] .passo .ic{border-color:var(--deep-tx);color:var(--deep-tx)}
+:root[data-tema="escuro"] [style*="background:#FBF6EE"],:root[data-tema="escuro"] [style*="background:#F5EDE0"],:root[data-tema="escuro"] [style*="background:#FBF9F5"],:root[data-tema="escuro"] #d20p,:root[data-tema="escuro"] .d17meu,:root[data-tema="escuro"] .ajmp,:root[data-tema="escuro"] .d6doc{--ground:#EFDDC6;--paper:#FAF0E2;--ink:#1E2E2A;--soft:#5E625A;--line:#E6D0B2;--deep:#1F4E4A;--deep-ink:#FBF9F5;--deep-tx:#1F4E4A;--cmv:#2F6B4F;--oc:#8a6d3b;--tc:#A9573F;--dawn:#B07D24;--dawn-soft:#F3D9B8;--help:#B4412F;--help-soft:#F7E3DC;--chip:#F3E2CB;--gold-btn:#946519;--gold-text:#7E5512;--mbtx:#1A1A1A;color-scheme:light;color:#1E2E2A}
+:root[data-tema="escuro"] [style*="background:#fff;color:inherit"]{background:var(--chip)!important;color:var(--ink)!important}
+</style><script>
+/* Visual novo dos Dias 3 a 20, 25/12. Só o visual: junta cada pergunta e suas respostas num cartão de vidro. */
+(function(){
+ var S=document.getElementById('screen'),V=document.getElementById('view');
+ function vale(){return CURV==='encounter'&&state.track==='cas'&&state.enc>1&&state.enc<20&&state.step<CAS[state.enc].screens.length}
+ function junta(){
+  new Set([].map.call(V.querySelectorAll('.opt'),function(o){return o.parentElement})).forEach(function(s){
+   if(s.closest('.vq')||s.children.length<2||s.matches('.dyn')||s.querySelector(':scope>:not(.opt)'))return;
+   var q=s.previousElementSibling,d=document.createElement('div');d.className='vq';
+   s.before(d);
+   if(q&&q.matches('h3.t,p,.steplabel')){var a=q.matches('p.small')&&q.previousElementSibling;if(a&&a.matches('h3.t'))d.append(a);d.append(q)}
+   if(getComputedStyle(s).display==='grid'&&s.children.length>6)s.classList.add('curta');
+   d.append(s)})}
+ function pinta(){var on=vale();S.classList.toggle('p24',on);if(on)junta()}
+ new MutationObserver(function(){if(S.classList.contains('p24')&&vale())junta()}).observe(V,{childList:true,subtree:true});
+ var r=window.renderStep,g=window.go;
+ window.renderStep=function(){var x=r.apply(this,arguments);pinta();return x};
+ window.go=function(){var x=g.apply(this,arguments);pinta();return x};
+})();
 </script>
 
 <script>
