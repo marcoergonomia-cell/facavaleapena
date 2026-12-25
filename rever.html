@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Revisão · Faça Valer a Pena</title>
+</head>
+<body style="background:#FAF0E2;color:#1E2E2A;font:18px sans-serif;padding:24px">Abrindo a revisão…
+<script>
+/* Página de revisão: abre o mesmo app com os 40 dias liberados.
+   Tudo o que se responde aqui fica numa gaveta própria ('revisao-dados'); as chaves 'fvp-' reais do celular só são lidas, nunca gravadas. */
+(function(){
+ function gaveta(){
+  var real=window.localStorage,G='revisao-dados',d={};
+  try{d=JSON.parse(real.getItem(G)||'{}')||{}}catch(e){}
+  ['fvp-nome','fvp-nome-ok','fvp-papel','fvp-papel-ok','fvp-conjuge','fvp-estacao','fvp-tema'].forEach(function(k){
+   try{var v=real.getItem(k);if(v!==null&&!(k in d))d[k]=v}catch(e){}});
+  d['fvp-trilha']='cas';
+  d['fvp-feitos']=JSON.stringify(Array.from({length:40},function(_,i){return i+1}));
+  Object.keys(d).forEach(function(k){if(/^fvp-chave\d-vista$/.test(k)||k==='fvp-acender')delete d[k]});
+  var s={};Object.keys(d).forEach(function(k){s[k]=d[k]});
+  function salva(){try{real.setItem(G,JSON.stringify(s))}catch(e){}}
+  function m(n,o){o.enumerable=false;o.configurable=true;Object.defineProperty(s,n,o)}
+  var tem=function(k){return Object.prototype.propertyIsEnumerable.call(s,k)};
+  m('getItem',{value:function(k){k=String(k);return tem(k)?s[k]:null}});
+  m('setItem',{value:function(k,v){s[String(k)]=String(v);salva()}});
+  m('removeItem',{value:function(k){k=String(k);if(tem(k)){delete s[k];salva()}}});
+  m('clear',{value:function(){Object.keys(s).forEach(function(k){delete s[k]});salva()}});
+  m('key',{value:function(i){var k=Object.keys(s)[i];return k===undefined?null:k}});
+  m('length',{get:function(){return Object.keys(s).length}});
+  Object.defineProperty(window,'localStorage',{value:s,configurable:true});
+  window.REVER=true;salva();
+ }
+ fetch('index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+  var f='<script>('+gaveta.toString()+')()<\/script>';
+  h=h.replace(/<link rel="manifest"[^>]*>/,'').replace('<head>',function(){return '<head><meta name="robots" content="noindex">'+f});
+  document.open();document.write(h);document.close();
+ }).catch(function(){document.body.textContent='Não consegui abrir agora. Confira a internet e abra o link de novo.'});
+})();
+</script>
+</body>
+</html>
