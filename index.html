@@ -5903,7 +5903,7 @@ window.P8API={feito:function(d){if(d>35&&d<41&&typeof markDone==='function')mark
 .cxb{transform-box:fill-box;transform-origin:50% 100%}
 .cxb.espera{animation:cxchega .7s ease both}@keyframes cxchega{from{opacity:0;transform:translateY(-14px)}}
 .novo .cxsc li svg{width:22px!important;height:22px!important;flex:none;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linejoin:round;stroke-linecap:round;display:block}
-.cxsc ol{margin:0;padding:4px 12px 8px;list-style:none}.cxsc ol li{display:grid;grid-template-columns:24px 1fr auto;gap:0 9px;align-items:center;padding:8px 0;border-top:1px solid #1f4e4a24;color:var(--deep-tx)}.cxsc ol li:first-child{border:0}
+.cxsc ol{margin:0;padding:4px 12px 8px;list-style:none}.cxsc ol li{display:grid;grid-template-columns:24px 1fr auto;gap:0 9px;align-items:center;padding:8px 0;border-top:1px solid #1f4e4a24;color:#1d4c48}.cxsc ol li:first-child{border:0}
 .cxsc ol span{font-weight:800;font-size:.95rem}.cxsc ol p{grid-column:2/4;margin:1px 0 0!important;font-size:.95rem!important;line-height:1.3!important;color:#3b3a32}
 .cxsc ol b{font-size:.8rem;border-radius:10px;padding:2px 10px;background:#E8AE4C;color:#12302c}.cxsc ol .p0 b{background:#A9573F;color:#fff}.cxsc ol .p2 b{background:#1F4E4A;color:#fff}.cxsc ol .p3 b{background:#e6e0d2;color:#4b4638}
 
@@ -5955,6 +5955,26 @@ window.P8API={feito:function(d){if(d>35&&d<41&&typeof markDone==='function')mark
 .cxvs{margin:16px 2px 0}.cxvs p{margin:0!important;font-family:var(--display);font-size:1.05rem!important;line-height:1.45!important;color:var(--tc)}.cxvs{border-top:1px solid #1f4e4a33;padding-top:13px}.cxvs p+p{margin-top:5px!important;font-family:inherit;font-size:1rem!important;color:#3b2a22}
 
 #screen.ab2::before{background:linear-gradient(#0c1a14cc,#0c1a14a6 20%,#0c1a1400 33%)}
+
+.mlf{position:relative;container-type:inline-size;overflow:hidden;aspect-ratio:1200/1040;background:#3a2c1c}
+.mlz{position:absolute;inset:0}.mlbg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mlo{position:absolute;display:block;height:auto}
+.mlo.sai{animation:mlsai .9s .15s cubic-bezier(.3,.7,.3,1) both}@keyframes mlsai{from{opacity:0;transform:translateY(14cqw) scale(.75)}}
+.mlc.abre .mlo.sai{animation-delay:1s}.mlc:not(.abre)>.mlf>.mlz>.mlfe{animation:none}
+.mlc.abre .mlfe{animation:mlabre .7s .3s ease both}@keyframes mlabre{to{opacity:0}}
+.mlo.vai{animation:mlvai 1.4s .6s cubic-bezier(.45,0,.2,1) both}@keyframes mlvai{0%{opacity:0;transform:translate(var(--dx),var(--dy))}35%{opacity:1}}
+.mlo.some{animation:mlabre .45s .6s ease both}
+.mlc.longe .mlz{animation:mllonge 2s .2s cubic-bezier(.4,0,.2,1) backwards;transform-origin:62% 66%}@keyframes mllonge{from{transform:scale(1.35)}}
+.mlc .cxen.p2 .no{animation-delay:1.7s}
+.mlic{width:24px;height:24px;object-fit:contain}
+.mlct p{font-size:.84rem!important}
+#mlb .cxsc{margin-top:2px}
+.novo #mlq,.novo #mlb .dyr>.vq{margin-top:16px}
+#screen.novo #view #mlq .btn.mlsim{background:#f3f7f1!important;color:#12352f!important;width:100%}
+#screen.novo #view .vq #mlq .btn.ghost,#screen.novo #view #mlq .btn.ghost{background:none!important;color:#fff!important;border:1px solid #ffffff8c!important;border-radius:24px;min-height:48px;width:100%}
+#screen #view:has(#mlq) .navrow #next{display:none}
+.mlvol{width:100%;margin:4px 0 12px}
+@media(prefers-reduced-motion:reduce){.mlo,.mlz{animation:none!important}.mlo.some,.mlc.abre .mlfe{animation:none!important;display:none}}
 </style><script>
 
 (function(){
@@ -5980,6 +6000,104 @@ window.P8API={feito:function(d){if(d>35&&d<41&&typeof markDone==='function')mark
  var r=window.renderStep,g=window.go;
  window.renderStep=function(){var x=r.apply(this,arguments);pinta();return x};
  window.go=function(){var x=g.apply(this,arguments);pinta();return x};
+})();
+</script><script>
+
+var MALA=(function(){
+var L=1200,A=1040,N=['pano','mapa','data'],Z=['mao','mala','mesa'],ONDE=['Na minha mão','Na mala','Na mesa'];
+
+var B={"pano-sai": [786, 445, 988, 629], "pano-mala": [886, 591, 1091, 681], "pano-mesa": [455, 640, 662, 740], "pano-mao": [523, 436, 661, 611], "mapa-sai": [762, 440, 1007, 631], "mapa-mala": [769, 514, 935, 667], "mapa-mesa": [37, 642, 356, 741], "mapa-mao": [551, 352, 685, 499], "data-sai": [805, 447, 981, 629], "data-mala": [684, 531, 850, 673], "data-mesa": [164, 618, 449, 791], "data-mao": [580, 423, 704, 553]};
+var BR=[618,372,64,212];
+
+var MD=[[634,458,1],[612,396,1.15],[602,474,1.12]];
+
+var C=[
+{t:'O meu jeito',q:'Eu não consigo dormir com a cozinha suja. Meu cônjuge prefere descansar primeiro e arrumar amanhã. Quando isso acontece, eu costumo...',o:[
+ ['Arrumar por conta própria, com cara de poucos amigos.',1,'Você não falou nada, mas seu cônjuge ouviu. O que você queria ter dito naquela hora?'],
+ ['Insistir para arrumar na hora, porque é assim que se faz.',0,'Foi assim que se fez na casa onde você cresceu. Na casa de vocês, quem decidiu que seria assim?'],
+ ['Combinar um meio-termo, mesmo indo dormir incomodad@ às vezes.',2,'Você cedeu uma parte, e isso tem valor. Seu cônjuge sabe que custou?'],
+ ['Discutir, e a conversa termina longe da cozinha.',0,'Começou no prato e foi parar em outro assunto. Qual era o assunto de verdade?'],
+ ['Nunca pensei que isso fosse um jeito meu. Achei que todo mundo fazia assim.',1,'Quase todo mundo acha. Pense em mais uma coisa que você faz sem nunca ter perguntado se funciona para os dois.']],
+ tras:'Quem arruma antes de dormir talvez esteja cuidando do dia seguinte. Quem senta primeiro talvez esteja cuidando do pouco tempo que sobrou hoje.',pg:'Vocês estão discutindo sobre a cozinha, ou sobre o que cada um aprendeu que vem primeiro?',
+ m:'O seu jeito ajudou você a chegar até aqui. Mas jeito não é lei. Na casa de vocês, vale o que os dois combinarem.',
+ v:'“Todos os caminhos do homem lhe parecem justos, mas o Senhor pesa o coração.” Provérbios 21.2',x:'Provérbios reúne conselhos para a vida comum em Israel. Este lembra que o nosso próprio jeito sempre nos parece o certo.',
+ eu:'É assim que se faz.',nos:'A gente combina o nosso jeito.',p:'“Que jeito meu você estranhou quando a gente casou e nunca me contou?”'},
+{t:'A minha vontade',q:'Recebi uma proposta de trabalho melhor em outra cidade. Eu quero ir. Meu cônjuge não quer deixar a vida que construímos aqui. Se fosse hoje, o que aconteceria?',o:[
+ ['Eu recusaria e guardaria isso comigo.',1,'Você ficou, mas a vontade foi junto para a mala. Um dia ela aparece em outra discussão. Seu cônjuge sabe que ela está ali?'],
+ ['Decidiríamos juntos, sabendo que um de nós perderia alguma coisa.',2,'Quando os dois decidem, a perda também é dos dois. Quem cuidaria de quem perdeu mais?'],
+ ['Eu aceitaria, porque é uma chance que pode não voltar.',0,'A chance pode ser boa. Mas, se só um decide, o outro muda de cidade sem ter escolhido.'],
+ ['Cada um insistiria no seu lado até um dos dois cansar.',0,'Quem cansa primeiro não foi convencido. Só parou de falar. Isso já aconteceu entre vocês?'],
+ ['Eu nem contaria sobre a proposta, para evitar discussão.',1,'Você quis poupar os dois. Só que seu cônjuge perdeu a chance de dizer “vamos”.']],
+ tras:'Talvez, para você, a proposta seja o reconhecimento de anos de esforço. Para seu cônjuge, talvez ficar seja não perder as pessoas que sustentam vocês.',pg:'Vocês estão discutindo sobre a cidade, ou sobre quem vai abrir mão desta vez?',
+ m:'Ter vontade própria não é egoísmo. O casamento não pede que você pare de sonhar. Pede que o seu sonho não seja decidido sem quem vai viver ele com você.',
+ v:'“Ninguém deve buscar o seu próprio bem, mas sim o dos outros.” 1 Coríntios 10.24',x:'Paulo escreveu a cristãos que discutiam o que cada um tinha liberdade de fazer. Ele pediu que olhassem também para quem estava ao lado. No casamento, isso vale para os dois, e não só para quem costuma ceder.',
+ eu:'É a minha chance.',nos:'A gente decide para onde vai.',p:'“Existe alguma vontade sua que você deixou de lado e eu nunca soube?”'},
+{t:'As minhas expectativas',q:'Na casa onde eu cresci, aniversário de casamento era dia de festa. Na casa do meu cônjuge, era um dia comum. Este ano, esperei até a noite, e nada aconteceu. O que eu faço?',o:[
+ ['Digo que está tudo bem e passo dias distante.',1,'Seu cônjuge percebe a distância, mas não sabe o motivo. Quanto tempo você espera até contar?'],
+ ['Digo que quem ama não esquece uma data dessas.',0,'Para você, lembrar é amar. Na casa onde seu cônjuge cresceu, talvez o amor aparecesse de outro jeito. Você já perguntou qual?'],
+ ['Conto por que esse dia importa para mim, mesmo com medo de parecer cobrança.',2,'Contar deixa a gente exposto. Você ficou esperando uma festa ou esperando ser lembrad@?'],
+ ['Conversamos, mas um se sente cobrado e o outro se sente esquecido.',0,'Os dois saíram feridos, e ninguém quis ferir. O que cada um precisava ouvir primeiro?'],
+ ['Nunca contei como esse dia era na minha casa.',1,'Então seu cônjuge ainda não sabe o que esse dia significa para você. Hoje é uma boa hora para contar.']],
+ tras:'Talvez você tenha esperado o que viu seus pais fazerem. Talvez seu cônjuge nem soubesse que havia algo a esperar.',pg:'O que doeu mais: a data ter passado, ou sentir que só você lembrou?',
+ m:'Expectativa que ninguém conhece vira cobrança que ninguém entende. Conte o que você esperava. E pergunte o que seu cônjuge também esperou e não disse.',
+ v:'“A esperança que se retarda deixa o coração doente, mas o anseio satisfeito é árvore de vida.” Provérbios 13.12',x:'É um conselho de sabedoria, e não uma promessa de que tudo o que esperamos vai acontecer. Ele reconhece que esperar demais machuca.',
+ eu:'Era só ter lembrado.',nos:'A gente conta o que espera.',p:'“O que você imaginava que o nosso casamento teria e ainda não me contou?”'}];
+var S={i:0,a:[],r:[]};
+function e(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/@/g,g())}
+function papel(){var p='';try{p=localStorage.getItem('fvp-papel')||''}catch(x){}return p}
+function g(){var p=papel();return p==='esposa'?'a':p==='marido'?'o':'o(a)'}
+function W(){return document.getElementById('mlb')}
+function nx(l){var n=document.getElementById('next');if(n){n.disabled=!l;n.style.opacity=''}}
+function topo(){setTimeout(function(){var v=document.getElementById('view');if(v)v.scrollTo({top:0,behavior:'smooth'})},60)}
+function caixa(k,z,pos){var b=B[N[k]+'-'+z],w=b[2]-b[0],h=b[3]-b[1];if(z!=='mao')return [b[0],b[1],w,h];
+ var m=MD[k],x=m[0],y=m[1];if(k===1&&pos&&pos[2]===0){x-=14;y-=6}if(papel()==='marido'){x-=14;y-=8}return [x-w*m[2]/2,y,w*m[2],h*m[2]]}
+function img(k,z,cl,de,pos){var b=caixa(k,z,pos),st='left:'+(b[0]/L*100)+'%;top:'+(b[1]/A*100)+'%;width:'+(b[2]/L*100)+'%';
+ if(de){var o=caixa(k,de,pos);st+=';--dx:'+((o[0]+o[2]/2-b[0]-b[2]/2)/L*100)+'cqw;--dy:'+((o[1]+o[3]/2-b[1]-b[3]/2)/L*100)+'cqw'}
+ return '<img class="mlo '+(cl||'')+'" src="dia2/mala-'+N[k]+'-'+z+'.webp" alt="" style="'+st+'">'}
+
+function cena(pos,op){op=op||{};var q=papel()==='marido'?'ele':'ela',h='',m=false;
+ [1,2,0].forEach(function(z){[1,0,2].forEach(function(k){if(pos[k]!==z)return;if(z===0)m=true;var n=op.nova===k;h+=img(k,Z[z],n?'vai':'',n?(op.de||'sai'):null,pos)})});
+ if(m){var d=BR;h+='<img class="mlo" src="dia2/mala-braco-'+q+'.webp" alt="" style="left:'+d[0]/L*100+'%;top:'+d[1]/A*100+'%;width:'+d[2]/L*100+'%">'}
+ if(op.nova!=null&&!op.de)h+=img(op.nova,'sai','some');if(op.hi!=null)h+=img(op.hi,'sai','sai');
+ var f=C.map(function(c,k){return pos[k]==null?'':c.t+': '+ONDE[pos[k]].toLowerCase()}).filter(Boolean).join('; ');
+ return '<div class="cxsc mlc'+(op.longe?' longe':'')+'"><div class="mlf" role="img" aria-label="O casal atrás de uma mesa de madeira, diante da nossa casa em construção, com uma mala em cima da mesa. '+f+'"><div class="mlz"><img class="mlbg" src="dia2/mala-'+q+'.jpg" alt="">'+(op.fechada?'<img class="mlbg mlfe" src="dia2/mala-'+q+'-fechada.jpg" alt="">':'')+h+'</div>'+(op.vidro||'')+'</div>'+(op.lista||'')+'</div>'}
+function eunos(k,p){return '<div class="cxct cxen p'+[0,3,2][p]+'">'+(p===2?'':'<p class="eu">'+(p===1?'Ainda não mostrei.':'<b>Eu</b><span>'+e(C[k].eu)+'</span>')+'</p>')+'<p class="no"><b>Nós</b><span>'+e(C[k].nos)+'</span></p></div>'}
+function opts(l,fn){return '<div class="stack" style="gap:8px;margin-top:10px">'+l.map(function(x){return '<button class="opt dyo" type="button" data-j="'+x[0]+'" onclick="MALA.'+fn+'(this)" style="text-align:left"><b>'+e(x[1])+'</b>'+(x[2]?'<br><span class="small">'+e(x[2])+'</span>':'')+'</button>'}).join('')+'</div>'}
+function sel(b){b.parentNode.querySelectorAll('.dyo').forEach(function(x){x.classList.remove('dysel')});b.classList.add('dysel')}
+function desce(){var sc=W().querySelector('.mlc'),rs=W().querySelector('.dyr');topo();setTimeout(function(){if(rs&&rs.isConnected&&rs.innerHTML)rs.scrollIntoView({behavior:'smooth',block:'start'})},3700)}
+
+var foi;function busca(){if(foi)return;foi=1;var q=papel()==='marido'?'ele':'ela';[q+'.jpg',q+'-fechada.jpg','braco-'+q+'.webp'].concat(Object.keys(B).map(function(n){return n+'.webp'})).forEach(function(n){new Image().src='dia2/mala-'+n})}
+
+function convite(){var p=document.getElementById('cxp')||document.getElementById('cxb');busca();if(!p||document.getElementById('mlq'))return;
+ p.insertAdjacentHTML('beforeend','<div class="vq" id="mlq"><div class="steplabel">Segunda parte · opcional</div><h3 class="t" style="font-size:1.28rem;line-height:1.3;margin-top:6px">O que eu trouxe em mim</h3><p style="margin:6px 0 0;line-height:1.5">As caixas mostraram o que veio da sua família. Falta a sua mala: o seu jeito, a sua vontade e as suas expectativas.</p><div class="stack" style="gap:8px;margin-top:12px"><button class="btn mlsim" type="button" onclick="MALA.abre()">Continuar agora</button><button class="btn ghost" type="button" onclick="MALA.depois()">Deixar para depois</button></div></div>')}
+function depois(){try{localStorage.setItem('fvp-d2mala','depois')}catch(x){}document.getElementById('next').click()}
+function abre(){var d=document.querySelector('#view .dyn');if(!d)return;S={i:0,a:[],r:[]};d.innerHTML='<div id="mlb"></div>';nx(false);
+ W().innerHTML=cena([],{fechada:true})+'<div class="vq"><div class="steplabel">Segunda parte</div><h3 class="t" style="font-size:1.4rem;line-height:1.25;margin-top:4px">O que eu trouxe em mim</h3><p style="margin:8px 0 0;line-height:1.5">Você já viu o que veio da sua família. Agora abra a sua mala.</p><p style="margin:8px 0 0;line-height:1.5">Nem tudo o que você trouxe aparece logo. Algumas coisas só aparecem quando os dois discordam.</p></div><button class="btn dyseg" type="button" onclick="MALA.pg()" style="width:100%;margin-top:14px">Abrir a minha mala</button>';topo()}
+function pg(){var k=S.i,c=C[k];W().innerHTML=cena(S.a,{hi:k,fechada:!k})+'<div class="vq"><div class="steplabel">'+(k+1)+' de 3 · '+c.t+'</div><div class="dydots">'+C.map(function(x,j){return '<i class="'+(j<=k?'on':'')+'"></i>'}).join('')+'</div><h3 class="t" style="font-size:1.28rem;line-height:1.3;margin-top:8px">'+e(c.q)+'</h3>'+opts(c.o.map(function(o,j){return [j,o[0]]}),'pick')+'</div><div class="dyr"></div><button class="btn dyseg" type="button" hidden onclick="MALA.nx()" style="width:100%;margin-top:14px">'+(k<2?'Tirar outra coisa da mala':'Ver o meu retrato de hoje')+'</button>';
+ if(!k)W().querySelector('.mlc').classList.add('abre');topo()}
+function pick(b){var k=S.i,c=C[k],o=c.o[+b.dataset.j];sel(b);S.a[k]=o[1];S.r[k]=+b.dataset.j;W().querySelector('.mlc').outerHTML=cena(S.a,{nova:k,vidro:eunos(k,o[1])});
+ W().querySelector('.dyr').innerHTML='<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><div class="cxum"><p>'+e(o[2])+'</p><p>'+e(c.tras)+'</p><p class="pg">'+e(c.pg)+'</p><p>'+e(c.m)+'</p></div></div><div class="cxvs"><p>'+e(c.v)+' (NVI)</p><p>'+e(c.x)+'</p></div>';
+ W().querySelector('.dyseg').hidden=false;desce()}
+function prox(){if(S.i<2){S.i++;pg()}else ret()}
+function ret(){var n=[0,0,0];S.a.forEach(function(z){n[z]++});var all=n[2]===3;
+ var vidro='<div class="cxct mlct">'+[0,1,2].map(function(z){return '<p><b>'+n[z]+'</b>'+['na minha mão','na mala','na mesa'][z]+'</p>'}).join('')+'</div>';
+ var lista='<ol>'+C.map(function(c,k){var z=S.a[k];return '<li class="p'+[0,3,2][z]+'"><img class="mlic" src="dia2/mala-'+N[k]+'-sai.webp" alt=""><span>'+c.t+'</span><b>'+ONDE[z]+'</b><p>'+e(z===2?c.nos:z===1?'Ainda não mostrei.':c.eu)+'</p></li>'}).join('')+'</ol>';
+ W().innerHTML=cena(S.a,{longe:true,vidro:vidro,lista:lista})+(all?'<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><div class="cxum"><p>Vocês têm mostrado um ao outro o que trouxeram. Continuem. Sempre aparece mais alguma coisa no fundo da mala.</p></div></div>':'<h3 class="t" style="font-size:1.4rem;line-height:1.3;margin-top:14px">Você não precisa jogar fora o que trouxe. Precisa mostrar.</h3><p style="margin:8px 0 0;font-size:1.05rem;line-height:1.5">O que fica escondido na mala, seu cônjuge não tem como conhecer.</p>')
+ +'<button class="btn dyseg" type="button" onclick="MALA.esc()" style="width:100%;margin-top:16px">'+(all?'Escolher a nossa conversa':'Decidir o que eu coloco na mesa')+'</button>';topo()}
+function esc(){var all=S.a.every(function(z){return z===2}),l=[];C.forEach(function(c,k){if(all||S.a[k]!==2)l.push([k,c.t,all?'':ONDE[S.a[k]]])});
+ W().innerHTML=cena(S.a)+'<div class="vq"><div class="steplabel">A sua decisão</div><h3 class="t" style="font-size:1.3rem;line-height:1.3;margin-top:6px">'+(all?'Qual destas conversas vocês vão fazer?':'O que você decide colocar na mesa primeiro?')+'</h3>'+opts(l,'passo')+'</div><div class="dyr"></div>';topo()}
+function passo(b){var k=+b.dataset.j,p=S.a.slice(),de=Z[p[k]],ja=p[k]===2;sel(b);p[k]=2;
+ W().querySelector('.mlc').outerHTML=cena(p,{nova:ja?null:k,de:de,vidro:'<div class="cxct um"><p>'+(ja?'A nossa conversa: <b>':'Decidi colocar na mesa: <b>')+C[k].t+'</b></p></div>'});
+ W().querySelector('.dyr').innerHTML='<div class="vq"><div class="steplabel">Conversa de 10 minutos</div><p style="margin:6px 0 0;font-size:1.12rem;line-height:1.45;font-weight:700">'+e(C[k].p)+'</p><p style="margin:8px 0 0;line-height:1.5">Pergunte e só escute. Depois, conte como foi para você.</p><p style="margin:8px 0 0;line-height:1.5">Uma conversa de cada vez. Se a da caixa ainda não aconteceu, comecem por ela.</p></div>';
+ try{localStorage.setItem('fvp-d2mala',JSON.stringify({a:S.a,k:k}))}catch(x){}nx(true);desce()}
+
+['passo','cuida'].forEach(function(n){var f=CX2[n];CX2[n]=function(){var r=f.apply(this,arguments);convite();return r}});
+
+var nxCx=CX2.nx;CX2.nx=function(){var r=nxCx.apply(this,arguments);if(document.querySelector('#cxb [onclick^="CX2.ver"]'))convite();return r};
+
+var rs=window.renderStep;window.renderStep=function(){var r=rs.apply(this,arguments),d;
+ try{d=localStorage.getItem('fvp-d2mala')==='depois'}catch(x){}var c=document.querySelector('#screen.d2 #cxb');if(d&&c&&state.step===1)c.insertAdjacentHTML('beforebegin','<button class="btn mlvol" type="button" onclick="MALA.abre()">Abrir a mala que eu deixei para depois</button>');return r};
+return {abre:abre,depois:depois,pg:pg,pick:pick,nx:prox,ret:ret,esc:esc,passo:passo,S:function(){return S}}
 })();
 </script>
 <style id="cartao-novo">/* Cartão da chave (24/12, desenho do Marco): vidro verde com filete claro, fio de luz dourada, chave deitada, título dourado.
