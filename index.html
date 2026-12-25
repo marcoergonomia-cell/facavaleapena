@@ -2249,7 +2249,7 @@ const R={
  },
  dia31(){
   var n=window.__P7D||31;window.__P7D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=d52b9e8c&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=016ce28e&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia26(){
   var n=window.__P6D||26;window.__P6D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
@@ -2705,7 +2705,9 @@ function falaCx(c,o){var f=function(t){return e(t.replace(/@/g,g()).replace('{cj
 
 var CXF=[['É meu irmão, eu resolvo.','A gente decide até onde ajudar.'],['São meus pais, eu não posso falhar.','A gente cuida deles e um do outro.'],['Minha família é assim mesmo.','A gente ouve, e a decisão é nossa.'],['Na minha família ninguém falta.','A gente escolhe junto onde vai estar.'],['Para mim isso é normal.','A gente ouve a história um do outro.']];
 
-function eunos(k,p){var f=CXF[k];return '<div class="cxct cxen p'+(p==null?'x':p)+'"><p class="eu">'+(p===3?'Ainda não abrimos esta caixa.':'<b>Eu</b><span>'+e(f[0].replace('@',g()))+'</span>')+'</p>'+(p==null?'':'<p class="no"><b>Nós</b><span>'+e(f[1])+'</span></p>')+'</div>'}
+
+var CXS={1:'Esta caixa ainda não chegou à nossa casa.',3:'Ainda não abrimos esta caixa.'};
+function eunos(k,p){if(p==null)return '';var f=CXF[k];return '<div class="cxct cxen p'+(p===1?3:p)+'">'+(p===2?'':'<p class="eu">'+(CXS[p]||'<b>Eu</b><span>'+e(f[0].replace('@',g()))+'</span>')+'</p>')+'<p class="no"><b>Nós</b><span>'+e(f[1])+'</span></p></div>'}
 
 function conta(pos){var n=[0,0,0];C.forEach(function(c,k){if(pos[k]!=null)n[pos[k]===3?1:pos[k]]++});return n}
 function scene(pos,hi,lit,dec){
@@ -2728,7 +2730,7 @@ function scene(pos,hi,lit,dec){
  +terra+b+por+(hi>=0?img(hi,ESP,'cxb espera'):'')+'</g>'
  +'</svg>'+(dec!=null?'<div class="cxct um"><p>'+(pos[dec]===3?'Decidi abrir esta caixa: <b>':'Decidi trazer esta caixa: <b>')+e(C[dec].c)+'</b></p></div>':per?eunos(k0,hi>=0?null:pos[k0]):plac?'<div class="cxct">'+[0,1,2].map(function(z){return '<p class="z'+z+'"><b>'+q[z]+'</b>'+['de onde eu vim','no caminho','nossa casa'][z]+'</p>'}).join('')+'</div>':'')+'</div>'
  +(!plac?'':''
- +'<ol>'+C.map(function(c,k){var p=pos[k];return '<li class="p'+p+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+CXI[k]+'"/></svg><span>'+C[k].c+'</span><b>'+['Eu','No caminho','Nós','Fechada'][p]+'</b><p>'+e(p===2?CXF[k][1]:p===3?'Ainda não abrimos.':CXF[k][0].replace('@',g()))+'</p></li>'}).join('')+'</ol>')+'</div>'}
+ +'<ol>'+C.map(function(c,k){var p=pos[k];return '<li class="p'+p+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+CXI[k]+'"/></svg><span>'+C[k].c+'</span><b>'+['Eu','No caminho','Nós','Fechada'][p]+'</b><p>'+e(p===2?CXF[k][1]:p===3?'Ainda não abrimos.':p===1?'Ainda não chegou à nossa casa.':CXF[k][0].replace('@',g()))+'</p></li>'}).join('')+'</ol>')+'</div>'}
 
 var NUM=['','uma caixa','duas caixas','três caixas','quatro caixas','as suas cinco caixas'];
 function verdade(pos){var q=conta(pos),n=q[0]||q[1];return 'Hoje, '+NUM[n]+' ainda '+(n>1?'estão ':'está ')+(q[0]?'na casa de onde você veio.':'no caminho.')}
@@ -3831,9 +3833,9 @@ function screen(){S=ld();PREVG=null;ORD=Q.map(function(c){return shuf(c.o.length
 
 /* ---------- tela 5: retrato ---------- */
 var RT={
-j:{h:'Vocês estão atravessando juntos.',m:'Quando chove, vocês ficam do mesmo lado. Isso não aconteceu por acaso: foi escolhido em dias difíceis, um de cada vez. Agora é proteger o que está de pé. E, quem sabe, contar a outro casal como vocês atravessaram. Isso pode ser o guarda-chuva de alguém.',
+j:{h:'Vocês estão atravessando juntos.',m:'Quando chove, vocês ficam do mesmo lado. Isso não aconteceu por acaso: foi escolhido em dias difíceis, um de cada vez. Agora é proteger o que está de pé. E, quem sabe, contar a outro casal como vocês atravessaram. Isso pode ser o guarda-chuva de alguém. Gosto muito de uma frase de V. Raymond Edman que diz assim: “Nunca duvide no escuro daquilo que Deus lhe mostrou na luz.” A luz é o que a Palavra já mostrou a vocês: a aliança vale nos dias bons e nos difíceis.',q:1,
  v:'“O amigo ama em todos os momentos; é um irmão na adversidade.”',r:'Provérbios 17.17 (NVI)',c:'Um provérbio antigo de Israel: é na adversidade que se vê quem fica. Vocês estão vendo isso um no outro.'},
-c:{h:'Em algumas chuvas vocês já ficam juntos.',m:'Em algumas situações você já fica perto. Em outras, a chuva ainda afasta. Isso é normal no caminho de qualquer casal. O passo agora é escolher uma dessas situações e treinar a ficar, um dia de cada vez.',
+c:{h:'Em algumas chuvas vocês já ficam juntos.',m:'Em algumas situações você já fica perto. Em outras, a chuva ainda afasta. Isso é normal no caminho de qualquer casal. O passo agora é escolher uma dessas situações e treinar a ficar, um dia de cada vez. Gosto muito de uma frase de V. Raymond Edman que diz assim: “Nunca duvide no escuro daquilo que Deus lhe mostrou na luz.” Quando a fase escurecer, volte ao que a Palavra já mostrou na luz: o sim que vocês deram diante de Deus continua valendo.',q:1,
  v:'“Alegrem-se na esperança, sejam pacientes na tribulação, perseverem na oração.”',r:'Romanos 12.12 (NVI)',c:'Paulo escreve a cristãos de Roma que viviam sob pressão. Paciência na tribulação, ali, é continuar: um dia de cada vez.'},
 s:{h:'Permanecer não é carregar sozinho.',m:'Se você sente que está segurando sozinh{o}, ou com medo de não dar conta, ouça bem: isso não é falta de fé nem de fidelidade. Permanecer inclui pedir ajuda: a um casal de confiança, a um líder, a um profissional. E inclui dizer a {el}, com calma: “Não quero atravessar isso sozinh{o}.” Claro que estou falando dos desafios naturais de um relacionamento saudável, não de agressão, ameaça ou coação.',
  v:'“Quando você passar pelas águas, eu estarei com você; quando passar pelos rios, eles não o encobrirão…”',r:'Isaías 43.2 (NVI)',c:'Deus fala a um povo cansado, no exílio. Ele não promete que não haverá águas. Promete estar junto ao atravessá-las.'},
@@ -3852,7 +3854,8 @@ function fim(){S=ld();PREVG=null;var r=retrato(),R=RT[r];
  +'<p class="small" style="margin:6px 0 0">Não é nota. Mostra onde vocês já ficam juntos e onde a chuva ainda afasta.</p>'
  +'<div class="card fl" style="margin-top:12px">'+lista+'</div>'
  +'<div class="card mb mb fl" style="margin-top:12px"><div class="steplabel">Do Mentor para você</div><p style="margin:4px 0 0;line-height:1.55">'+e(T(R.m))+'</p></div>'
- +verso(R.v,R.r,e(R.c))+'</div>'}
+ +verso(R.v,R.r,e(R.c))
+ +(R.q?'<div class="card fl cit" style="margin-top:12px;border-left:4px solid var(--tc,#A9573F);border-radius:0 14px 14px 0;padding:14px 16px"><div class="steplabel" style="color:var(--tc,#A9573F)">Para refletir</div><p style="margin:6px 0 0;font-family:var(--display);font-size:1.18rem;line-height:1.42">“Nunca duvide no escuro daquilo que Deus lhe mostrou na luz.”</p><p class="small" style="margin:6px 0 0">V. Raymond Edman, <i>The Disciplines of Life</i> (1948)</p></div>':'')+'</div>'}
 
 /* ---------- tela 6: passo de hoje (1 frase, calculada) ---------- */
 function passoTxt(){S=ld();var r=retrato();
