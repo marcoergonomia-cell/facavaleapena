@@ -6122,6 +6122,26 @@ document.getElementById('view').addEventListener('click',function(e){if(window._
 #screen.p24 #view h3.t:is(:has(+ .vq),:has(+ div .vq)){color:var(--tc)!important}
 /* respostas curtas lado a lado: sem o ✓, que ficava por cima do texto */
 #screen.p24 #view .vq .curta .opt{padding-left:6px!important;padding-right:6px!important;text-align:center}#screen.p24 #view .vq .curta .opt::after{display:none!important}
+/* aberturas dos Pilares 2, 3 e 4 (Dias 6, 11 e 16): foto do Marco (Gemini, 25/12) na tela inteira, título no alto; o toque leva à primeira tela do dia */
+#screen .capa{position:absolute;inset:0;z-index:3;overflow:hidden;--sobe:56px;--c:#141a24;--b:#0b0f08;background:linear-gradient(var(--c) 55%,var(--b) 85%);color:#fff;animation:capa .5s ease both}
+#screen .capa img{position:absolute;left:0;bottom:var(--sobe);width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 90%,transparent)}
+#screen .capa.p3{--c:#080d12;--b:#120d0a}#screen .capa.p4{--c:#2b1f14;--b:#120c07}
+#screen .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 38%),linear-gradient(#0000 78%,#0009);pointer-events:none}
+#screen .capa .tx{position:absolute;z-index:1;left:22px;right:22px;top:84px}
+#screen .capa .steplabel{color:#ffffffd9!important}
+#screen .capa h3{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.18;color:#fff!important;margin:10px 0 0;text-shadow:0 2px 14px #000a;text-wrap:balance}
+#screen .capa .navrow{position:absolute;z-index:1;left:18px;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));margin:0}
+#screen .capa .btn{border-radius:24px;min-height:48px}
+#screen .capa .btn:not(.ghost){background:#f3f7f1!important;color:#12352f!important;border:0!important;box-shadow:0 6px 14px #0005}
+#screen .capa .btn.ghost{color:#fff!important;border:1px solid #ffffff99!important;background:#0003!important}
+#screen .capa .steplabel,#screen .capa h3,#screen .capa .navrow{animation:capatx .9s .5s ease both}#screen .capa h3{animation-delay:.9s}#screen .capa .navrow{animation-delay:1.3s}
+#screen.comcapa #topbar{position:relative;z-index:4;background:none!important;border-color:transparent!important}#screen.comcapa .brandbtn,#screen.comcapa .brandbtn *{color:#fff!important}
+#screen.comcapa .sheet-bg{z-index:9}
+@keyframes capa{from{opacity:0}}@keyframes capatx{from{opacity:0;transform:translateY(8px)}}
+@media (max-height:640px){#screen .capa{--sobe:36px}#screen .capa .tx{top:70px}#screen .capa h3{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){#screen .capa,#screen .capa *{animation:none!important}}
+/* o título já foi lido na foto: não repete na tela seguinte */
+#screen.p24.semtit #view h3.t:first-of-type{display:none}
 
 /* pendencias-24-12: letras pequenas */
 #screen .ritmo .dias div{font-size:.75rem!important;letter-spacing:.02em}
@@ -6161,6 +6181,27 @@ document.getElementById('view').addEventListener('click',function(e){if(window._
  var r=window.renderStep,g=window.go;
  window.renderStep=function(){var x=r.apply(this,arguments);pinta();return x};
  window.go=function(){var x=g.apply(this,arguments);pinta();return x};
+})();
+/* Aberturas dos Pilares 2, 3 e 4 (25/12): foto na tela inteira só ao entrar no Dia 6, 11 ou 16. Voltar da 2ª tela não repete a foto. */
+(function(){
+ var S=document.getElementById('screen'),visto=null,A={
+  5:['p2','<img src="abertura-pilar2.jpg" alt="Os dois frente a frente, de mãos dadas, com a aliança à mostra">','Dia 6 · Pilar 2 · Aliança','Mais que um contrato'],
+  10:['p3','<img src="abertura-pilar3.jpg" alt="Os dois no mesmo banco, cada um no seu celular">','Dia 11 · Pilar 3 · Prioridade e parceria','Onde foi o nosso tempo?',1],
+  15:['p4','<img src="abertura-pilar4.jpg" alt="Os dois conversam em uma cafeteria: ele fala, ela escuta">','Dia 16 · Pilar 4 · Comunicação','O que sai da minha boca?',1]};
+ function tira(){var c=S.querySelector('.capa');if(c)c.remove();S.classList.remove('comcapa');var m=document.querySelector('meta[name=theme-color]');if(m&&m.dataset.k){m.content=m.dataset.k;delete m.dataset.k}}
+ function capa(){
+  var no=CURV==='encounter'&&state.track==='cas',a=no&&A[state.enc];
+  S.classList.toggle('semtit',!!(a&&a[4]&&!state.step));
+  tira();if(!a||state.step||visto===state.enc)return;
+  var d=document.createElement('div'),m=document.querySelector('meta[name=theme-color]');d.className='capa '+a[0];
+  d.innerHTML=a[1]+'<div class="tx"><div class="steplabel">'+a[2]+'</div><h3>'+a[3]+'</h3></div><div class="navrow"><button class="btn ghost" type="button">Sair</button><button class="btn" type="button">Continuar</button></div>';
+  S.append(d);S.classList.add('comcapa');if(m){m.dataset.k=m.content;m.content='#141a24'}
+  var b=d.querySelectorAll('button');
+  b[0].onclick=function(){var x=document.getElementById('back');tira();x&&x.click()};
+  b[1].onclick=function(){visto=state.enc;renderStep()}}
+ var r=window.renderStep,g=window.go;
+ window.renderStep=function(){var x=r.apply(this,arguments);capa();return x};
+ window.go=function(){visto=null;var x=g.apply(this,arguments);capa();return x};
 })();
 </script>
 
