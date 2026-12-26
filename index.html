@@ -1849,7 +1849,7 @@ const PIL=[
   ["Eu te conheço, e quero continuar te conhecendo.","Os 6.3"],["O que você ainda cobre?","Gn 3.10"],["O que você faz com o que recebeu?","Pv 11.13"],["Jesus também abriu o coração.","Mt 26.38"],["Sem medo e sem vergonha.","Gn 2.25"]]},
  {n:"Perdão e restauração",f:"Não permitimos que os erros definam nossa história.",g:"reconheço meus erros, ofereço e recebo perdão e ajudo a reconstruir a confiança.",q:"Como enfrentamos erros e reconstruímos?",d:[
   ["Eu também precisei de perdão.","Cl 3.13"],["Pedir perdão sem “mas”.","Lc 15.21"],["Perdoar não é fingir que não doeu.","Ef 4.31-32"],["Jesus restaurou Pedro sem humilhar.","Jo 21.15-17"],["A confiança volta com atitudes.","Lc 19.8"]]},
- {n:"Propósito e serviço",f:"Nosso casamento vai além de nós dois.",g:"vivo o casamento como serviço e legado, com Deus no centro.",q:"Para que estamos construindo tudo isso?",d:[["O que saiu da tela?","Mt 7.24"],["Quem vive perto de nós.","Dt 6.6"],["Uma casa de porta aberta.","2Co 1.4"],["Jesus pegou a toalha.","Jo 13.4-15"],["Escolham hoje.","Js 24.15"]]}
+ {n:"Missão e Propósito",f:"Nosso casamento vai além de nós dois.",g:"vivo o casamento como serviço e legado, com Deus no centro.",q:"Para que estamos construindo tudo isso?",d:[["O que saiu da tela?","Mt 7.24"],["Quem vive perto de nós.","Dt 6.6"],["Uma casa de porta aberta.","2Co 1.4"],["Jesus pegou a toalha.","Jo 13.4-15"],["Escolham hoje.","Js 24.15"]]}
 ];
 const CASA_T=PIL.flatMap(p=>p.d.map(x=>x[0]));
 function casaCount(){return Math.max(0,Math.min(40,feitos().length))}
@@ -2245,7 +2245,7 @@ const R={
  },
  dia36(){
   var n=window.__P8D||36;window.__P8D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar8/index.html?v=364c7c27&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar8/index.html?v=74ac7d88&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia31(){
   var n=window.__P7D||31;window.__P7D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
@@ -2357,7 +2357,7 @@ const R={
   const DIAS=[[36,'O que saiu da tela?'],[37,'Quem vive perto de nós'],[38,'Uma casa de porta aberta'],[39,'Jesus pegou a toalha'],[40,'Escolham hoje']];
   view.innerHTML=`<button class="btn ghost" data-go="journey" style="border:0;padding:6px 0;width:auto;font-weight:600">‹ Voltar aos 8 pilares</button>
   <div class="steplabel" style="margin-top:6px">Pilar 8 de 8 · Dias 36 a 40</div>
-  <h3 class="t" style="margin-top:4px">Propósito e serviço</h3><p class="small" style="margin-top:-4px">Nosso casamento vai além de nós dois.</p><p class="small" style="margin:4px 0 0"><b>Ao final, eu</b> vivo o casamento como serviço e legado, com Deus no centro.</p>
+  <h3 class="t" style="margin-top:4px">Missão e Propósito</h3><p class="small" style="margin-top:-4px">Nosso casamento vai além de nós dois.</p><p class="small" style="margin:4px 0 0"><b>Ao final, eu</b> vivo o casamento como serviço e legado, com Deus no centro.</p>
   <p style="margin:8px 0 4px">Um degrau por dia. ${P7OK?(F.includes(40)?'Pilar 8 concluído. A chave do Propósito está guardada no coração.':F.includes(39)?'O Dia 39 está feito. O degrau 40 está aceso.':F.includes(38)?'O Dia 38 está feito. O degrau 39 está aceso.':F.includes(37)?'O Dia 37 está feito. O degrau 38 está aceso.':F.includes(36)?'O Dia 36 está feito. O degrau 37 está aceso.':'O degrau de hoje está aceso.'):'Este pilar abre depois do Pilar 7.'}</p>
   <div class="escada esc2" role="list">${DIAS.map(([x,t],k)=>{const lib=P7OK&&(x===36||F.includes(x-1)),done=F.includes(x),now=lib&&!done;const st=done?'feito':now?'hoje':'futuro',ok=lib;
    return `<button role="listitem" class="degrau ${st}" style="--i:${k}" ${ok?abreDia(x):'aria-disabled="true"'} aria-label="Dia ${x}, ${t}${done?', feito':now?', hoje':', em breve'}"><span class="dn">Dia ${x}</span><span class="dt">${t}</span><span class="ds">${done?'✓ Feito':now?'Hoje':''}</span></button>`}).join('')}</div>
@@ -2501,7 +2501,7 @@ const PAL={
  5:{t:'Descanso',q:'"O Senhor concede o sono àqueles a quem ele ama."',ref:'Salmo 127.2 (NVI)',ctx:'Cântico cantado pelos peregrinos a caminho de Jerusalém. Lembra que a casa não se sustenta só no esforço: descansar também é confiar.'}
 };
 const DESAFIO={3:'a primeira',4:'a segunda'};
-const CICLOS=[['Aliança','Não somos um contrato, somos uma aliança.'],['Prioridade e parceria','Construímos uma vida juntos.'],['Comunicação','Aprendemos a falar e ouvir.'],['Escolha e amor','Escolho cultivar o nosso amor.'],['Intimidade','Não basta dividir a casa, precisamos compartilhar a vida.'],['Perdão e restauração','Não permitimos que os erros definam nossa história.'],['Propósito e serviço','Nosso casamento vai além de nós dois.']];
+const CICLOS=[['Aliança','Não somos um contrato, somos uma aliança.'],['Prioridade e parceria','Construímos uma vida juntos.'],['Comunicação','Aprendemos a falar e ouvir.'],['Escolha e amor','Escolho cultivar o nosso amor.'],['Intimidade','Não basta dividir a casa, precisamos compartilhar a vida.'],['Perdão e restauração','Não permitimos que os erros definam nossa história.'],['Missão e Propósito','Nosso casamento vai além de nós dois.']];
 /* Dia 2 · Deixar para unir (6 passos do Marquinho, 01/12) */
 const D2N=['Deixar','Unir','Tornar-se um','Frutificar','Multiplicar','Legado'];
 const D2trilha=(k)=>`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:2px 0 14px">${D2N.map((n,i)=>`<div style="text-align:center"><div style="height:6px;border-radius:3px;background:${i<=k?'var(--deep)':'var(--line)'}"></div><div style="font-size:.7rem;letter-spacing:-.02em;line-height:1.2;margin-top:5px;color:${i===k?'var(--deep-tx)':'var(--soft)'};font-weight:${i===k?700:400}">${n}</div></div>`).join('')}</div>`;
@@ -5399,7 +5399,7 @@ const CAS=[
 ];
 
 
-/* Guardado para o Pilar 8 (Propósito e serviço): 'A linha de continuidade' (frutificar, multiplicar, legado, Gn 1.28). Saiu do fim do Dia 5 em 02/12. */
+/* Guardado para o Pilar 8 (Missão e Propósito): 'A linha de continuidade' (frutificar, multiplicar, legado, Gn 1.28). Saiu do fim do Dia 5 em 02/12. */
 const CAS_P8_CONTINUIDADE=()=>`${lab('A linha de continuidade')}<h3 class="t" style="font-size:1.45rem;line-height:1.3;margin-top:10px">E depois de unidos?</h3>${D2trilha(5)}<p style="margin:0;line-height:1.6;font-size:1.05rem">Deus não pensou o casamento apenas como o encontro de duas pessoas. A união tem um propósito.</p>${D2v('“Deus os abençoou e lhes disse: ‘Sejam férteis e multipliquem-se!’”','Gênesis 1.28 (NVI)')}<div class="stack" style="gap:8px;margin-top:14px"><div class="card surge" style="animation-delay:.3s"><b>Frutificar</b><p style="margin:4px 0 0;line-height:1.5">O que deve nascer dessa união? Amor que amadurece e valores que são cultivados.</p></div><div class="card surge" style="animation-delay:1.1s"><b>Multiplicar</b><p style="margin:4px 0 0;line-height:1.5">Como aquilo que construímos alcança outras pessoas?</p></div><div class="card surge" style="animation-delay:1.9s"><b>Deixar um legado</b><p style="margin:4px 0 0;line-height:1.5">O que queremos deixar para depois de nós?</p></div></div><p class="small" style="margin-top:12px">Frutificar não se mede só por filhos. É tudo o que a casa de vocês faz crescer. Essas perguntas acompanham a jornada e voltam no Pilar 8.</p>`;
 
 /* Guardado para o Dia 25 (Pilar 5 · Escolha e amor): "Pequenos gestos que mantêm o amor vivo" (Tempo e cultivo, o bonsai). Saiu do Dia 2 em 27/11. */

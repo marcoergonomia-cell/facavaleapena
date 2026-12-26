@@ -1,6 +1,6 @@
 # Faça Valer a Pena · Guia de como trabalhamos
 
-> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 25/12/2026.
+> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 26/12/2026.
 
 ## 1. O que é o app
 - Jornada **"40 dias de jornada a dois"** (subtítulo "Comece por você."), para casais: **mentoria cristã com princípios bíblicos**. Não é psicologia, terapia nem terapia de casal.
@@ -55,7 +55,7 @@ Fundamento: "8 dimensões do amor de Jesus pela sua noiva". Ao fim de cada pilar
 | 5 Escolha e amor | 21-25 | Iniciativa e Busca (Lc 19.10; Rm 5.8) | Iniciativa |
 | 6 Intimidade | 26-30 | Cuidado e Nutrição (Ef 5.28-29); 4 colunas | Cuidado |
 | 7 Perdão e restauração | 31-35 | Perdão e Reconciliação (2Co 5.18-19) | Perdão |
-| 8 Propósito e serviço | 36-40 | Esperança e Futuro (Jo 14.1-3) | **Propósito** |
+| 8 Missão e Propósito | 36-40 | Esperança e Futuro (Jo 14.1-3) | **Propósito** |
 
 Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parceria").
 
@@ -76,7 +76,7 @@ Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parc
   - Código: `pilar6/index.html` (página dos cinco dias, aberta dentro do app na tela `dia26`), gerada no build do projeto por prototipo/previa-pilar6-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar6-caminhos/fonte.html. Nunca editar aqui à mão.
 - **Pilar 7 (D31-35, chave Perdão, 2Co 5.18), no ar em 23/12/2026.** Uma rachadura na parede da sala, consertada um passo por dia. Entrada (antes do D31): a luz que se acende, com Martin Luther King Jr. (escuridão e luz) e Rm 12.21. D31 Eu também precisei de perdão (Cl 3.13, os dois mares) · D32 Pedir perdão sem "mas" (Lc 15.21, a tinta cai) · D33 Perdoar não é fingir que não doeu (Ef 4.31-32, a conta em aberto) · D34 Jesus restaurou Pedro sem humilhar (Jo 21, três brasas, grampos) · D35 A confiança volta com atitudes (Lc 19.8, uma camada por dia). Do D32 em diante a pessoa diz de que lado está (feriu, foi ferida, os dois, nada grande) e o dia muda. Pergunta da chave: "Isso conserta ou só cobre?" Mesmo visual do Pilar 6. A ressalva de segurança aparece uma vez, no D33.
   - Código: `pilar7/index.html` (tela `dia31`), gerada por prototipo/previa-pilar7-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar7/. Nunca editar aqui à mão.
-- **Pilar 8 (D36-40, chave Propósito, Jo 14.3), no ar em 23/12/2026.** "Uma missão lhe foi confiada": consolida os 7 pilares sem reensinar. D36 O que saiu da tela? (Mt 7.24, as sete chaves) · D37 Quem vive perto de nós (Dt 6.6) · D38 Uma casa de porta aberta (2Co 1.4) · D39 Jesus pegou a toalha (Jo 13) · D40 Escolham hoje (Js 24.15, pedra com as frases da pessoa, oitava chave com luz dourada, jardim, "Faça valer a pena"). Mesmo visual do Pilar 6; no D36 e no D40, verde com luz dourada.
+- **Pilar 8 (D36-40, chave Propósito, Jo 14.3), no ar em 23/12/2026.** Chama-se "Missão e Propósito" desde 26/12/2026 (decisão do Marco; antes "Propósito e serviço"); a chave continua Propósito. "Uma missão lhe foi confiada": consolida os 7 pilares sem reensinar. D36 O que saiu da tela? (Mt 7.24, as sete chaves) · D37 Quem vive perto de nós (Dt 6.6) · D38 Uma casa de porta aberta (2Co 1.4) · D39 Jesus pegou a toalha (Jo 13) · D40 Escolham hoje (Js 24.15, pedra com as frases da pessoa, oitava chave com luz dourada, jardim, "Faça valer a pena"). Mesmo visual do Pilar 6; no D36 e no D40, verde com luz dourada.
   - Código: `pilar8/index.html` (tela `dia36`), gerada por prototipo/previa-pilar8-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar8/. Desenhos próprios das chaves em `chaves/`. Nunca editar aqui à mão.
 - Alertas: Ef 4.29 é do Pilar 4 · toque no P5 = carinho do dia a dia (sexualidade = P6) · Emaús (Lc 24) guardado para o Pilar 8 · lava-pés só no fim (Pilar 8).
 

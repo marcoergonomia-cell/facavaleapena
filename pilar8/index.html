@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR" data-app><head><script>try{if(parent!==window&&parent.REVER)Object.defineProperty(window,'localStorage',{value:parent.localStorage,configurable:true})}catch(e){}</script><meta charset="utf-8"><title>Pilar 8 · Propósito e serviço</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Libre+Baskerville:wght@700&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<!DOCTYPE html><html lang="pt-BR" data-app><head><script>try{if(parent!==window&&parent.REVER)Object.defineProperty(window,'localStorage',{value:parent.localStorage,configurable:true})}catch(e){}</script><meta charset="utf-8"><title>Pilar 8 · Missão e Propósito</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Libre+Baskerville:wght@700&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light;--v:#1F4E4A;--c:#FAF0E2;--ink:#1E2E2A;--t:#A9502E;--o:#E8AE4C}
 *{box-sizing:border-box;min-width:0}
@@ -281,7 +281,7 @@ var TELAS=[
    +'<div class="c2name"><div class="c2card"><div class="steplabel" style="color:var(--c2l)">Chave 8 de 8</div><h3 style="font-family:Libre Baskerville,Baskerville,Georgia,serif;font-weight:700;font-size:2.4rem;line-height:1.1;margin:6px 0 0;'+GOLD+'">Propósito</h3>'
    +'<p style="margin:12px auto 0;max-width:30ch;line-height:1.55;color:var(--c2t)">Quarenta dias. Oito chaves. Com esta, o coração fica completo.</p></div>'
    +'<button class="c2go" type="button" onclick="CH8.guardar()">Guardar no meu coração</button></div></div>';
-  return '<div class="c2un c2done">'+lab('Pilar 8 · Propósito e serviço')
+  return '<div class="c2un c2done">'+lab('Pilar 8 · Missão e Propósito')
    +'<div class="c2stage c2small">'+coracao()+'</div>'
    +'<div class="steplabel" style="color:var(--c2l);text-align:center">Guarde no seu coração</div>'
    +'<p style="font-family:var(--display);font-size:1.4rem;line-height:1.35;text-align:center;margin:8px auto 0;max-width:24ch;color:var(--c2t)">A jornada termina aqui. A missão continua na casa de vocês.</p>'
@@ -317,7 +317,7 @@ function fechar(){document.querySelectorAll('.chfx,.chflash').forEach(function(x
 function abrir(s){st=s||0;caiu=!!s;fechar();ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Chave do Pilar 8');document.body.appendChild(ov);render();if(!st)setTimeout(function(){if(ov&&!st)fogos()},1750);if(st===3)vibra()}
 function vista(){try{return localStorage.getItem('fvp-chave8-vista')==='1'}catch(z){return false}}
 function tela(){var v=vista();if(!v)setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},60);
- return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 8 · Propósito e serviço</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 4.</h3>'
+ return '<div class="dyn" style="text-align:center;padding-top:6vh">'+'<div class="steplabel" style="color:var(--soft)">Pilar 8 · Missão e Propósito</div><h3 class="t" style="font-size:1.5rem;line-height:1.25;margin-top:8px">Você chegou ao fim do Pilar 4.</h3>'
  +'<button type="button" class="c2fimb" onclick="CH8.abrir(0)" style="margin-top:22px"><img src="chave-mini.png" alt="" width="46"><span><b>'+(v?'Rever a chave':'Receber a chave')+'</b><span>Chave do Propósito</span></span></button></div>'}
 function bloco(){setTimeout(function(){if(document.querySelector('.c2fimb')&&!ov)abrir(0)},2600);
  return '<button type="button" class="c2fimb" onclick="CH8.abrir(0)"><img src="chave-mini.png" alt="" width="46"><span><b>Pilar concluído</b><span>Chave do Propósito · abrir</span></span></button>'}
@@ -345,7 +345,7 @@ const frase=n=>{let x=(G['l'+n]||'').trim().replace(/[.\s]+$/,'');const ini=LIN[
 const escrita=n=>{const x=(G['l'+n]||'').trim().replace(/[.\s]+$/,'');return !!x&&x.toLowerCase()!==LIN[n][0].toLowerCase()},faltam=()=>[36,37,38,39].filter(n=>!escrita(n));
 const linha=(T,n,seg)=>T(peq('A sua frase de hoje')+campo('l'+n,LIN[n][0]+'…',LIN[n][1],48)+'<p class="nota">Ela volta no Dia 40. Fica salva só neste celular.</p>',[['Guardar a frase',seg]],'campo');
 
-const ORIGEM=1,PIL=['Origem','Aliança','Prioridade e parceria','Comunicação','Escolha e amor','Intimidade','Perdão e restauração','Propósito e serviço'],orig=i=>ORIGEM?`<em>A chave do Pilar ${i+1} · ${PIL[i]}</em>`:'';
+const ORIGEM=1,PIL=['Origem','Aliança','Prioridade e parceria','Comunicação','Escolha e amor','Intimidade','Perdão e restauração','Missão e Propósito'],orig=i=>ORIGEM?`<em>A chave do Pilar ${i+1} · ${PIL[i]}</em>`:'';
 {const A=dia('d36'),cx=A.q('.chaves');
 const K=[['Unidade','Vocês resolvem tudo, mas cada um para o seu lado.','Antes de decidir algo hoje, pergunte: “Isso é bom para nós?”'],['Fidelidade','Você prometeu uma coisa pequena, e ela ficou para depois.','Cumpra hoje uma promessa pequena que está atrasada.'],['Entrega','Os dois estão cansados, e cada um conta o que já fez.','Hoje, faça uma tarefa sem contar pontos.'],['Diálogo','A conversa esquenta, e ganhar parece mais importante.','Na próxima conversa difícil, pergunte antes de responder.'],['Iniciativa','Os dois esperam que o outro comece.','Dê hoje o primeiro passo, do jeito que o outro entende como amor.'],['Cuidado','Ele(a) disse “está tudo bem”, e você sentiu que não estava.','Pergunte de novo, com calma, e só escute.'],['Perdão','O assunto acabou, mas ainda não foi resolvido.','Peça perdão por uma coisa, sem “mas”.']];
 let us=new Set();cx.innerHTML=K.map((k,i)=>`<button aria-pressed="false" data-i="${i}"><img src="k${i+1}.png" alt=""><span>${k[0]}</span>${orig(i)}</button>`).join('');const B=[...cx.children],pinta=()=>B.forEach((b,i)=>{b.classList.toggle('on',us.has(i));b.setAttribute('aria-pressed',us.has(i))});
