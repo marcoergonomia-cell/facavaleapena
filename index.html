@@ -2953,7 +2953,7 @@ return {screen:screen,pick:pick,nx:nx,redo:redo,fim:fim,passo:passo,mostra:mostr
 })();
 
 /* Depois de cada escolha: sobe até a cena para a pessoa ver o que mudou e, depois, desce até a resposta (pedido do Marco, 05/12). */
-window.fvpVer=function(sc,rs){if(!sc)return;setTimeout(function(){sc.scrollIntoView({behavior:'smooth',block:'start'})},80);if(rs)setTimeout(function(){rs.scrollIntoView({behavior:'smooth',block:'nearest'})},2600)};
+window.fvpVer=function(sc,rs,ms){if(!sc)return;setTimeout(function(){sc.scrollIntoView({behavior:'smooth',block:'start'})},80);if(rs)setTimeout(function(){rs.scrollIntoView({behavior:'smooth',block:'nearest'})},ms||2600)};
 /* Dia 1 · A ideia foi de Deus · dinâmica "Andar juntos" (prévia 05/12/2026, pedido do Marco).
    A cena começa de mãos dadas e só se afasta conforme a resposta. Respostas ficam só no celular (fvp-aj). */
 var AJ=(function(){
@@ -2998,7 +2998,7 @@ function media(){var t=0,n=3;for(var k=0;k<3;k++){var v=lv(k);t+=(v==='n'||v==nu
 var ANG={3:0,2:8,1:13,0:19,n:16};
 function spr(k,h){var fw={par:200,man:158,wom:158}[k],fh={par:184,man:162,wom:163}[k],w=h*fw/fh;
  return '<svg width="'+w.toFixed(1)+'" height="'+h+'" viewBox="0 0 '+fw+' '+fh+'" overflow="hidden"><image class="ajs" href="'+IMG[k]+'" width="'+(fw*8)+'" height="'+fh+'" preserveAspectRatio="none" style="--sw:-'+(fw*8)+'px"/></svg>'}
-function sceneSVG(){return '<div class="dysc ajsc"><div class="ajft">'+['juntos','perto','dividindo','separados','rotas'].map(function(n,i){return '<img alt="" data-f="'+n+'" class="'+(i?'':'on')+'" src="realista/'+n+'.jpg">'}).join('')+'</div><svg viewBox="0 0 340 272" role="img" aria-label="O casal caminha. A distância entre os dois muda conforme as respostas.">'+
+function sceneSVG(){return '<div class="dysc ajsc"><div class="ajft"><img alt="" class="on" src="realista/juntos.jpg"><canvas width="1000" height="800"></canvas></div><svg viewBox="0 0 340 272" role="img" aria-label="O casal caminha. A distância entre os dois muda conforme as respostas.">'+
  '<defs><radialGradient id="ajsun"><stop offset="0" stop-color="#f6d27a" stop-opacity=".95"/><stop offset="1" stop-color="#f6d27a" stop-opacity="0"/></radialGradient></defs>'+
  '<g class="ajluz"><circle cx="300" cy="40" r="46" fill="url(#ajsun)"/><circle cx="300" cy="40" r="15" fill="#f2c45a"/></g>'+
  '<path d="M0 150 L40 150" class="ajp"/><g class="ajl ajlw"><path d="M40 150 L360 150" class="ajp"/></g><g class="ajl ajlm"><path d="M40 150 L360 150" class="ajp"/></g>'+
@@ -3009,7 +3009,7 @@ function sceneSVG(){return '<div class="dysc ajsc"><div class="ajft">'+['juntos'
  '</svg><div class="cxct um"><p class="ajcap">O plano de Deus: dois, lado a lado.</p></div></div>'}
 function cloud(ic,tx,x,y){return '<g class="ajcl" style="transform:translate('+x+'px,'+y+'px)"><g class="ajpop"><circle cx="-18" cy="0" r="13"/><circle cx="0" cy="-6" r="16"/><circle cx="18" cy="0" r="13"/><ellipse cx="0" cy="6" rx="34" ry="11"/><text x="0" y="7" text-anchor="middle" font-size="17">'+ic+'</text></g></g>'}
 function setScene(lvl,nv,cap,luz){var w=document.getElementById('ajb');if(!w)return;var root=w.closest('.dyn'),sv_=root.querySelector('.ajsc svg');if(!sv_)return;
- lvl=3-Math.min(est(),3);ajFoto(root,est(),luz);chips();if(!S.done)cap=leg();
+ lvl=3-Math.min(est(),3);ANDA.cena(root,luz);chips();if(!S.done)cap=leg();
  var a=ANG[lvl],dy=200*Math.tan(a*Math.PI/180);
  root.querySelector('.ajlw').style.transform='rotate(-'+a+'deg)';root.querySelector('.ajlm').style.transform='rotate('+a+'deg)';
  var tog=(lvl===3);
@@ -3022,6 +3022,91 @@ function setScene(lvl,nv,cap,luz){var w=document.getElementById('ajb');if(!w)ret
  if(cap!=null)root.querySelector('.ajcap').textContent=cap}
 /* distância acumulada: cada resposta que afasta dá mais um passo para longe; a que aproxima dá um passo de volta (Marco, 24/12) */
 var ESP={3:-1,2:.5,1:1,0:1,n:1};
+/* Caminhada do Dia 1 (pedidos do Marco, 25/12): "ele está parado e vai aparecendo mais na frente"; a versão com pernas mexendo ficou "esquisita, não natural".
+   Aqui ninguém é articulado: os dois ficam inteiros, da coxa para cima, e a câmera anda atrás deles. A estrada vem chegando (o perto anda mais que o longe),
+   com um balanço leve de passo, e a distância entre os dois abre ou fecha devagar enquanto caminham. */
+var ANDA=(function(){
+ var W=1000,H=800,CX=478,CY=318,IM={},falta=4,st=null,raf=0,gl=null,GW=1000,
+  XE=[371,342,292,224,158],XD=[607,652,706,772,832],TA=[1,.99,.97,.95,.92],
+  FIG={ela:{e:.473,h:912},ele:{e:.48,h:975}},
+  parado=function(){return window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches};
+ [['chao','chao.jpg'],['ela','ela.webp'],['ele','ele.webp'],['par','par.webp']].forEach(function(x){var i=new Image();i.onload=function(){if(!--falta){estrada();if(st)st.pinta()}};i.src='realista/'+x[1];IM[x[0]]=i});
+ /* a estrada: cada ponto se aproxima conforme a distância dele até a câmera */
+ function estrada(){try{var c=document.createElement('canvas');c.width=GW;c.height=GW*.8;var g=c.getContext('webgl',{preserveDrawingBuffer:true,alpha:false});if(!g)return;
+  function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw 0;g.attachShader(p,o)}
+  var p=g.createProgram();sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}');
+  sh(g.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D t;uniform float k;uniform vec2 o;void main(){vec2 c=vec2('+(CX/W)+','+(CY/H).toFixed(5)+');vec2 d=(v+o-c)*vec2(1.,.8);float gy=max(d.y,0.)/.46,gx=abs(d.x)/.62,gu=max(-d.y,0.)/.5;float r=pow(pow(gy,3.)+pow(gx,3.)+pow(gu*.75,3.),1./3.);vec2 s=c+(v+o-c)/(1.03+k*(r+.10));gl_FragColor=texture2D(t,s);}');
+  g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');var l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
+  g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,IM.chao);gl={c:c,g:g,k:g.getUniformLocation(p,'k'),o:g.getUniformLocation(p,'o')}}catch(e){gl=null}}
+ function liso(u){u=u<0?0:u>1?1:u;return u*u*u*(u*(6*u-15)+10)}
+ function entre(T,d){var k=Math.min(3,Math.floor(d));return T[k]+(T[k+1]-T[k])*(d-k)}
+ function desenha(c,p){
+  var x=c.getContext('2d'),f=p.passo*Math.PI,s=p.anda,cam=Math.cos(2*f)*2*s,lado=Math.sin(f)*2*s;x.clearRect(0,0,W,H);
+  if(gl){var g=gl.g;g.uniform1f(gl.k,p.K);g.uniform2f(gl.o,lado/W,cam/H);g.drawArrays(g.TRIANGLES,0,3);x.drawImage(gl.c,0,0,W,H)}
+  else{var z=1.04+p.K*.5;x.drawImage(IM.chao,CX-CX*z,CY-CY*z,W*z,H*z)}
+  function corpo(im,xx,pe,larg,alt,ex,fa,a){if(a<=0)return;x.save();x.globalAlpha=a;x.translate(xx+Math.sin(fa)*5*s,pe+Math.cos(2*fa)*3.5*s);x.rotate(Math.sin(fa)*.0045*s);x.drawImage(im,-ex*larg,-alt,larg,alt);x.restore()}
+  if(p.M<1)[['ela',XE,0],['ele',XD,1]].forEach(function(q){var F=FIG[q[0]],t=entre(TA,p.L),h=F.h*t,im=IM[q[0]],l=h*im.width/im.height;
+   /* juntos, o mesmo passo; quanto mais longe, mais cada um no seu */
+   corpo(im,entre(q[1],p.L),1100-(1-t)*330,l,h,F.e,f+(q[2]?.32*Math.min(p.L,2.5):0),1)});
+  corpo(IM.par,512,808,618,618*IM.par.height/IM.par.width,.502,f,p.M)}
+ function alvo(){var r=dists().map(function(d){return Math.ceil(d)}),n=r.length,l=n?r[n-1]:0;if(S.done&&est()===0)l=0;
+  return {L:l,M:l?0:1,K:.1+n*.17+(S.done?.14:0),n:n,k:JSON.stringify(S.a)+S.done}}
+ /* os vídeos do Marco, sem som: cinco distâncias em laço (juntos, perto, longe, rota, rotas) e as passagens entre elas.
+    Se o celular não tocar vídeo, fica a cena de fotos. */
+ var semFilme=false,LACO=['juntos','perto','longe','rota','rotas'],PASSA={'01':'solta','12':'abre','23':'divide','34':'segue','43':'chega','32':'reune','21':'volta','10':'reata'},BL={},z=1,F=null,ult=null;
+ function url(n){return 'realista/casal-'+n+'.mp4'}
+ function baixa(n){return BL[n]||(BL[n]=fetch(url(n)).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}).catch(function(){return url(n)}))}
+ function desiste(){if(semFilme)return;semFilme=true;if(F){F.sc.classList.remove('filmado');for(var n in F.v)F.v[n].pause()}F=null;st=null;if(ult&&ult[0].isConnected)cena(ult[0],ult[1])}
+ function pega(n,direto){
+  if(F.v[n])return F.v[n];
+  var v=document.createElement('video'),X=F,l=LACO.indexOf(n)>=0,tent=0;v.muted=v.defaultMuted=v.playsInline=true;v.loop=l;
+  ['muted','playsinline','webkit-playsinline','disablepictureinpicture'].forEach(function(a){v.setAttribute(a,'')});v.setAttribute('aria-hidden','true');v.preload='auto';if(l)v.poster='realista/casal-'+n+'.jpg';
+  v.onerror=function(){if(F!==X)return;if(tent++)return l?desiste():F.agora===n&&mostra(LACO[F.L]);
+   /* alguns servidores não entregam o vídeo em partes, como o iPhone pede: baixa inteiro e toca */
+   if(direto)baixa(n).then(function(u){v.src=u;if(F===X&&X.agora===n)toca(v)});else{v.src=url(n);if(X.agora===n)toca(v)}};
+  if(direto)v.src=url(n);else baixa(n).then(function(u){if(!v.src)v.src=u;if(F===X&&X.agora===n)toca(v)});
+  X.f.appendChild(v);return X.v[n]=v}
+ function toca(v){if(parado()||!F||F.fora)return Promise.resolve();var r=v.play();return r&&r.catch?r.catch(function(e){if(e&&e.name==='NotAllowedError')desiste()}):Promise.resolve()}
+ function mostra(n,dep){
+  var X=F,v=pega(n,!X.agora),feito=false;X.agora=n;
+  function vem(){if(feito||F!==X||X.agora!==n)return;feito=true;v.style.transitionDuration=dep?'.16s,1.2s':'.4s,1.2s';v.style.zIndex=++z;v.classList.add('on');
+   setTimeout(function(){if(F!==X)return;for(var k in X.v)if(k!==X.agora&&+X.v[k].style.zIndex<+v.style.zIndex){X.v[k].classList.remove('on');X.v[k].pause()}},520);
+   if(LACO.indexOf(n)<0)vigia(n,v)}
+  try{if(v.readyState)v.currentTime=0}catch(e){}
+  if(parado()||!X.ja){X.ja=true;vem();toca(v);return}
+  v.addEventListener('playing',vem,{once:true});toca(v)}
+ /* a passagem termina com os 8 primeiros quadros do laço: ele entra por baixo no mesmo passo */
+ function vigia(n,v){var X=F;(function q(){if(F!==X||X.agora!==n)return;if(v.duration&&v.currentTime>=v.duration-.34)return mostra(LACO[X.L],true);requestAnimationFrame(q)})()}
+ function filme(root,L){
+  if(semFilme)return false;var f=root.querySelector('.ajft'),l=Math.min(4,L);
+  if(!F||F.f!==f){
+   F={f:f,sc:f.closest('.ajsc'),v:{},L:l,agora:null,ja:false,fora:false};F.sc.classList.add('filmado');var X=F;mostra(LACO[l]);
+   var v=X.v[LACO[l]];v.addEventListener('playing',function(){if(!parado())['solta','perto','abre','longe','volta','reata','divide','rota','reune','segue','rotas','chega','juntos'].reduce(function(p,n){return p.then(function(){return baixa(n)})},Promise.resolve())},{once:true});
+   if(window.IntersectionObserver)new IntersectionObserver(function(e){if(F!==X)return;X.fora=!e[e.length-1].isIntersecting;var a=X.v[X.agora];if(a)X.fora?a.pause():toca(a)}).observe(f);
+   return true}
+  if(F.L!==l){var p=PASSA[''+F.L+l];F.L=l;mostra(p&&!parado()?p:LACO[l])}
+  return true}
+ function cena(root,luz){
+  var f=root.querySelector('.ajft'),c=f&&f.querySelector('canvas');if(!c)return;f.classList.toggle('luz',!!luz);
+  var t=alvo();ult=[root,luz];if(filme(root,t.L))return;if(st&&st.c===c&&st.k===t.k)return;
+  var novo=!st||st.c!==c||!t.n&&st.n,de=novo?{L:t.L,M:t.M,K:Math.max(0,t.K-.1)}:st.p;
+  st={c:c,k:t.k,n:t.n,p:{L:de.L,M:de.M,K:de.K,passo:st&&st.p?st.p.passo:0,anda:0},pinta:function(){if(falta>0)return;f.classList.add('pronto');desenha(c,st.p)}};
+  cancelAnimationFrame(raf);var p=st.p,a={L:p.L,M:p.M,K:p.K},p0=p.passo;
+  if(parado()){p.L=t.L;p.M=t.M;p.K=t.K;st.pinta();return}
+  /* anda firme por 3,4 s e vai diminuindo até parar, em 6,5 s */
+  var T=6.5,TL=3.6,t0=0,ant=0,area=0,vel=function(s){return liso(s/.9)*(1-liso((s-3)/3.5))};for(var i=0;i<650;i++)area+=vel(i/100)/100;
+  var feito=0;
+  function q(ts){
+   if(falta>0){raf=requestAnimationFrame(q);return}if(!c.isConnected)return;
+   t0=t0||ts;var s=Math.min(T,(ts-t0)/1000);for(;ant<s;ant+=.01)feito+=vel(ant)*.01;
+   var v=Math.min(1,feito/area);p.K=a.K+(t.K-a.K)*v;p.passo=p0+feito*1.55;p.anda=vel(s);
+   var solta=a.M===1&&t.M===0,une=a.M<1&&t.M===1;
+   p.M=solta?1-liso((s-.35)/.9):une?a.M+(1-a.M)*liso((s-2.7)/.9):a.M+(t.M-a.M)*liso(s/.9);
+   p.L=a.L+(t.L-a.L)*liso(solta?(s-.6)/(TL-.6):s/(une?2.9:TL));
+   st.pinta();if(s<T)raf=requestAnimationFrame(q);else p.anda=0}
+  st.pinta();raf=requestAnimationFrame(q)}
+ return {cena:cena,estado:function(){return st&&st.p},desenha:desenha}})();
 function dists(){var d=0,r=[];for(var k=0;k<4;k++){if(S.a[k]==null)break;var v=k<3?ESP[lv(k)]:Math.max(0,ESP[SL[S.a[3]]]);d=Math.min(4,Math.max(0,d+v));r.push(d)}return r}
 function dist(){var r=dists();return r.length?r[r.length-1]:0}
 function est(){var d=dist();return S.done&&d<=.5?0:Math.ceil(d)}
@@ -3058,7 +3143,7 @@ function pick(b){var k=S.i,j=+b.dataset.j,w=document.getElementById('ajb');b.par
  if(k<3){var o=Q[k].o[j];setScene(o[1],Q[k].nv,CAPL[o[1]]);fala=o[2];bt=k<2?'Próxima pergunta':'Última pergunta'}
  else{fala=SF[j];bt='Ver o retrato de hoje';setScene(SL[j],null,SCAP[j].replace('acompanhado',g('acompanhado','acompanhada')))}
  w.querySelector('.ajr').innerHTML='<div class="card mb" style="margin-top:14px"><div class="steplabel">Mentor</div><p style="margin:4px 0 0;line-height:1.55">'+e(fala)+'</p></div><button class="btn" type="button" onclick="AJ.nx()" style="width:100%;margin-top:12px">'+bt+'</button>';
- fvpVer(w.closest('.dyn').querySelector('.ajsc'),w.querySelector('.ajr .btn'))}
+ fvpVer(w.closest('.dyn').querySelector('.ajsc'),w.querySelector('.ajr .btn'),3700)}
 function top(){setTimeout(function(){var b=document.getElementById('ajb');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 function nx(){var w=document.getElementById('ajb');var it=w.closest('.dyn').querySelector('.ajintro');if(it)it.remove();
  if(S.i<3){S.i++;sv();w.innerHTML=qHTML();chips();if(S.i===3){var r=retr();setScene([0,2,3][r],null,'Agora, olhe para dentro.')}else setScene(3,Q[S.i].nv,'A vida segue, e chega outra nuvem.');top();return}
@@ -6185,6 +6270,13 @@ return {abre:abre,depois:depois,pg:pg,pick:pick,nx:prox,ret:ret,esc:esc,passo:pa
 /* nome do dia legível sobre o jardim */
 #screen.ab1>.jd::after{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#0c1a14d9,#0c1a1499 45%,#0c1a1400);opacity:0;transition:opacity 1.6s .6s}#screen.ab1>.jd.j2::after{opacity:1}
 @media(max-width:345px){.novo .ajmo .vd{padding:7px 7px 8px}.novo .ajmo .vd b{font-size:.86rem;letter-spacing:-.03em;white-space:nowrap}}
+.ajft canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.ajft.pronto canvas{opacity:1}.ajft.luz canvas{filter:brightness(1.1) saturate(1.12);transition:filter 1.2s ease}
+
+.ajft video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease,filter 1.2s ease;pointer-events:none}
+.filmado .ajft video.on{opacity:1}.ajft:not(.x)::after{z-index:99999}.ajft{isolation:isolate}.ajft.luz video{filter:brightness(1.12) saturate(1.1)}
+.novo .ajsc>svg{aspect-ratio:340/272;height:auto!important;transition:aspect-ratio .9s ease}.novo .ajsc.filmado>svg{aspect-ratio:720/928}
+@media(prefers-reduced-motion:reduce){.ajft video,.novo .ajsc>svg{transition:none}}
 </style><script>/* quatro momentos a dois: fotos do Marco (Gemini, 24/12) */
 (function(){var N=['jantar','passeio','cinema','viagem'];
  new MutationObserver(function(){document.querySelectorAll('.novo .ajmi img:not([data-r])').forEach(function(i,k){i.dataset.r=1;i.src='realista/'+N[k%4]+'.jpg';var c=i.closest('.dyo'),v=document.createElement('div');v.className='vd';v.append(c.querySelector('b'),c.querySelector('b~span'));c.append(v);c.style.setProperty('--f','url('+i.src+')')})}).observe(document.getElementById('view'),{childList:true,subtree:true})})();
