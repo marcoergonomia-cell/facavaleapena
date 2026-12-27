@@ -32,9 +32,17 @@
   Object.defineProperty(window,'localStorage',{value:s,configurable:true});
   window.REVER=true;salva();
  }
+ /* rever.html?d=4 abre direto na primeira tela daquele dia, pelo mesmo caminho do toque na lista */
+ function abre(){
+  var d=parseInt(new URLSearchParams(location.search).get('d'),10);if(!(d>=1&&d<=40))return;
+  addEventListener('load',function(){setTimeout(function(){
+   var c=document.createElement('div');c.hidden=true;c.innerHTML='<button '+abreDia(d)+'></button>';
+   document.body.appendChild(c);c.firstChild.click();c.remove()},300)});
+ }
  fetch('index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
   var f='<script>('+gaveta.toString()+')()<\/script>';
   h=h.replace(/<link rel="manifest"[^>]*>/,'').replace('<head>',function(){return '<head><meta name="robots" content="noindex">'+f});
+  var z=h.lastIndexOf('</body>');h=h.slice(0,z)+'<script>('+abre.toString()+')()<\/script>'+h.slice(z);
   document.open();document.write(h);document.close();
  }).catch(function(){document.body.textContent='Não consegui abrir agora. Confira a internet e abra o link de novo.'});
 })();
