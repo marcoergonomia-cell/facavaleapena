@@ -1,6 +1,6 @@
 # Faça Valer a Pena · Guia de como trabalhamos
 
-> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 28/12/2026.
+> Leia tudo antes de propor ou mexer em qualquer coisa. Este guia vale para qualquer conversa nova (Claude ou outra IA) que trabalhe no app. Última atualização: 30/12/2026.
 
 ## 1. O que é o app
 - Jornada **"40 dias de jornada a dois"** (subtítulo "Comece por você."), para casais: **mentoria cristã com princípios bíblicos**. Não é psicologia, terapia nem terapia de casal.
@@ -55,7 +55,7 @@ Fundamento: "8 dimensões do amor de Jesus pela sua noiva". Ao fim de cada pilar
 | 5 Escolha e amor | 21-25 | Iniciativa e Busca (Lc 19.10; Rm 5.8) | Iniciativa |
 | 6 Intimidade | 26-30 | Cuidado e Nutrição (Ef 5.28-29); 4 colunas | Cuidado |
 | 7 Perdão e restauração | 31-35 | Perdão e Reconciliação (2Co 5.18-19) | Perdão |
-| 8 Missão e Propósito | 36-40 | Esperança e Futuro (Jo 14.1-3) | **Propósito** |
+| 8 Missão e Propósito | 36-40 | Esperança e Futuro (Jo 14.1-3); muro de Neemias | **Propósito** |
 
 Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parceria").
 
@@ -89,9 +89,14 @@ Nome da chave não muda sem o Marco decidir (ex.: chave 3 é Entrega, não "Parc
   - Nos Dias 36 a 40, o Mentor pergunta se a atitude escolhida no D35 aconteceu, e a parede firma aos poucos.
   - Pergunta da chave: "Isso conserta ou só cobre?" Mesmo visual do Pilar 6.
   - Código: `pilar7/index.html` (tela `dia31`), gerada por prototipo/previa-pilar7-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar7/. Nunca editar aqui à mão.
-- **Pilar 8 (D36-40, chave Propósito, Jo 14.3), no ar em 23/12/2026.** Chama-se "Missão e Propósito" desde 26/12/2026 (decisão do Marco; antes "Propósito e serviço"); a chave continua Propósito. "Uma missão lhe foi confiada": consolida os 7 pilares sem reensinar. D36 O que saiu da tela? (Mt 7.24, as sete chaves) · D37 Quem vive perto de nós (Dt 6.6) · D38 Uma casa de porta aberta (2Co 1.4) · D39 Jesus pegou a toalha (Jo 13) · D40 Escolham hoje (Js 24.15, pedra com as frases da pessoa, oitava chave com luz dourada, jardim, "Faça valer a pena"). Mesmo visual do Pilar 6; no D36 e no D40, verde com luz dourada.
-  - Código: `pilar8/index.html` (tela `dia36`), gerada por prototipo/previa-pilar8-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar8/. Desenhos próprios das chaves em `chaves/`. Nunca editar aqui à mão.
-- Alertas: Ef 4.29 é do Pilar 4 · toque no P5 = carinho do dia a dia (sexualidade = P6) · Emaús (Lc 24) guardado para o Pilar 8 · lava-pés só no fim (Pilar 8).
+- **Pilar 8 (D36-40, chave Propósito), versão nova no ar em 30/12/2026 (aprovada pelo Marco: "Ficou incrível!! Pode publicar"; substitui a de 23/12).** "Missão e Propósito": os Pilares 1 a 7 constroem, o 8 PROTEGE o que foi construído. Neemias reconstrói o muro em volta da casa; cada dia tem uma voz que chama para parar, um gesto da pessoa e uma pedra com a palavra do dia.
+  - Lógica do pilar (dele): "Proteção é o que decidimos preservar. Segurança é o que construímos entre nós. Limites são as decisões que nos protegem. Confiança é o que restauramos com atitudes. Perseverança é o que nos mantém na construção."
+  - D36 Proteção (Ne 6.3; filme de abertura, a queda do muro) · D37 Segurança (Ne 4.10; o cansaço às 23h, a cadeira; tela preta "Não tome decisões eternas em momentos temporários.", sem autor) · D38 Limites (Ne 7.1-3; o celular virado; "limite não é parede entre os dois") · D39 Confiança (Ne 4.7; segurar a pedra até a massa fechar a brecha) · D40 Perseverança (Ne 12.43; as vozes, o portão, a festa com suco e flores, "Faça valer a pena").
+  - Quem escolheu uma atitude no D35 responde, ao fim de cada dia, se ela aconteceu, e a parede firma aos poucos.
+  - Portão da casa sempre na FRENTE. Festa sem taça nem garrafa. O cônjuge nunca é a voz. Limite é combinado, nunca controle. Mesmo visual do Pilar 6.
+  - Guardado para o "Faça Valer a Pena 2.0": alcançar outras casas (visita, porta aberta). Lava-pés saiu do app.
+  - Código: `pilar8/index.html` (tela `dia36`), gerada por prototipo/previa-pilar8-app/ (pagina.py e gen.py) a partir de prototipo/previa-pilar8-novo/ (montar.py). Nunca editar aqui à mão.
+- Alertas: Ef 4.29 é do Pilar 4 · toque no P5 = carinho do dia a dia (sexualidade = P6) · Emaús (Lc 24) guardado para o Pilar 8.
 
 ## 8. Já recusado (não propor de novo)
 Caligrafia/letra cursiva e assinatura · balão do Mentor verde-escuro, quadrado, branco, vidro fosco, 3 pontinhos, digitação letra a letra · cartões com brilho/neon · caixa verde com letra grande dourada ("cara de IA") · gradientes, sombras e brilhos · foto ou desenho do casal · "Saiba mais" recolhido (ninguém clica) · rótulo "Direção:" · citação em balão flutuante · aviso 190/180 dentro das telas · fundo da chave em creme/terracota/vidro (fica preto) · Bauman e Malaquias no D6.

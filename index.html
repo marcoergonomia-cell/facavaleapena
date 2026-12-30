@@ -1876,7 +1876,7 @@ const PIL=[
   ["Conhecer, e o que você ainda cobre.","Os 6.3; Gn 3.10"],["O que você faz com o que recebeu?","Pv 11.13"],["Jesus também abriu o coração.","Mt 26.38"],["O banco da intimidade.","Ef 5.25"],["Reciprocidade, prazer e entrega.","1Co 7.3-5"]]},
  {n:"Perdão e restauração",f:"Não permitimos que os erros definam nossa história.",g:"reconheço meus erros, ofereço e recebo perdão e ajudo a reconstruir a confiança.",q:"Como enfrentamos erros e reconstruímos?",d:[
   ["Eu também precisei de perdão.","Cl 3.13"],["Não basta passar tinta.","Lc 15.20-21"],["Perdoar não é fingir que não doeu.","Ef 4.31-32"],["Jesus restaurou Pedro sem humilhar.","Jo 21.15-17"],["Quando a aliança é ferida.","Os 2.14 e 3.1"]]},
- {n:"Missão e Propósito",f:"Nosso casamento vai além de nós dois.",g:"vivo o casamento como serviço e legado, com Deus no centro.",q:"Para que estamos construindo tudo isso?",d:[["O que saiu da tela?","Mt 7.24"],["Quem vive perto de nós.","Dt 6.6"],["Uma casa de porta aberta.","2Co 1.4"],["Jesus pegou a toalha.","Jo 13.4-15"],["Escolham hoje.","Js 24.15"]]}
+ {n:"Missão e Propósito",f:"Nosso casamento vai além de nós dois.",g:"vivo o casamento como serviço e legado, com Deus no centro.",q:"Para que estamos construindo tudo isso?",d:[["Proteção.","Ne 6.3"],["Segurança.","Ne 4.10"],["Limites.","Ne 7.1-3"],["Confiança.","Ne 4.7"],["Perseverança.","Ne 12.43"]]}
 ];
 const CASA_T=PIL.flatMap(p=>p.d.map(x=>x[0]));
 function casaCount(){return Math.max(0,Math.min(40,feitos().length))}
@@ -2050,11 +2050,11 @@ const PASSO={1:()=>PASSO_ESC(1)||'Um momento a dois: um jantar, um passeio, uma 
  33:()=>PASSO_ESC(33)||'Quando uma lembrança antiga quiser entrar em outra conversa, dizer por dentro: “Isso eu não vou usar hoje.”',
  34:()=>PASSO_ESC(34)||'Não usar o erro para diminuir o outro. Falar com ele(a), e não dele(a).',
  35:()=>PASSO_ESC(35)||'Trocar uma promessa por uma atitude que o seu cônjuge consiga ver.',
- 36:()=>PASSO_ESC(36)||'Usar hoje a chave que ainda ficou no bolso.',
- 37:()=>PASSO_ESC(37)||'Hoje, parar o que estiver fazendo quando o outro chegar.',
- 38:()=>PASSO_ESC(38)||'Procurar hoje uma pessoa e cuidar dela com um gesto simples.',
- 39:()=>PASSO_ESC(39)||'Fazer um serviço por alguém da casa. E não contar a ninguém.',
- 40:()=>PASSO_ESC(40)||'Escolher um gesto para continuar. A missão não termina hoje.'};
+ 36:()=>PASSO_ESC(36)||'Proteger hoje o valor que você escolheu para a sua casa.',
+ 37:()=>PASSO_ESC(37)||'Hoje, ser um lugar seguro para quem está ao seu lado.',
+ 38:()=>PASSO_ESC(38)||'Hoje, virar o celular para baixo quando o outro chegar.',
+ 39:()=>PASSO_ESC(39)||'Cumprir a promessa pequena que você escolheu.',
+ 40:()=>PASSO_ESC(40)||'Separar um dia da semana para perguntar: “Como nós estamos?”'};
 const SIM_G=[()=>`Que tal perguntar hoje ${ref('para')}: “Em que eu posso te ajudar hoje?” E depois fazer, sem reclamar e sem cobrar nada em troca.`,()=>`Que tal separar hoje 20 minutos só para ${ref('')}? Celular longe, TV desligada. Pode ser um café, uma caminhada, uma conversa na cozinha.`,()=>`Que tal escolher hoje uma decisão, pequena ou grande, e pedir a opinião ${ref('de')} antes de decidir? Pode ser o jantar, uma compra, um compromisso.`];
 const sD1=()=>{let v=null;try{v=localStorage.getItem('fvp-sim-d1')}catch(e){}return SIM_G[(v!==null&&SIM_G[+v])?+v:0]()};
 const casEnc=d=>d<=20;
@@ -2093,7 +2093,7 @@ const TEMA={1:'O casamento nasceu de uma ideia de Deus.',2:'Deixar para unir.',3
 function hojeGo(d,open){if(casEnc(d)||d>20)return open;const F=partesFeitas(d),n=pdef(d).length;let i=0;while(i<n&&F.includes(i))i++;if(i>=n)i=0;return `data-go="parte" data-day="${d}" data-parte="${i}"`}
 function prowsHTML(d){const F=partesFeitas(d);return `<div class="prows">${pdef(d).map(([n,m,ic],i)=>{const ok=F.includes(i);return `<button class="prow ${ok?'ok':''}" data-go="parte" data-day="${d}" data-parte="${i}"><span class="pi" aria-hidden="true">${PICON[ic]}</span><span class="pn">${n}</span><span class="pm">${m}</span>${ok?'<span class="ck" aria-label="feito"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':''}</button>`}).join('')}</div>`}
 function hoje(){const F=feitos();for(let d=1;d<=40;d++)if(!F.includes(d))return d;return 40}
-const DN=['','Estudo · A ideia foi de Deus','Estudo · Deixar para unir','Estudo · Unir','Estudo · Quando Jesus está em casa','Estudo · Uma só carne','Estudo · Mais que um contrato','Estudo · Meu sim foi diante de Deus','Estudo · A fidelidade mora nas pequenas coisas','Estudo · Jesus: o modelo de uma aliança fiel','Estudo · Quando fica difícil, a aliança permanece','Estudo · Onde está o nosso tesouro?','Estudo · O que vem antes','Estudo · Decidir e dividir juntos','Estudo · O amor toma a iniciativa','Estudo · Abrir mão juntos','Estudo · O que sai da minha boca?','Estudo · O que eu não digo','Estudo · Como eu digo o que penso','Estudo · Como Jesus fez: verdade e graça','Estudo · Como enfrentamos nossas diferenças?','Estudo · O lugar vazio','Estudo · Só termino aqui','Estudo · O presente que não veio','Estudo · Segunda, 7h','Estudo · O cartão','Estudo · Conhecer, e o que você ainda cobre','Estudo · O que você faz com o que recebeu?','Estudo · Jesus também abriu o coração','Estudo · O banco da intimidade','Estudo · Reciprocidade, prazer e entrega','Estudo · Eu também precisei de perdão','Estudo · Não basta passar tinta','Estudo · Perdoar não é fingir que não doeu','Estudo · Jesus restaurou Pedro sem humilhar','Estudo · Quando a aliança é ferida','Estudo · O que saiu da tela?','Estudo · Quem vive perto de nós','Estudo · Uma casa de porta aberta','Estudo · Jesus pegou a toalha','Estudo · Escolham hoje'];
+const DN=['','Estudo · A ideia foi de Deus','Estudo · Deixar para unir','Estudo · Unir','Estudo · Quando Jesus está em casa','Estudo · Uma só carne','Estudo · Mais que um contrato','Estudo · Meu sim foi diante de Deus','Estudo · A fidelidade mora nas pequenas coisas','Estudo · Jesus: o modelo de uma aliança fiel','Estudo · Quando fica difícil, a aliança permanece','Estudo · Onde está o nosso tesouro?','Estudo · O que vem antes','Estudo · Decidir e dividir juntos','Estudo · O amor toma a iniciativa','Estudo · Abrir mão juntos','Estudo · O que sai da minha boca?','Estudo · O que eu não digo','Estudo · Como eu digo o que penso','Estudo · Como Jesus fez: verdade e graça','Estudo · Como enfrentamos nossas diferenças?','Estudo · O lugar vazio','Estudo · Só termino aqui','Estudo · O presente que não veio','Estudo · Segunda, 7h','Estudo · O cartão','Estudo · Conhecer, e o que você ainda cobre','Estudo · O que você faz com o que recebeu?','Estudo · Jesus também abriu o coração','Estudo · O banco da intimidade','Estudo · Reciprocidade, prazer e entrega','Estudo · Eu também precisei de perdão','Estudo · Não basta passar tinta','Estudo · Perdoar não é fingir que não doeu','Estudo · Jesus restaurou Pedro sem humilhar','Estudo · Quando a aliança é ferida','Estudo · Proteção','Estudo · Segurança','Estudo · Limites','Estudo · Confiança','Estudo · Perseverança'];
 const R={
  welcome(){
   view.innerHTML=`<div style="padding:30px 2px 16px">
@@ -2274,11 +2274,11 @@ const R={
  },
  dia36(){
   var n=window.__P8D||36;window.__P8D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar8/index.html?v=f391eca7&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar8/index.html?v=02008780&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia31(){
   var n=window.__P7D||31;window.__P7D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
-  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=a864992c&d='+n+'&sab='+sab+'"></iframe>';
+  view.innerHTML='<iframe class="p6f" title="Dia '+n+'" allow="microphone; autoplay" src="pilar7/index.html?v=08b08648&d='+n+'&sab='+sab+'"></iframe>';
  },
  dia26(){
   var n=window.__P6D||26;window.__P6D=0;var p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(p);var sab=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();
@@ -2383,7 +2383,7 @@ const R={
  },
  etapa8(){
   const F=feitos(),P7OK=Array.from({length:35},(_,q)=>q+1).every(x=>F.includes(x));
-  const DIAS=[[36,'O que saiu da tela?'],[37,'Quem vive perto de nós'],[38,'Uma casa de porta aberta'],[39,'Jesus pegou a toalha'],[40,'Escolham hoje']];
+  const DIAS=[[36,'Proteção'],[37,'Segurança'],[38,'Limites'],[39,'Confiança'],[40,'Perseverança']];
   view.innerHTML=`<button class="btn ghost" data-go="journey" style="border:0;padding:6px 0;width:auto;font-weight:600">‹ Voltar aos 8 pilares</button>
   <div class="steplabel" style="margin-top:6px">Pilar 8 de 8 · Dias 36 a 40</div>
   <h3 class="t" style="margin-top:4px">Missão e Propósito</h3><p class="small" style="margin-top:-4px">Nosso casamento vai além de nós dois.</p><p class="small" style="margin:4px 0 0"><b>Ao final, eu</b> vivo o casamento como serviço e legado, com Deus no centro.</p>
